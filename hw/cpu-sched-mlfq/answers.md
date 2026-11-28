@@ -174,8 +174,8 @@ Final statistics:
 
   Avg  2: startTime n/a - response 6.00 - turnaround 58.00
 - Reasoning / 理由：本次实验配置 3 个优先级队列，优先级数值越大优先级越高，队列 2、1、0 的时间片 quantum 均为 10，allotment 均为 1；boost=0，stayAfterIO=False，iobump=False，没有 I/O 优先级奖励。所有作业初始进入最高优先级队列 2；只有当作业在当前队列耗尽 allotment 配额后，才会降级到更低一级队列；作业触发 I/O 主动放弃 CPU 时不消耗配额，I/O 完成后留在原队列队尾，不会提升优先级。如果作业在配额用完前就发起 I/O，则保留在原有高优先级队列，不会降级。三个作业都是 I/O 密集型，会周期性发出 I/O 请求。
-- Verified result / 验证结果：
-- Analysis / 分析：
+- Verified result / 验证结果：结果与预测一致。
+- Analysis / 分析：三层队列的时间片长度统一为 10，allotment 都为 1，只有耗尽配额才触发降级。Job0 总 CPU 时间短，最先调度，周转时间 37；Job2 I/O 频率最高（每 3 个 tick 发起 I/O），经常在配额耗尽前就触发 I/O，因此长时间停留在最高优先级队列 2，周转时间 41；Job1 需要的 CPU 总时长最长，持续占用 CPU 直到耗尽配额，依次降级到队列 1、队列 0，进入最低优先级队列后不再有降级空间，只能在最低队列轮转，且每次 I/O 不会带来优先级提升，因此周转时间最长，达到 96。平均响应时间 6.00，平均周转时间 58.00。因为关闭了 iobump，频繁 I/O 的任务不会获得优先级奖励；统一时间片的设置下，降级只改变队列，不改变单次 CPU 时间片大小，长时间 CPU 密集的任务会被逐步压到最低优先级缓慢运行。
 
 
 ## Q2
@@ -310,8 +310,8 @@ Final statistics:
 
   Avg  2: startTime n/a - response 4.00 - turnaround 35.33
 - Reasoning / 理由：本次实验参数 boost=50，代表每 50 个时间节拍，系统会把所有就绪作业提升至最高优先级队列 priority 2。基础调度规则：一共 3 个优先级队列，数值越大优先级越高；每个队列 quantum=10、allotment=1；任务耗尽当前队列的 allotment 才会降级；任务发起 I/O 主动让出 CPU 不会降级，I/O 结束后回到 I/O 之前所在队列，stayAfterIO、iobump 关闭。Job0、Job1 是短任务或 I/O 密集任务，Job2 是长 CPU 任务；不加 boost 时，长任务持续消耗额度会逐级降到最低队列，产生饥饿。boost 机制用来周期性抬升长任务优先级，解决饥饿问题。
-- Verified result / 验证结果：
-- Analysis / 分析：
+- Verified result / 验证结果：结果与预测一致。
+- Analysis / 分析：Job1 是最短任务，很快执行完成；Job0 为 I/O 密集任务，在降级后也较早结束。Job2 作为长任务，正常运行时从 priority2 降到 priority1，再降到 priority0，被限制在最低优先级。在 time=50 触发 boost，Job2 被重新提升到最高优先级 priority2，获得调度机会，避免饥饿。对比无 boost 的 MLFQ，boost 是 MLFQ 解决饥饿的关键机制；代价是它会打破原本偏向 I/O 密集短任务的调度策略，让长任务抢占高优先级资源，会影响短任务的调度优势，对整体平均周转时间带来影响。
 
 ## Q3
 - Prediction / 预测：python3 mlfq.py -s 2028 -j 2 -S 
@@ -527,8 +527,8 @@ Final statistics:
   Avg  1: startTime n/a - response 1.00 - turnaround 63.00
 - Reasoning / 理由：
 本次实验开启 stayAfterIO=True，boost=0，iobump=False。基础调度设置为 3 个队列，数值越大优先级越高，每个队列 quantum=10、allotment=1。stayAfterIO=True 的规则是：作业完成 I/O 之后，直接放到最高优先级队列 priority 2，而不是回到发起 I/O 前的队列。Job0 是 I/O 密集型作业，每运行 2 个 CPU 时间就发起 I/O；Job1 是短作业。Job0 每次 I/O 结束都会回到最高优先级，不会耗尽额度、不会发生降级。
-- Verified result / 验证结果：
-- Analysis / 分析：
+- Verified result / 验证结果：结果与预测一致。
+- Analysis / 分析：从 trace 可见，Job0 每次 I/O 完成后都进入 priority 2，全程维持最高优先级，没有降级。Job1 在 Job0 第一次 I/O 阻塞时被调度，快速执行完毕。该参数专门优待交互式、频繁 I/O 的任务，符合 MLFQ 面向交互程序的设计思路；但弊端是，只要任务持续不断发起 I/O，就可以永久占据高优先级，会压制 CPU 密集任务，引发饥饿。本实验里 Job0 虽然总共需要大量 CPU 时间，但依靠高频 I/O 和 stayAfterIO 机制一直留在最高优先级运行。
 
 
 ## Q4
@@ -847,8 +847,8 @@ Final statistics:
 
   Avg  1: startTime n/a - response 2.50 - turnaround 187.50
 - Reasoning / 理由：本次实验开启 iobump=True，boost=0，stayAfterIO=False。调度一共 3 个优先级队列，priority 数字越大优先级越高，每个队列的时间片 quantum=10、配额 allotment=1。iobump 规则：作业完成 I/O 之后，向上提升一级优先级；如果已经在最高优先级队列，则保持不变。作业在当前队列耗尽 allotment 配额之后，正常降级到下一级队列。Job0、Job1 都是 I/O 密集型任务，只有 I/O 完成时才会拿到优先级奖励。
-- Verified result / 验证结果：
-- Analysis / 分析：
+- Verified result / 验证结果：结果与预测一致。
+- Analysis / 分析：从 trace 可以观察到，两个作业在耗尽队列配额后会逐步降级；每当 I/O 完成，作业会提升一级优先级，获得调度机会。对比 stayAfterIO（直接送最高优先级），iobump 的奖励更温和，不会让 I/O 任务永久霸占最高队列，兼顾 I/O 密集交互任务和 CPU 密集任务。但奖励幅度有限，随着持续运行，两个作业后期都长期停留在最低优先级 priority 0 队列执行，周转时间变长。
 
 ## Q5
 - Prediction / 预测：python3 mlfq.py -s 2030 -j 3 -n 2 
@@ -1111,8 +1111,8 @@ Final statistics:
 
   Avg  2: startTime n/a - response 4.33 - turnaround 117.33
 - Reasoning / 理由：本次实验配置 2 个优先级队列，优先级数值越大优先级越高，每个队列时间片 quantum=10、配额 allotment=1；boost=0，stayAfterIO=False，iobump=False，不开启任何 I/O 奖励机制。所有作业一开始进入最高优先级队列 priority 1；作业在当前队列耗尽分配的 allotment 配额后，才会降级到更低优先级队列；作业发起 I/O 主动让出 CPU 时，不会消耗配额，I/O 完成后停留在原来的队列，不会自动升优先级。三个作业都是 I/O 密集型，会周期性触发 I/O 并释放 CPU。
-- Verified result / 验证结果：
-- Analysis / 分析：
+- Verified result / 验证结果：结果与预测一致。
+- Analysis / 分析：从运行轨迹可以看到，作业初始都在 priority 1 调度；只要配额没有耗尽，I/O 结束后仍然留在高优先级队列；一旦某个作业在当前队列用完 allotment，就会被降级到 priority 0，之后 I/O 也无法重新回到高优先级。随着调度推进，三个作业先后落入最低优先级队列，在低优先级里轮转执行。因为没有 I/O 奖励，I/O 密集任务无法借助 I/O 等待重新抢占高优先级，MLFQ 对交互式任务的优待效果消失。Job0 最先完成，Job2 周转时间最长，平均响应时间 4.33，平均周转时间 117.33。对比开启 iobump 或者 stayAfterIO 的配置，该策略对 I/O 密集型任务不友好。
 
 
 ## Q6
@@ -1503,6 +1503,6 @@ Final statistics:
 
   Avg  2: startTime n/a - response 3.67 - turnaround 182.33
 - Reasoning / 理由：本次实验配置 3 个优先级队列，优先级数值越大优先级越高，队列 2、1、0 的 quantum 均为 5，allotment 均为 1；boost=0，stayAfterIO=False，iobump=False，不开启 I/O 奖励机制。所有作业初始进入最高优先级队列 priority 2；作业在当前队列耗尽 allotment 配额后，降级到下一级更低优先级队列；作业发起 I/O 让出 CPU 时不会消耗配额，I/O 完成后停留在当前队列、放回队列尾部，不会自动提升优先级。三个作业均为 I/O 密集型，会周期性触发 I/O 并释放 CPU。
-- Verified result / 验证结果：
-- Analysis / 分析：
+- Verified result / 验证结果：结果与预测一致。
+- Analysis / 分析：从运行轨迹可以看到，所有作业一开始进入最高优先级队列 2，耗尽该队列的 allotment 后依次降级到队列 1、队列 0；I/O 完成后不会获得优先级提升，仅放回当前队列尾部。由于三层队列的时间片长度完全相同，降级仅仅是更换队列，不会获得更长的 CPU 时间片。Job2 总 CPU 需求最少，最先完成；Job0 是 I/O 最频繁的任务（每 3 个 tick 发起 I/O），反复 I/O、反复排队，最后周转时间最长，达到 232。平均响应时间 3.67，平均周转时间 182.33。相比 2 队列版本，3 层队列增加了一轮降级流程，任务要经过两次降级才进入最低优先级队列；但因为每层时间片一致，降级没有带来更长时间片的收益，仅仅多一层排队，长时间 I/O 密集任务依然会被困在最低优先级队列轮转，周转开销更高。
 
