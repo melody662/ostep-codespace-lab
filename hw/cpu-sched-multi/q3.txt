@@ -1,0 +1,89 @@
+ARG seed 200
+ARG job_num 3
+ARG max_run 100
+ARG max_wset 200
+ARG job_list 
+ARG affinity 
+ARG per_cpu_queues True
+ARG num_cpus 2
+ARG quantum 10
+ARG peek_interval 10
+ARG warmup_time 10
+ARG cache_size 100
+ARG random_order False
+ARG trace True
+ARG trace_time True
+ARG trace_cache True
+ARG trace_sched False
+ARG compute True
+
+Job name:0 run_time:0 working_set_size:40
+Job name:1 run_time:70 working_set_size:20
+Job name:2 run_time:80 working_set_size:50
+
+Scheduler CPU 0 queue: ['0', '2']
+Scheduler CPU 1 queue: ['1']
+
+   0   0 [  0] cache[   ]     1 [ 69] cache[   ]     
+   1   2 [ 79] cache[   ]     1 [ 68] cache[   ]     
+   2   2 [ 78] cache[   ]     1 [ 67] cache[   ]     
+   3   2 [ 77] cache[   ]     1 [ 66] cache[   ]     
+   4   2 [ 76] cache[   ]     1 [ 65] cache[   ]     
+   5   2 [ 75] cache[   ]     1 [ 64] cache[   ]     
+   6   2 [ 74] cache[   ]     1 [ 63] cache[   ]     
+   7   2 [ 73] cache[   ]     1 [ 62] cache[   ]     
+   8   2 [ 72] cache[   ]     1 [ 61] cache[   ]     
+   9   2 [ 71] cache[   ]     1 [ 60] cache[ w ]     
+---------------------------------------------------
+  10   2 [ 70] cache[  w]     1 [ 58] cache[ w ]     
+  11   2 [ 68] cache[  w]     1 [ 56] cache[ w ]     
+  12   2 [ 66] cache[  w]     1 [ 54] cache[ w ]     
+  13   2 [ 64] cache[  w]     1 [ 52] cache[ w ]     
+  14   2 [ 62] cache[  w]     1 [ 50] cache[ w ]     
+  15   2 [ 60] cache[  w]     1 [ 48] cache[ w ]     
+  16   2 [ 58] cache[  w]     1 [ 46] cache[ w ]     
+  17   2 [ 56] cache[  w]     1 [ 44] cache[ w ]     
+  18   2 [ 54] cache[  w]     1 [ 42] cache[ w ]     
+  19   2 [ 52] cache[  w]     1 [ 40] cache[ w ]     
+---------------------------------------------------
+  20   2 [ 50] cache[  w]     1 [ 38] cache[ w ]     
+  21   2 [ 48] cache[  w]     1 [ 36] cache[ w ]     
+  22   2 [ 46] cache[  w]     1 [ 34] cache[ w ]     
+  23   2 [ 44] cache[  w]     1 [ 32] cache[ w ]     
+  24   2 [ 42] cache[  w]     1 [ 30] cache[ w ]     
+  25   2 [ 40] cache[  w]     1 [ 28] cache[ w ]     
+  26   2 [ 38] cache[  w]     1 [ 26] cache[ w ]     
+  27   2 [ 36] cache[  w]     1 [ 24] cache[ w ]     
+  28   2 [ 34] cache[  w]     1 [ 22] cache[ w ]     
+  29   2 [ 32] cache[  w]     1 [ 20] cache[ w ]     
+---------------------------------------------------
+  30   2 [ 30] cache[  w]     1 [ 18] cache[ w ]     
+  31   2 [ 28] cache[  w]     1 [ 16] cache[ w ]     
+  32   2 [ 26] cache[  w]     1 [ 14] cache[ w ]     
+  33   2 [ 24] cache[  w]     1 [ 12] cache[ w ]     
+  34   2 [ 22] cache[  w]     1 [ 10] cache[ w ]     
+  35   2 [ 20] cache[  w]     1 [  8] cache[ w ]     
+  36   2 [ 18] cache[  w]     1 [  6] cache[ w ]     
+  37   2 [ 16] cache[  w]     1 [  4] cache[ w ]     
+  38   2 [ 14] cache[  w]     1 [  2] cache[ w ]     
+  39   2 [ 12] cache[  w]     1 [  0] cache[ w ]     
+---------------------------------------------------
+  40   - [   ] cache[  w]     2 [ 11] cache[ w ]     
+  41   - [   ] cache[  w]     2 [ 10] cache[ w ]     
+  42   - [   ] cache[  w]     2 [  9] cache[ w ]     
+  43   - [   ] cache[  w]     2 [  8] cache[ w ]     
+  44   - [   ] cache[  w]     2 [  7] cache[ w ]     
+  45   - [   ] cache[  w]     2 [  6] cache[ w ]     
+  46   - [   ] cache[  w]     2 [  5] cache[ w ]     
+  47   - [   ] cache[  w]     2 [  4] cache[ w ]     
+  48   - [   ] cache[  w]     2 [  3] cache[ w ]     
+  49   - [   ] cache[  w]     2 [  2] cache[ ww]     
+---------------------------------------------------
+  50   - [   ] cache[  w]     2 [  0] cache[ ww]     
+
+Finished time 51
+
+Per-CPU stats
+  CPU 0  utilization 78.43 [ warm 56.86 ]
+  CPU 1  utilization 100.00 [ warm 60.78 ]
+
