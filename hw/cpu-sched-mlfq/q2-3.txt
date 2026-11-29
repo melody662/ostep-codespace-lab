@@ -1,0 +1,278 @@
+Here is the list of inputs:
+OPTIONS jobs 1
+OPTIONS queues 3
+OPTIONS allotments for queue  2 is  10
+OPTIONS quantum length for queue  2 is  10
+OPTIONS allotments for queue  1 is  10
+OPTIONS quantum length for queue  1 is  20
+OPTIONS allotments for queue  0 is  10
+OPTIONS quantum length for queue  0 is  40
+OPTIONS boost 0
+OPTIONS ioTime 5
+OPTIONS stayAfterIO False
+OPTIONS iobump False
+
+
+For each job, three defining characteristics are given:
+  startTime : at what time does the job enter the system
+  runTime   : the total CPU time needed by the job to finish
+  ioFreq    : every ioFreq time units, the job issues an I/O
+              (the I/O takes ioTime units to complete)
+
+Job List:
+  Job  0: startTime   0 - runTime  50 - ioFreq   2
+
+
+Execution Trace:
+
+[ time 0 ] JOB BEGINS by JOB 0
+[ time 0 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 10 TIME 49 (of 50) ]
+[ time 1 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 10 TIME 48 (of 50) ]
+[ time 2 ] IO_START by JOB 0
+IO DONE
+[ time 2 ] IDLE
+[ time 3 ] IDLE
+[ time 4 ] IDLE
+[ time 5 ] IDLE
+[ time 6 ] IDLE
+[ time 7 ] IO_DONE by JOB 0
+[ time 7 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 10 TIME 47 (of 50) ]
+[ time 8 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 10 TIME 46 (of 50) ]
+[ time 9 ] IO_START by JOB 0
+IO DONE
+[ time 9 ] IDLE
+[ time 10 ] IDLE
+[ time 11 ] IDLE
+[ time 12 ] IDLE
+[ time 13 ] IDLE
+[ time 14 ] IO_DONE by JOB 0
+[ time 14 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 10 TIME 45 (of 50) ]
+[ time 15 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 10 TIME 44 (of 50) ]
+[ time 16 ] IO_START by JOB 0
+IO DONE
+[ time 16 ] IDLE
+[ time 17 ] IDLE
+[ time 18 ] IDLE
+[ time 19 ] IDLE
+[ time 20 ] IDLE
+[ time 21 ] IO_DONE by JOB 0
+[ time 21 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 10 TIME 43 (of 50) ]
+[ time 22 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 10 TIME 42 (of 50) ]
+[ time 23 ] IO_START by JOB 0
+IO DONE
+[ time 23 ] IDLE
+[ time 24 ] IDLE
+[ time 25 ] IDLE
+[ time 26 ] IDLE
+[ time 27 ] IDLE
+[ time 28 ] IO_DONE by JOB 0
+[ time 28 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 10 TIME 41 (of 50) ]
+[ time 29 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 10 TIME 40 (of 50) ]
+[ time 30 ] IO_START by JOB 0
+IO DONE
+[ time 30 ] IDLE
+[ time 31 ] IDLE
+[ time 32 ] IDLE
+[ time 33 ] IDLE
+[ time 34 ] IDLE
+[ time 35 ] IO_DONE by JOB 0
+[ time 35 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 9 TIME 39 (of 50) ]
+[ time 36 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 9 TIME 38 (of 50) ]
+[ time 37 ] IO_START by JOB 0
+IO DONE
+[ time 37 ] IDLE
+[ time 38 ] IDLE
+[ time 39 ] IDLE
+[ time 40 ] IDLE
+[ time 41 ] IDLE
+[ time 42 ] IO_DONE by JOB 0
+[ time 42 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 9 TIME 37 (of 50) ]
+[ time 43 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 9 TIME 36 (of 50) ]
+[ time 44 ] IO_START by JOB 0
+IO DONE
+[ time 44 ] IDLE
+[ time 45 ] IDLE
+[ time 46 ] IDLE
+[ time 47 ] IDLE
+[ time 48 ] IDLE
+[ time 49 ] IO_DONE by JOB 0
+[ time 49 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 9 TIME 35 (of 50) ]
+[ time 50 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 9 TIME 34 (of 50) ]
+[ time 51 ] IO_START by JOB 0
+IO DONE
+[ time 51 ] IDLE
+[ time 52 ] IDLE
+[ time 53 ] IDLE
+[ time 54 ] IDLE
+[ time 55 ] IDLE
+[ time 56 ] IO_DONE by JOB 0
+[ time 56 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 9 TIME 33 (of 50) ]
+[ time 57 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 9 TIME 32 (of 50) ]
+[ time 58 ] IO_START by JOB 0
+IO DONE
+[ time 58 ] IDLE
+[ time 59 ] IDLE
+[ time 60 ] IDLE
+[ time 61 ] IDLE
+[ time 62 ] IDLE
+[ time 63 ] IO_DONE by JOB 0
+[ time 63 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 9 TIME 31 (of 50) ]
+[ time 64 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 9 TIME 30 (of 50) ]
+[ time 65 ] IO_START by JOB 0
+IO DONE
+[ time 65 ] IDLE
+[ time 66 ] IDLE
+[ time 67 ] IDLE
+[ time 68 ] IDLE
+[ time 69 ] IDLE
+[ time 70 ] IO_DONE by JOB 0
+[ time 70 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 8 TIME 29 (of 50) ]
+[ time 71 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 8 TIME 28 (of 50) ]
+[ time 72 ] IO_START by JOB 0
+IO DONE
+[ time 72 ] IDLE
+[ time 73 ] IDLE
+[ time 74 ] IDLE
+[ time 75 ] IDLE
+[ time 76 ] IDLE
+[ time 77 ] IO_DONE by JOB 0
+[ time 77 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 8 TIME 27 (of 50) ]
+[ time 78 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 8 TIME 26 (of 50) ]
+[ time 79 ] IO_START by JOB 0
+IO DONE
+[ time 79 ] IDLE
+[ time 80 ] IDLE
+[ time 81 ] IDLE
+[ time 82 ] IDLE
+[ time 83 ] IDLE
+[ time 84 ] IO_DONE by JOB 0
+[ time 84 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 8 TIME 25 (of 50) ]
+[ time 85 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 8 TIME 24 (of 50) ]
+[ time 86 ] IO_START by JOB 0
+IO DONE
+[ time 86 ] IDLE
+[ time 87 ] IDLE
+[ time 88 ] IDLE
+[ time 89 ] IDLE
+[ time 90 ] IDLE
+[ time 91 ] IO_DONE by JOB 0
+[ time 91 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 8 TIME 23 (of 50) ]
+[ time 92 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 8 TIME 22 (of 50) ]
+[ time 93 ] IO_START by JOB 0
+IO DONE
+[ time 93 ] IDLE
+[ time 94 ] IDLE
+[ time 95 ] IDLE
+[ time 96 ] IDLE
+[ time 97 ] IDLE
+[ time 98 ] IO_DONE by JOB 0
+[ time 98 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 8 TIME 21 (of 50) ]
+[ time 99 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 8 TIME 20 (of 50) ]
+[ time 100 ] IO_START by JOB 0
+IO DONE
+[ time 100 ] IDLE
+[ time 101 ] IDLE
+[ time 102 ] IDLE
+[ time 103 ] IDLE
+[ time 104 ] IDLE
+[ time 105 ] IO_DONE by JOB 0
+[ time 105 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 7 TIME 19 (of 50) ]
+[ time 106 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 7 TIME 18 (of 50) ]
+[ time 107 ] IO_START by JOB 0
+IO DONE
+[ time 107 ] IDLE
+[ time 108 ] IDLE
+[ time 109 ] IDLE
+[ time 110 ] IDLE
+[ time 111 ] IDLE
+[ time 112 ] IO_DONE by JOB 0
+[ time 112 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 7 TIME 17 (of 50) ]
+[ time 113 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 7 TIME 16 (of 50) ]
+[ time 114 ] IO_START by JOB 0
+IO DONE
+[ time 114 ] IDLE
+[ time 115 ] IDLE
+[ time 116 ] IDLE
+[ time 117 ] IDLE
+[ time 118 ] IDLE
+[ time 119 ] IO_DONE by JOB 0
+[ time 119 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 7 TIME 15 (of 50) ]
+[ time 120 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 7 TIME 14 (of 50) ]
+[ time 121 ] IO_START by JOB 0
+IO DONE
+[ time 121 ] IDLE
+[ time 122 ] IDLE
+[ time 123 ] IDLE
+[ time 124 ] IDLE
+[ time 125 ] IDLE
+[ time 126 ] IO_DONE by JOB 0
+[ time 126 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 7 TIME 13 (of 50) ]
+[ time 127 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 7 TIME 12 (of 50) ]
+[ time 128 ] IO_START by JOB 0
+IO DONE
+[ time 128 ] IDLE
+[ time 129 ] IDLE
+[ time 130 ] IDLE
+[ time 131 ] IDLE
+[ time 132 ] IDLE
+[ time 133 ] IO_DONE by JOB 0
+[ time 133 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 7 TIME 11 (of 50) ]
+[ time 134 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 7 TIME 10 (of 50) ]
+[ time 135 ] IO_START by JOB 0
+IO DONE
+[ time 135 ] IDLE
+[ time 136 ] IDLE
+[ time 137 ] IDLE
+[ time 138 ] IDLE
+[ time 139 ] IDLE
+[ time 140 ] IO_DONE by JOB 0
+[ time 140 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 6 TIME 9 (of 50) ]
+[ time 141 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 6 TIME 8 (of 50) ]
+[ time 142 ] IO_START by JOB 0
+IO DONE
+[ time 142 ] IDLE
+[ time 143 ] IDLE
+[ time 144 ] IDLE
+[ time 145 ] IDLE
+[ time 146 ] IDLE
+[ time 147 ] IO_DONE by JOB 0
+[ time 147 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 6 TIME 7 (of 50) ]
+[ time 148 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 6 TIME 6 (of 50) ]
+[ time 149 ] IO_START by JOB 0
+IO DONE
+[ time 149 ] IDLE
+[ time 150 ] IDLE
+[ time 151 ] IDLE
+[ time 152 ] IDLE
+[ time 153 ] IDLE
+[ time 154 ] IO_DONE by JOB 0
+[ time 154 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 6 TIME 5 (of 50) ]
+[ time 155 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 6 TIME 4 (of 50) ]
+[ time 156 ] IO_START by JOB 0
+IO DONE
+[ time 156 ] IDLE
+[ time 157 ] IDLE
+[ time 158 ] IDLE
+[ time 159 ] IDLE
+[ time 160 ] IDLE
+[ time 161 ] IO_DONE by JOB 0
+[ time 161 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 6 TIME 3 (of 50) ]
+[ time 162 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 6 TIME 2 (of 50) ]
+[ time 163 ] IO_START by JOB 0
+IO DONE
+[ time 163 ] IDLE
+[ time 164 ] IDLE
+[ time 165 ] IDLE
+[ time 166 ] IDLE
+[ time 167 ] IDLE
+[ time 168 ] IO_DONE by JOB 0
+[ time 168 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 6 TIME 1 (of 50) ]
+[ time 169 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 6 TIME 0 (of 50) ]
+[ time 170 ] FINISHED JOB 0
+
+Final statistics:
+  Job  0: startTime   0 - response   0 - turnaround 170
+
+  Avg  0: startTime n/a - response 0.00 - turnaround 170.00
+
+

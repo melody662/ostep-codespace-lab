@@ -1,0 +1,206 @@
+Here is the list of inputs:
+OPTIONS jobs 2
+OPTIONS queues 2
+OPTIONS allotments for queue  1 is  20
+OPTIONS quantum length for queue  1 is  10
+OPTIONS allotments for queue  0 is  20
+OPTIONS quantum length for queue  0 is  10
+OPTIONS boost 0
+OPTIONS ioTime 5
+OPTIONS stayAfterIO False
+OPTIONS iobump False
+
+
+For each job, three defining characteristics are given:
+  startTime : at what time does the job enter the system
+  runTime   : the total CPU time needed by the job to finish
+  ioFreq    : every ioFreq time units, the job issues an I/O
+              (the I/O takes ioTime units to complete)
+
+Job List:
+  Job  0: startTime   0 - runTime  15 - ioFreq   5
+  Job  1: startTime   0 - runTime  77 - ioFreq   7
+
+
+Execution Trace:
+
+[ time 0 ] JOB BEGINS by JOB 0
+[ time 0 ] JOB BEGINS by JOB 1
+[ time 0 ] Run JOB 0 at PRIORITY 1 [ TICKS 9 ALLOT 20 TIME 14 (of 15) ]
+[ time 1 ] Run JOB 0 at PRIORITY 1 [ TICKS 8 ALLOT 20 TIME 13 (of 15) ]
+[ time 2 ] Run JOB 0 at PRIORITY 1 [ TICKS 7 ALLOT 20 TIME 12 (of 15) ]
+[ time 3 ] Run JOB 0 at PRIORITY 1 [ TICKS 6 ALLOT 20 TIME 11 (of 15) ]
+[ time 4 ] Run JOB 0 at PRIORITY 1 [ TICKS 5 ALLOT 20 TIME 10 (of 15) ]
+[ time 5 ] IO_START by JOB 0
+IO DONE
+[ time 5 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 20 TIME 76 (of 77) ]
+[ time 6 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 20 TIME 75 (of 77) ]
+[ time 7 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 20 TIME 74 (of 77) ]
+[ time 8 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 20 TIME 73 (of 77) ]
+[ time 9 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 20 TIME 72 (of 77) ]
+[ time 10 ] IO_DONE by JOB 0
+[ time 10 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 20 TIME 71 (of 77) ]
+[ time 11 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 20 TIME 70 (of 77) ]
+[ time 12 ] IO_START by JOB 1
+IO DONE
+[ time 12 ] Run JOB 0 at PRIORITY 1 [ TICKS 4 ALLOT 20 TIME 9 (of 15) ]
+[ time 13 ] Run JOB 0 at PRIORITY 1 [ TICKS 3 ALLOT 20 TIME 8 (of 15) ]
+[ time 14 ] Run JOB 0 at PRIORITY 1 [ TICKS 2 ALLOT 20 TIME 7 (of 15) ]
+[ time 15 ] Run JOB 0 at PRIORITY 1 [ TICKS 1 ALLOT 20 TIME 6 (of 15) ]
+[ time 16 ] Run JOB 0 at PRIORITY 1 [ TICKS 0 ALLOT 20 TIME 5 (of 15) ]
+[ time 17 ] IO_START by JOB 0
+IO DONE
+[ time 17 ] IO_DONE by JOB 1
+[ time 17 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 20 TIME 69 (of 77) ]
+[ time 18 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 20 TIME 68 (of 77) ]
+[ time 19 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 20 TIME 67 (of 77) ]
+[ time 20 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 19 TIME 66 (of 77) ]
+[ time 21 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 19 TIME 65 (of 77) ]
+[ time 22 ] IO_DONE by JOB 0
+[ time 22 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 19 TIME 64 (of 77) ]
+[ time 23 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 19 TIME 63 (of 77) ]
+[ time 24 ] IO_START by JOB 1
+IO DONE
+[ time 24 ] Run JOB 0 at PRIORITY 1 [ TICKS 9 ALLOT 19 TIME 4 (of 15) ]
+[ time 25 ] Run JOB 0 at PRIORITY 1 [ TICKS 8 ALLOT 19 TIME 3 (of 15) ]
+[ time 26 ] Run JOB 0 at PRIORITY 1 [ TICKS 7 ALLOT 19 TIME 2 (of 15) ]
+[ time 27 ] Run JOB 0 at PRIORITY 1 [ TICKS 6 ALLOT 19 TIME 1 (of 15) ]
+[ time 28 ] Run JOB 0 at PRIORITY 1 [ TICKS 5 ALLOT 19 TIME 0 (of 15) ]
+[ time 29 ] FINISHED JOB 0
+[ time 29 ] IO_DONE by JOB 1
+[ time 29 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 19 TIME 62 (of 77) ]
+[ time 30 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 19 TIME 61 (of 77) ]
+[ time 31 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 19 TIME 60 (of 77) ]
+[ time 32 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 19 TIME 59 (of 77) ]
+[ time 33 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 19 TIME 58 (of 77) ]
+[ time 34 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 19 TIME 57 (of 77) ]
+[ time 35 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 18 TIME 56 (of 77) ]
+[ time 36 ] IO_START by JOB 1
+IO DONE
+[ time 36 ] IDLE
+[ time 37 ] IDLE
+[ time 38 ] IDLE
+[ time 39 ] IDLE
+[ time 40 ] IDLE
+[ time 41 ] IO_DONE by JOB 1
+[ time 41 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 18 TIME 55 (of 77) ]
+[ time 42 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 18 TIME 54 (of 77) ]
+[ time 43 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 18 TIME 53 (of 77) ]
+[ time 44 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 18 TIME 52 (of 77) ]
+[ time 45 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 18 TIME 51 (of 77) ]
+[ time 46 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 18 TIME 50 (of 77) ]
+[ time 47 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 18 TIME 49 (of 77) ]
+[ time 48 ] IO_START by JOB 1
+IO DONE
+[ time 48 ] IDLE
+[ time 49 ] IDLE
+[ time 50 ] IDLE
+[ time 51 ] IDLE
+[ time 52 ] IDLE
+[ time 53 ] IO_DONE by JOB 1
+[ time 53 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 18 TIME 48 (of 77) ]
+[ time 54 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 18 TIME 47 (of 77) ]
+[ time 55 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 17 TIME 46 (of 77) ]
+[ time 56 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 17 TIME 45 (of 77) ]
+[ time 57 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 17 TIME 44 (of 77) ]
+[ time 58 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 17 TIME 43 (of 77) ]
+[ time 59 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 17 TIME 42 (of 77) ]
+[ time 60 ] IO_START by JOB 1
+IO DONE
+[ time 60 ] IDLE
+[ time 61 ] IDLE
+[ time 62 ] IDLE
+[ time 63 ] IDLE
+[ time 64 ] IDLE
+[ time 65 ] IO_DONE by JOB 1
+[ time 65 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 17 TIME 41 (of 77) ]
+[ time 66 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 17 TIME 40 (of 77) ]
+[ time 67 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 17 TIME 39 (of 77) ]
+[ time 68 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 17 TIME 38 (of 77) ]
+[ time 69 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 17 TIME 37 (of 77) ]
+[ time 70 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 16 TIME 36 (of 77) ]
+[ time 71 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 16 TIME 35 (of 77) ]
+[ time 72 ] IO_START by JOB 1
+IO DONE
+[ time 72 ] IDLE
+[ time 73 ] IDLE
+[ time 74 ] IDLE
+[ time 75 ] IDLE
+[ time 76 ] IDLE
+[ time 77 ] IO_DONE by JOB 1
+[ time 77 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 16 TIME 34 (of 77) ]
+[ time 78 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 16 TIME 33 (of 77) ]
+[ time 79 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 16 TIME 32 (of 77) ]
+[ time 80 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 16 TIME 31 (of 77) ]
+[ time 81 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 16 TIME 30 (of 77) ]
+[ time 82 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 16 TIME 29 (of 77) ]
+[ time 83 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 16 TIME 28 (of 77) ]
+[ time 84 ] IO_START by JOB 1
+IO DONE
+[ time 84 ] IDLE
+[ time 85 ] IDLE
+[ time 86 ] IDLE
+[ time 87 ] IDLE
+[ time 88 ] IDLE
+[ time 89 ] IO_DONE by JOB 1
+[ time 89 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 16 TIME 27 (of 77) ]
+[ time 90 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 15 TIME 26 (of 77) ]
+[ time 91 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 15 TIME 25 (of 77) ]
+[ time 92 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 15 TIME 24 (of 77) ]
+[ time 93 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 15 TIME 23 (of 77) ]
+[ time 94 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 15 TIME 22 (of 77) ]
+[ time 95 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 15 TIME 21 (of 77) ]
+[ time 96 ] IO_START by JOB 1
+IO DONE
+[ time 96 ] IDLE
+[ time 97 ] IDLE
+[ time 98 ] IDLE
+[ time 99 ] IDLE
+[ time 100 ] IDLE
+[ time 101 ] IO_DONE by JOB 1
+[ time 101 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 15 TIME 20 (of 77) ]
+[ time 102 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 15 TIME 19 (of 77) ]
+[ time 103 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 15 TIME 18 (of 77) ]
+[ time 104 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 15 TIME 17 (of 77) ]
+[ time 105 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 14 TIME 16 (of 77) ]
+[ time 106 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 14 TIME 15 (of 77) ]
+[ time 107 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 14 TIME 14 (of 77) ]
+[ time 108 ] IO_START by JOB 1
+IO DONE
+[ time 108 ] IDLE
+[ time 109 ] IDLE
+[ time 110 ] IDLE
+[ time 111 ] IDLE
+[ time 112 ] IDLE
+[ time 113 ] IO_DONE by JOB 1
+[ time 113 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 14 TIME 13 (of 77) ]
+[ time 114 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 14 TIME 12 (of 77) ]
+[ time 115 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 14 TIME 11 (of 77) ]
+[ time 116 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 14 TIME 10 (of 77) ]
+[ time 117 ] Run JOB 1 at PRIORITY 1 [ TICKS 2 ALLOT 14 TIME 9 (of 77) ]
+[ time 118 ] Run JOB 1 at PRIORITY 1 [ TICKS 1 ALLOT 14 TIME 8 (of 77) ]
+[ time 119 ] Run JOB 1 at PRIORITY 1 [ TICKS 0 ALLOT 14 TIME 7 (of 77) ]
+[ time 120 ] IO_START by JOB 1
+IO DONE
+[ time 120 ] IDLE
+[ time 121 ] IDLE
+[ time 122 ] IDLE
+[ time 123 ] IDLE
+[ time 124 ] IDLE
+[ time 125 ] IO_DONE by JOB 1
+[ time 125 ] Run JOB 1 at PRIORITY 1 [ TICKS 9 ALLOT 13 TIME 6 (of 77) ]
+[ time 126 ] Run JOB 1 at PRIORITY 1 [ TICKS 8 ALLOT 13 TIME 5 (of 77) ]
+[ time 127 ] Run JOB 1 at PRIORITY 1 [ TICKS 7 ALLOT 13 TIME 4 (of 77) ]
+[ time 128 ] Run JOB 1 at PRIORITY 1 [ TICKS 6 ALLOT 13 TIME 3 (of 77) ]
+[ time 129 ] Run JOB 1 at PRIORITY 1 [ TICKS 5 ALLOT 13 TIME 2 (of 77) ]
+[ time 130 ] Run JOB 1 at PRIORITY 1 [ TICKS 4 ALLOT 13 TIME 1 (of 77) ]
+[ time 131 ] Run JOB 1 at PRIORITY 1 [ TICKS 3 ALLOT 13 TIME 0 (of 77) ]
+[ time 132 ] FINISHED JOB 1
+
+Final statistics:
+  Job  0: startTime   0 - response   0 - turnaround  29
+  Job  1: startTime   0 - response   5 - turnaround 132
+
+  Avg  1: startTime n/a - response 2.50 - turnaround 80.50
+
+

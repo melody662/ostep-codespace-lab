@@ -1,0 +1,82 @@
+Here is the list of inputs:
+OPTIONS jobs 1
+OPTIONS queues 1
+OPTIONS allotments for queue  0 is  10
+OPTIONS quantum length for queue  0 is  10
+OPTIONS boost 0
+OPTIONS ioTime 5
+OPTIONS stayAfterIO False
+OPTIONS iobump False
+
+
+For each job, three defining characteristics are given:
+  startTime : at what time does the job enter the system
+  runTime   : the total CPU time needed by the job to finish
+  ioFreq    : every ioFreq time units, the job issues an I/O
+              (the I/O takes ioTime units to complete)
+
+Job List:
+  Job  0: startTime   0 - runTime  50 - ioFreq   0
+
+
+Execution Trace:
+
+[ time 0 ] JOB BEGINS by JOB 0
+[ time 0 ] Run JOB 0 at PRIORITY 0 [ TICKS 9 ALLOT 10 TIME 49 (of 50) ]
+[ time 1 ] Run JOB 0 at PRIORITY 0 [ TICKS 8 ALLOT 10 TIME 48 (of 50) ]
+[ time 2 ] Run JOB 0 at PRIORITY 0 [ TICKS 7 ALLOT 10 TIME 47 (of 50) ]
+[ time 3 ] Run JOB 0 at PRIORITY 0 [ TICKS 6 ALLOT 10 TIME 46 (of 50) ]
+[ time 4 ] Run JOB 0 at PRIORITY 0 [ TICKS 5 ALLOT 10 TIME 45 (of 50) ]
+[ time 5 ] Run JOB 0 at PRIORITY 0 [ TICKS 4 ALLOT 10 TIME 44 (of 50) ]
+[ time 6 ] Run JOB 0 at PRIORITY 0 [ TICKS 3 ALLOT 10 TIME 43 (of 50) ]
+[ time 7 ] Run JOB 0 at PRIORITY 0 [ TICKS 2 ALLOT 10 TIME 42 (of 50) ]
+[ time 8 ] Run JOB 0 at PRIORITY 0 [ TICKS 1 ALLOT 10 TIME 41 (of 50) ]
+[ time 9 ] Run JOB 0 at PRIORITY 0 [ TICKS 0 ALLOT 10 TIME 40 (of 50) ]
+[ time 10 ] Run JOB 0 at PRIORITY 0 [ TICKS 9 ALLOT 9 TIME 39 (of 50) ]
+[ time 11 ] Run JOB 0 at PRIORITY 0 [ TICKS 8 ALLOT 9 TIME 38 (of 50) ]
+[ time 12 ] Run JOB 0 at PRIORITY 0 [ TICKS 7 ALLOT 9 TIME 37 (of 50) ]
+[ time 13 ] Run JOB 0 at PRIORITY 0 [ TICKS 6 ALLOT 9 TIME 36 (of 50) ]
+[ time 14 ] Run JOB 0 at PRIORITY 0 [ TICKS 5 ALLOT 9 TIME 35 (of 50) ]
+[ time 15 ] Run JOB 0 at PRIORITY 0 [ TICKS 4 ALLOT 9 TIME 34 (of 50) ]
+[ time 16 ] Run JOB 0 at PRIORITY 0 [ TICKS 3 ALLOT 9 TIME 33 (of 50) ]
+[ time 17 ] Run JOB 0 at PRIORITY 0 [ TICKS 2 ALLOT 9 TIME 32 (of 50) ]
+[ time 18 ] Run JOB 0 at PRIORITY 0 [ TICKS 1 ALLOT 9 TIME 31 (of 50) ]
+[ time 19 ] Run JOB 0 at PRIORITY 0 [ TICKS 0 ALLOT 9 TIME 30 (of 50) ]
+[ time 20 ] Run JOB 0 at PRIORITY 0 [ TICKS 9 ALLOT 8 TIME 29 (of 50) ]
+[ time 21 ] Run JOB 0 at PRIORITY 0 [ TICKS 8 ALLOT 8 TIME 28 (of 50) ]
+[ time 22 ] Run JOB 0 at PRIORITY 0 [ TICKS 7 ALLOT 8 TIME 27 (of 50) ]
+[ time 23 ] Run JOB 0 at PRIORITY 0 [ TICKS 6 ALLOT 8 TIME 26 (of 50) ]
+[ time 24 ] Run JOB 0 at PRIORITY 0 [ TICKS 5 ALLOT 8 TIME 25 (of 50) ]
+[ time 25 ] Run JOB 0 at PRIORITY 0 [ TICKS 4 ALLOT 8 TIME 24 (of 50) ]
+[ time 26 ] Run JOB 0 at PRIORITY 0 [ TICKS 3 ALLOT 8 TIME 23 (of 50) ]
+[ time 27 ] Run JOB 0 at PRIORITY 0 [ TICKS 2 ALLOT 8 TIME 22 (of 50) ]
+[ time 28 ] Run JOB 0 at PRIORITY 0 [ TICKS 1 ALLOT 8 TIME 21 (of 50) ]
+[ time 29 ] Run JOB 0 at PRIORITY 0 [ TICKS 0 ALLOT 8 TIME 20 (of 50) ]
+[ time 30 ] Run JOB 0 at PRIORITY 0 [ TICKS 9 ALLOT 7 TIME 19 (of 50) ]
+[ time 31 ] Run JOB 0 at PRIORITY 0 [ TICKS 8 ALLOT 7 TIME 18 (of 50) ]
+[ time 32 ] Run JOB 0 at PRIORITY 0 [ TICKS 7 ALLOT 7 TIME 17 (of 50) ]
+[ time 33 ] Run JOB 0 at PRIORITY 0 [ TICKS 6 ALLOT 7 TIME 16 (of 50) ]
+[ time 34 ] Run JOB 0 at PRIORITY 0 [ TICKS 5 ALLOT 7 TIME 15 (of 50) ]
+[ time 35 ] Run JOB 0 at PRIORITY 0 [ TICKS 4 ALLOT 7 TIME 14 (of 50) ]
+[ time 36 ] Run JOB 0 at PRIORITY 0 [ TICKS 3 ALLOT 7 TIME 13 (of 50) ]
+[ time 37 ] Run JOB 0 at PRIORITY 0 [ TICKS 2 ALLOT 7 TIME 12 (of 50) ]
+[ time 38 ] Run JOB 0 at PRIORITY 0 [ TICKS 1 ALLOT 7 TIME 11 (of 50) ]
+[ time 39 ] Run JOB 0 at PRIORITY 0 [ TICKS 0 ALLOT 7 TIME 10 (of 50) ]
+[ time 40 ] Run JOB 0 at PRIORITY 0 [ TICKS 9 ALLOT 6 TIME 9 (of 50) ]
+[ time 41 ] Run JOB 0 at PRIORITY 0 [ TICKS 8 ALLOT 6 TIME 8 (of 50) ]
+[ time 42 ] Run JOB 0 at PRIORITY 0 [ TICKS 7 ALLOT 6 TIME 7 (of 50) ]
+[ time 43 ] Run JOB 0 at PRIORITY 0 [ TICKS 6 ALLOT 6 TIME 6 (of 50) ]
+[ time 44 ] Run JOB 0 at PRIORITY 0 [ TICKS 5 ALLOT 6 TIME 5 (of 50) ]
+[ time 45 ] Run JOB 0 at PRIORITY 0 [ TICKS 4 ALLOT 6 TIME 4 (of 50) ]
+[ time 46 ] Run JOB 0 at PRIORITY 0 [ TICKS 3 ALLOT 6 TIME 3 (of 50) ]
+[ time 47 ] Run JOB 0 at PRIORITY 0 [ TICKS 2 ALLOT 6 TIME 2 (of 50) ]
+[ time 48 ] Run JOB 0 at PRIORITY 0 [ TICKS 1 ALLOT 6 TIME 1 (of 50) ]
+[ time 49 ] Run JOB 0 at PRIORITY 0 [ TICKS 0 ALLOT 6 TIME 0 (of 50) ]
+[ time 50 ] FINISHED JOB 0
+
+Final statistics:
+  Job  0: startTime   0 - response   0 - turnaround  50
+
+  Avg  0: startTime n/a - response 0.00 - turnaround 50.00
+
+

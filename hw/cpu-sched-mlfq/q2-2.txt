@@ -1,0 +1,156 @@
+Here is the list of inputs:
+OPTIONS jobs 1
+OPTIONS queues 3
+OPTIONS allotments for queue  2 is  10
+OPTIONS quantum length for queue  2 is  10
+OPTIONS allotments for queue  1 is  10
+OPTIONS quantum length for queue  1 is  20
+OPTIONS allotments for queue  0 is  10
+OPTIONS quantum length for queue  0 is  40
+OPTIONS boost 0
+OPTIONS ioTime 5
+OPTIONS stayAfterIO False
+OPTIONS iobump False
+
+
+For each job, three defining characteristics are given:
+  startTime : at what time does the job enter the system
+  runTime   : the total CPU time needed by the job to finish
+  ioFreq    : every ioFreq time units, the job issues an I/O
+              (the I/O takes ioTime units to complete)
+
+Job List:
+  Job  0: startTime 100 - runTime  20 - ioFreq   0
+
+
+Execution Trace:
+
+[ time 0 ] IDLE
+[ time 1 ] IDLE
+[ time 2 ] IDLE
+[ time 3 ] IDLE
+[ time 4 ] IDLE
+[ time 5 ] IDLE
+[ time 6 ] IDLE
+[ time 7 ] IDLE
+[ time 8 ] IDLE
+[ time 9 ] IDLE
+[ time 10 ] IDLE
+[ time 11 ] IDLE
+[ time 12 ] IDLE
+[ time 13 ] IDLE
+[ time 14 ] IDLE
+[ time 15 ] IDLE
+[ time 16 ] IDLE
+[ time 17 ] IDLE
+[ time 18 ] IDLE
+[ time 19 ] IDLE
+[ time 20 ] IDLE
+[ time 21 ] IDLE
+[ time 22 ] IDLE
+[ time 23 ] IDLE
+[ time 24 ] IDLE
+[ time 25 ] IDLE
+[ time 26 ] IDLE
+[ time 27 ] IDLE
+[ time 28 ] IDLE
+[ time 29 ] IDLE
+[ time 30 ] IDLE
+[ time 31 ] IDLE
+[ time 32 ] IDLE
+[ time 33 ] IDLE
+[ time 34 ] IDLE
+[ time 35 ] IDLE
+[ time 36 ] IDLE
+[ time 37 ] IDLE
+[ time 38 ] IDLE
+[ time 39 ] IDLE
+[ time 40 ] IDLE
+[ time 41 ] IDLE
+[ time 42 ] IDLE
+[ time 43 ] IDLE
+[ time 44 ] IDLE
+[ time 45 ] IDLE
+[ time 46 ] IDLE
+[ time 47 ] IDLE
+[ time 48 ] IDLE
+[ time 49 ] IDLE
+[ time 50 ] IDLE
+[ time 51 ] IDLE
+[ time 52 ] IDLE
+[ time 53 ] IDLE
+[ time 54 ] IDLE
+[ time 55 ] IDLE
+[ time 56 ] IDLE
+[ time 57 ] IDLE
+[ time 58 ] IDLE
+[ time 59 ] IDLE
+[ time 60 ] IDLE
+[ time 61 ] IDLE
+[ time 62 ] IDLE
+[ time 63 ] IDLE
+[ time 64 ] IDLE
+[ time 65 ] IDLE
+[ time 66 ] IDLE
+[ time 67 ] IDLE
+[ time 68 ] IDLE
+[ time 69 ] IDLE
+[ time 70 ] IDLE
+[ time 71 ] IDLE
+[ time 72 ] IDLE
+[ time 73 ] IDLE
+[ time 74 ] IDLE
+[ time 75 ] IDLE
+[ time 76 ] IDLE
+[ time 77 ] IDLE
+[ time 78 ] IDLE
+[ time 79 ] IDLE
+[ time 80 ] IDLE
+[ time 81 ] IDLE
+[ time 82 ] IDLE
+[ time 83 ] IDLE
+[ time 84 ] IDLE
+[ time 85 ] IDLE
+[ time 86 ] IDLE
+[ time 87 ] IDLE
+[ time 88 ] IDLE
+[ time 89 ] IDLE
+[ time 90 ] IDLE
+[ time 91 ] IDLE
+[ time 92 ] IDLE
+[ time 93 ] IDLE
+[ time 94 ] IDLE
+[ time 95 ] IDLE
+[ time 96 ] IDLE
+[ time 97 ] IDLE
+[ time 98 ] IDLE
+[ time 99 ] IDLE
+[ time 100 ] JOB BEGINS by JOB 0
+[ time 100 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 10 TIME 19 (of 20) ]
+[ time 101 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 10 TIME 18 (of 20) ]
+[ time 102 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 10 TIME 17 (of 20) ]
+[ time 103 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 10 TIME 16 (of 20) ]
+[ time 104 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 10 TIME 15 (of 20) ]
+[ time 105 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 10 TIME 14 (of 20) ]
+[ time 106 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 10 TIME 13 (of 20) ]
+[ time 107 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 10 TIME 12 (of 20) ]
+[ time 108 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 10 TIME 11 (of 20) ]
+[ time 109 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 10 TIME 10 (of 20) ]
+[ time 110 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 9 TIME 9 (of 20) ]
+[ time 111 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 9 TIME 8 (of 20) ]
+[ time 112 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 9 TIME 7 (of 20) ]
+[ time 113 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 9 TIME 6 (of 20) ]
+[ time 114 ] Run JOB 0 at PRIORITY 2 [ TICKS 5 ALLOT 9 TIME 5 (of 20) ]
+[ time 115 ] Run JOB 0 at PRIORITY 2 [ TICKS 4 ALLOT 9 TIME 4 (of 20) ]
+[ time 116 ] Run JOB 0 at PRIORITY 2 [ TICKS 3 ALLOT 9 TIME 3 (of 20) ]
+[ time 117 ] Run JOB 0 at PRIORITY 2 [ TICKS 2 ALLOT 9 TIME 2 (of 20) ]
+[ time 118 ] Run JOB 0 at PRIORITY 2 [ TICKS 1 ALLOT 9 TIME 1 (of 20) ]
+[ time 119 ] Run JOB 0 at PRIORITY 2 [ TICKS 0 ALLOT 9 TIME 0 (of 20) ]
+[ time 120 ] FINISHED JOB 0
+
+Final statistics:
+  Job  0: startTime 100 - response   0 - turnaround  20
+
+  Avg  0: startTime n/a - response 0.00 - turnaround 20.00
+
+
