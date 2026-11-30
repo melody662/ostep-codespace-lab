@@ -158,13 +158,47 @@ seed=3
 
 
 ## Q2
-
+Now run with two specific jobs: each of length 10, but one (job 0) with 1 ticket and the other (job 1) with 100 (e.g., -l 10:1,10:100). What happens when the number of tickets is so imbalanced? Will job 0 ever run before job 1 completes? How often? In general, what does such a ticket imbalance do to the behavior of lottery scheduling?
 
 - Prediction / 预测：
-执行命令：
+执行命令：python3 lottery.py -l 10:1,10:100 
+ARG jlist 10:1,10:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 10, tickets = 1 )
+  Job 1 ( length = 10, tickets = 100 )
 
 
-- Reasoning / 理由：
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+
+总彩票一共 101 张，Job1 拥有 100 张彩票，被抽中的概率远高于仅有 1 张彩票的 Job0。Job0 存在很小概率在 Job1 完成之前抢到 CPU 运行一个时间片，但概率很低。大概率会出现 Job1 连续被选中、先跑完 10 个时间片的情况；彩票严重失衡时，彩票数量多的作业会占据绝大多数 CPU 时间。
+
+- Reasoning / 理由：彩票调度每次抽签，在当前所有存活作业的彩票池中随机选一张彩票。Job0 中奖概率为 1/101 ≈ 0.99%，Job1 中奖概率为 100/101 ≈ 99.01%。Job0 的中奖概率大于 0，所以理论上存在机会在 Job1 跑完之前获得调度；但概率极低。Job1 需要累计拿到 10 个时间片才能完成，在这 10 轮抽签过程中，每一轮都只有约 0.99% 的概率选中 Job0。如果一直没有抽到 Job0，Job1 会连续拿到时间片优先结束。
 
 - Verified result / 验证结果：
 
