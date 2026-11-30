@@ -960,13 +960,984 @@ Random 902166
 - Analysis / 分析：量子大小决定彩票调度多久触发一次抽签。量子变大，抽签频次降低，单次抽签的影响被放大。在彩票数量悬殊的场景下，高彩票作业一旦被选中，就会长时间占用 CPU，低彩票作业获得调度的机会进一步减少。彩票调度的概率公平特性在量子较大时会被削弱，调度结果更容易出现资源垄断，低彩票作业的响应延迟会比小量子的情况更差。
 
 ## Q5
-
+Can you make a version of the graph that is found in the chapter? What else would be worth exploring? How would the graph look with a stride scheduler?
 
 - Prediction / 预测：
-执行命令：
+组1
+执行命令：python3 lottery.py -l 10:1,10:100
+ARG jlist 10:1,10:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
 
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 10, tickets = 1 )
+  Job 1 ( length = 10, tickets = 100 )
+
+
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+
+本次总运行时长很短，抽签样本数量少，随机带来的偏差会比较大，公平误差较高。Job0 理论目标份额约为 0.0099，单次仿真很容易偏离这个值，Job0 大概率很难抢到 CPU 时间片。
+
+组2
+执行命令：python3 lottery.py -l 25:1,25:100
+ARG jlist 25:1,25:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 25, tickets = 1 )
+  Job 1 ( length = 25, tickets = 100 )
+
+
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+Random 310147
+Random 729832
+Random 898839
+Random 683984
+Random 472143
+Random 100701
+Random 434172
+Random 610887
+Random 913011
+Random 966607
+Random 477010
+Random 865310
+Random 260492
+Random 805028
+Random 548699
+Random 14041
+Random 719705
+Random 398823
+Random 824845
+Random 668153
+Random 1142
+Random 493578
+Random 867603
+Random 243911
+Random 325204
+Random 870472
+Random 191067
+Random 567511
+Random 238616
+Random 967541
+
+总时长相比上一组增加到 50，抽签次数变多，公平误差大概率会比总时长 20 的组别更小，但依旧存在明显随机抖动。Job0 的目标份额约 0.0099，虽然中奖概率低，更多的抽签机会让它有机会抽到少量 CPU 时间。
+
+组3
+执行命令：python3 lottery.py -l 50:1,50:100
+ARG jlist 50:1,50:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 50, tickets = 1 )
+  Job 1 ( length = 50, tickets = 100 )
+
+
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+Random 310147
+Random 729832
+Random 898839
+Random 683984
+Random 472143
+Random 100701
+Random 434172
+Random 610887
+Random 913011
+Random 966607
+Random 477010
+Random 865310
+Random 260492
+Random 805028
+Random 548699
+Random 14041
+Random 719705
+Random 398823
+Random 824845
+Random 668153
+Random 1142
+Random 493578
+Random 867603
+Random 243911
+Random 325204
+Random 870472
+Random 191067
+Random 567511
+Random 238616
+Random 967541
+Random 803180
+Random 447970
+Random 80445
+Random 320054
+Random 507941
+Random 932834
+Random 109057
+Random 551267
+Random 706562
+Random 547441
+Random 814467
+Random 540284
+Random 963839
+Random 603186
+Random 587617
+Random 444989
+Random 596287
+Random 384901
+Random 575651
+Random 290329
+Random 189391
+Random 186729
+Random 612773
+Random 656660
+Random 476531
+Random 89824
+Random 757604
+Random 876771
+Random 923381
+Random 842461
+Random 898174
+Random 923083
+Random 540600
+Random 391296
+Random 705284
+Random 275634
+Random 811629
+Random 849486
+Random 895039
+Random 589801
+Random 949765
+Random 579695
+Random 450563
+Random 660246
+Random 996258
+Random 916942
+Random 793325
+Random 82373
+Random 612783
+Random 486444
+
+总时长提升到 100，抽签样本进一步增多，公平误差有机会相比前面两组下降。Job0 目标份额约 0.0099，更多的抽签次数增加了抽中 Job0 的可能性，但因为 Job0 彩票占比很低，仍然存在全程无法被选中的情况，随机抖动依旧存在。
+
+组4
+执行命令：python3 lottery.py -l 100:1,100:100
+ARG jlist 100:1,100:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 100, tickets = 1 )
+  Job 1 ( length = 100, tickets = 100 )
+
+
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+Random 310147
+Random 729832
+Random 898839
+Random 683984
+Random 472143
+Random 100701
+Random 434172
+Random 610887
+Random 913011
+Random 966607
+Random 477010
+Random 865310
+Random 260492
+Random 805028
+Random 548699
+Random 14041
+Random 719705
+Random 398823
+Random 824845
+Random 668153
+Random 1142
+Random 493578
+Random 867603
+Random 243911
+Random 325204
+Random 870472
+Random 191067
+Random 567511
+Random 238616
+Random 967541
+Random 803180
+Random 447970
+Random 80445
+Random 320054
+Random 507941
+Random 932834
+Random 109057
+Random 551267
+Random 706562
+Random 547441
+Random 814467
+Random 540284
+Random 963839
+Random 603186
+Random 587617
+Random 444989
+Random 596287
+Random 384901
+Random 575651
+Random 290329
+Random 189391
+Random 186729
+Random 612773
+Random 656660
+Random 476531
+Random 89824
+Random 757604
+Random 876771
+Random 923381
+Random 842461
+Random 898174
+Random 923083
+Random 540600
+Random 391296
+Random 705284
+Random 275634
+Random 811629
+Random 849486
+Random 895039
+Random 589801
+Random 949765
+Random 579695
+Random 450563
+Random 660246
+Random 996258
+Random 916942
+Random 793325
+Random 82373
+Random 612783
+Random 486444
+Random 630147
+Random 845078
+Random 243035
+Random 731489
+Random 117134
+Random 220460
+Random 794583
+Random 332536
+Random 815913
+Random 100607
+Random 146358
+Random 697671
+Random 45234
+Random 573866
+Random 910016
+Random 534198
+Random 680589
+Random 26696
+Random 635000
+Random 606339
+Random 575953
+Random 391209
+Random 370140
+Random 980517
+Random 36392
+Random 21636
+Random 961032
+Random 184972
+Random 123895
+Random 210576
+Random 800747
+Random 936970
+Random 22782
+Random 425619
+Random 101500
+Random 259920
+Random 220829
+Random 646926
+Random 350294
+Random 180318
+Random 503637
+Random 39378
+Random 100921
+Random 988236
+Random 199355
+Random 358555
+Random 731599
+Random 838327
+Random 918482
+Random 169424
+Random 672641
+Random 966549
+Random 58051
+Random 676202
+Random 845425
+Random 342312
+Random 250687
+Random 596791
+Random 442314
+Random 174819
+Random 471625
+Random 409905
+Random 569113
+Random 508600
+Random 311446
+Random 357152
+Random 837662
+Random 250932
+Random 560600
+Random 12436
+Random 741575
+Random 335916
+Random 45696
+Random 280883
+Random 240130
+Random 953130
+Random 352225
+Random 287878
+Random 359201
+Random 946906
+Random 633748
+Random 621077
+Random 715620
+Random 388017
+Random 414418
+Random 650833
+Random 1524
+Random 192309
+Random 334402
+Random 239416
+Random 637400
+Random 378648
+Random 875424
+Random 568151
+Random 414406
+Random 402267
+Random 701830
+Random 418226
+Random 662196
+Random 46779
+
+总时长提升至 200，抽签次数进一步增加，Job0 获得 CPU 时间的概率相比前面几组更高。理论上公平误差有机会继续变小，但由于 Job0 彩票占比极低，在这一次固定随机序列下，依然有可能全程无法被选中，随机波动仍然存在。
+
+组5
+执行命令：python3 lottery.py -l 250:1,250:100
+ARG jlist 250:1,250:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 250, tickets = 1 )
+  Job 1 ( length = 250, tickets = 100 )
+
+
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+Random 310147
+Random 729832
+Random 898839
+Random 683984
+Random 472143
+Random 100701
+Random 434172
+Random 610887
+Random 913011
+Random 966607
+Random 477010
+Random 865310
+Random 260492
+Random 805028
+Random 548699
+Random 14041
+Random 719705
+Random 398823
+Random 824845
+Random 668153
+Random 1142
+Random 493578
+Random 867603
+Random 243911
+Random 325204
+Random 870472
+Random 191067
+Random 567511
+Random 238616
+Random 967541
+Random 803180
+Random 447970
+Random 80445
+Random 320054
+Random 507941
+Random 932834
+Random 109057
+Random 551267
+Random 706562
+Random 547441
+Random 814467
+Random 540284
+Random 963839
+Random 603186
+Random 587617
+Random 444989
+Random 596287
+Random 384901
+Random 575651
+Random 290329
+Random 189391
+Random 186729
+Random 612773
+Random 656660
+Random 476531
+Random 89824
+Random 757604
+Random 876771
+Random 923381
+Random 842461
+Random 898174
+Random 923083
+Random 540600
+Random 391296
+Random 705284
+Random 275634
+Random 811629
+Random 849486
+Random 895039
+Random 589801
+Random 949765
+Random 579695
+Random 450563
+Random 660246
+Random 996258
+Random 916942
+Random 793325
+Random 82373
+Random 612783
+Random 486444
+Random 630147
+Random 845078
+Random 243035
+Random 731489
+Random 117134
+Random 220460
+Random 794583
+Random 332536
+Random 815913
+Random 100607
+Random 146358
+Random 697671
+Random 45234
+Random 573866
+Random 910016
+Random 534198
+Random 680589
+Random 26696
+Random 635000
+Random 606339
+Random 575953
+Random 391209
+Random 370140
+Random 980517
+Random 36392
+Random 21636
+Random 961032
+Random 184972
+Random 123895
+Random 210576
+Random 800747
+Random 936970
+Random 22782
+Random 425619
+Random 101500
+Random 259920
+Random 220829
+Random 646926
+Random 350294
+Random 180318
+Random 503637
+Random 39378
+Random 100921
+Random 988236
+Random 199355
+Random 358555
+Random 731599
+Random 838327
+Random 918482
+Random 169424
+Random 672641
+Random 966549
+Random 58051
+Random 676202
+Random 845425
+Random 342312
+Random 250687
+Random 596791
+Random 442314
+Random 174819
+Random 471625
+Random 409905
+Random 569113
+Random 508600
+Random 311446
+Random 357152
+Random 837662
+Random 250932
+Random 560600
+Random 12436
+Random 741575
+Random 335916
+Random 45696
+Random 280883
+Random 240130
+Random 953130
+Random 352225
+Random 287878
+Random 359201
+Random 946906
+Random 633748
+Random 621077
+Random 715620
+Random 388017
+Random 414418
+Random 650833
+Random 1524
+Random 192309
+Random 334402
+Random 239416
+Random 637400
+Random 378648
+Random 875424
+Random 568151
+Random 414406
+Random 402267
+Random 701830
+Random 418226
+Random 662196
+Random 46779
+Random 445352
+Random 259227
+Random 157686
+Random 527573
+Random 487266
+Random 561405
+Random 755485
+Random 883876
+Random 494583
+Random 312058
+Random 466892
+Random 809046
+Random 875017
+Random 812415
+Random 188001
+Random 999421
+Random 633089
+Random 83467
+Random 725555
+Random 986822
+Random 401817
+Random 678515
+Random 316177
+Random 213524
+Random 717324
+Random 2357
+Random 822732
+Random 528346
+Random 97784
+Random 118904
+Random 649266
+Random 873654
+Random 279983
+Random 978516
+Random 100180
+Random 853938
+Random 396696
+Random 81345
+Random 274714
+Random 452978
+Random 792342
+Random 861360
+Random 133420
+Random 520866
+Random 650783
+Random 347053
+Random 871864
+Random 278410
+Random 18574
+Random 40663
+Random 680997
+Random 558356
+Random 946503
+Random 938439
+Random 909852
+Random 42004
+Random 749135
+Random 701325
+Random 655362
+Random 712358
+Random 902711
+Random 640141
+Random 372449
+Random 537929
+Random 207844
+Random 587126
+Random 8897
+Random 151023
+Random 333408
+Random 789623
+Random 718500
+Random 338256
+Random 620538
+Random 41202
+Random 163860
+Random 981915
+Random 289531
+Random 394792
+Random 548484
+Random 293407
+Random 478065
+Random 239706
+Random 48256
+Random 179587
+Random 523050
+Random 70862
+Random 403169
+Random 328521
+Random 414722
+Random 99400
+Random 908658
+Random 474005
+Random 840849
+Random 976230
+Random 343651
+Random 479086
+Random 699595
+Random 426535
+Random 301903
+Random 734751
+Random 894400
+Random 919689
+Random 626742
+Random 375571
+Random 974561
+Random 638879
+Random 65834
+Random 84669
+Random 749870
+Random 61156
+Random 7851
+Random 393808
+Random 519004
+Random 448544
+Random 488619
+Random 584889
+Random 679303
+Random 423038
+Random 368331
+Random 988460
+Random 260916
+Random 777100
+Random 431221
+Random 358520
+Random 63858
+Random 863579
+Random 702004
+Random 903011
+Random 451612
+Random 676921
+Random 118910
+Random 397953
+Random 207232
+Random 42101
+Random 947962
+Random 215894
+Random 146354
+Random 197970
+Random 378032
+Random 546391
+Random 151334
+Random 988690
+Random 982990
+Random 148402
+Random 405907
+Random 679930
+Random 877657
+Random 495406
+Random 917047
+Random 322460
+Random 498441
+Random 498647
+Random 670068
+Random 201991
+Random 609771
+Random 218773
+Random 340220
+Random 962567
+Random 899008
+Random 818119
+Random 35468
+Random 148367
+Random 256882
+Random 784167
+Random 842334
+Random 582948
+Random 718132
+Random 807056
+Random 66359
+Random 84643
+Random 868896
+Random 39415
+Random 225090
+Random 40632
+Random 15285
+Random 843955
+Random 330594
+Random 160690
+Random 148819
+Random 656084
+Random 968599
+Random 505000
+Random 901091
+Random 502429
+Random 573873
+Random 678572
+Random 805110
+Random 757847
+Random 990533
+Random 746966
+Random 905781
+Random 206105
+Random 535416
+Random 598614
+Random 825697
+Random 482214
+Random 791041
+Random 388569
+Random 586389
+Random 851317
+Random 798060
+Random 656985
+Random 240
+Random 181969
+Random 506858
+Random 254459
+Random 65620
+Random 859884
+Random 942947
+Random 302805
+Random 408073
+Random 810038
+Random 62258
+Random 640985
+Random 127320
+Random 287088
+Random 829941
+Random 55527
+Random 35933
+Random 417866
+Random 491831
+Random 863326
+Random 717189
+Random 673544
+Random 151373
+Random 986706
+Random 411140
+Random 611771
+Random 386683
+Random 47032
+Random 470889
+Random 151367
+Random 32465
+Random 617401
+Random 629966
+Random 105292
+Random 549144
+Random 346668
+Random 383414
+Random 776420
+Random 490320
+Random 881277
+Random 610120
+Random 467188
+Random 632313
+Random 337865
+Random 124323
+Random 682530
+Random 622038
+Random 788567
+Random 127109
+Random 911784
+Random 799342
+Random 916888
+Random 872535
+Random 681007
+Random 810251
+Random 519007
+Random 785489
+Random 189127
+Random 782114
+Random 444580
+Random 756616
+Random 455470
+Random 789559
+Random 75339
+Random 44640
+Random 934290
+Random 486165
+Random 901072
+Random 944784
+Random 666511
+Random 571797
+Random 215979
+Random 93476
+Random 819395
+Random 888772
+Random 779396
+Random 698503
+Random 420111
+Random 305311
+Random 113445
+Random 425970
+Random 566013
+Random 922881
+Random 935755
+Random 415641
+Random 99211
+Random 773819
+Random 734280
+Random 30700
+Random 446719
+Random 686418
+Random 30134
+Random 919283
+Random 962243
+Random 722543
+Random 78538
+Random 70329
+Random 359253
+
+总运行时长提升到 500，Job0 彩票数 1，Job1 彩票数 100，总彩票 101。统计上 Job0 拿到 CPU 的期望占比约 1/101。但由于和前面几组使用同一个 seed=0、固定随机序列，在 Job1 存活的前 250 个时间片内，依然有可能一直抽不到 Job0；只有等 Job1 执行完毕后，剩下的时间才全部给 Job0。单次仿真仍然存在很大随机波动，不能保证这次一定抽到 Job0。
 
 - Reasoning / 理由：
+组1:
+彩票调度依靠随机抽签分配 CPU，遵循大数定律。当总时间片数量很少时，抽样次数不足，分配结果很难贴近彩票比例，公平误差大；只有抽样次数足够多的时候，实际份额才会慢慢收敛到目标比例。本组 Job0 只有 1 张彩票、Job1 有 100 张，Job0 本身中奖概率极低，在总时长很短的条件下更容易全程得不到调度。
+
+组2:
+彩票调度遵循大数定律，抽样次数越多，最终分配结果越容易贴近彩票对应的理论份额。本组总时间片从 20 增加到 50，抽签样本变多，随机偏差有收敛趋势；但样本总量仍然不算很大，所以依旧有可能出现 Job0 一直抽不到的情况，公平误差不会稳定在很低的水平。
+
+组3:
+彩票调度依靠随机抽样，服从大数定律。随着总时间片、抽签次数继续增加，长期平均结果会更加贴近彩票比例。但单次仿真仍然受随机序列影响，即便样本量变大，低彩票的作业依然有可能一直不被选中，误差不一定每次都变小，只是整体收敛的概率更高。
+
+组4:
+彩票调度服从大数定律，总时间片数量越多，长期平均的 CPU 分配比例越贴近彩票占比。本组相比前面三组拥有更多抽签机会，从统计上看抽到 Job0 的可能性上升；但彩票调度是随机抽样，单次仿真结果受随机序列影响很大，即使样本量变大，依然存在低彩票作业一直不被选中的可能性，不能保证本次一定抽到 Job0。
+
+组5:
+彩票调度的公平性是统计意义上的长期公平，不是单次运行一定严格按彩票比例分配。seed 固定时，随机数序列完全不变。前面几组在该种子下，Job1 存活阶段所有抽签都落在 1~100 的区间，从来没有抽到代表 Job0 的彩票 0。虽然本次仿真时长更长，抽签次数更多，但只要前 250 轮抽签依然全部命中 Job1，Job0 就只能等到 Job1 结束之后才能运行。增大单次仿真的总时间，不会改变这一组固定随机序列的抽签结果。
 
 - Verified result / 验证结果：
 
