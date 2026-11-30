@@ -1,0 +1,175 @@
+ARG seed 0
+ARG job_num 3
+ARG max_run 100
+ARG max_wset 200
+ARG job_list a:100:100,b:100:50,c:100:50
+ARG affinity 
+ARG per_cpu_queues True
+ARG num_cpus 2
+ARG quantum 10
+ARG peek_interval 100
+ARG warmup_time 10
+ARG cache_size 100
+ARG random_order False
+ARG trace True
+ARG trace_time False
+ARG trace_cache True
+ARG trace_sched False
+ARG compute True
+
+Job name:a run_time:100 working_set_size:100
+Job name:b run_time:100 working_set_size:50
+Job name:c run_time:100 working_set_size:50
+
+Scheduler CPU 0 queue: ['a', 'c']
+Scheduler CPU 1 queue: ['b']
+
+   0   a cache[   ]     b cache[   ]     
+   1   a cache[   ]     b cache[   ]     
+   2   a cache[   ]     b cache[   ]     
+   3   a cache[   ]     b cache[   ]     
+   4   a cache[   ]     b cache[   ]     
+   5   a cache[   ]     b cache[   ]     
+   6   a cache[   ]     b cache[   ]     
+   7   a cache[   ]     b cache[   ]     
+   8   a cache[   ]     b cache[   ]     
+   9   a cache[w  ]     b cache[ w ]     
+---------------------------------------
+  10   c cache[w  ]     b cache[ w ]     
+  11   c cache[w  ]     b cache[ w ]     
+  12   c cache[w  ]     b cache[ w ]     
+  13   c cache[w  ]     b cache[ w ]     
+  14   c cache[w  ]     b cache[ w ]     
+  15   c cache[w  ]     b cache[ w ]     
+  16   c cache[w  ]     b cache[ w ]     
+  17   c cache[w  ]     b cache[ w ]     
+  18   c cache[w  ]     b cache[ w ]     
+  19   c cache[  w]     b cache[ w ]     
+---------------------------------------
+  20   a cache[  w]     b cache[ w ]     
+  21   a cache[  w]     b cache[ w ]     
+  22   a cache[  w]     b cache[ w ]     
+  23   a cache[  w]     b cache[ w ]     
+  24   a cache[  w]     b cache[ w ]     
+  25   a cache[  w]     b cache[ w ]     
+  26   a cache[  w]     b cache[ w ]     
+  27   a cache[  w]     b cache[ w ]     
+  28   a cache[  w]     b cache[ w ]     
+  29   a cache[w  ]     b cache[ w ]     
+---------------------------------------
+  30   c cache[w  ]     b cache[ w ]     
+  31   c cache[w  ]     b cache[ w ]     
+  32   c cache[w  ]     b cache[ w ]     
+  33   c cache[w  ]     b cache[ w ]     
+  34   c cache[w  ]     b cache[ w ]     
+  35   c cache[w  ]     b cache[ w ]     
+  36   c cache[w  ]     b cache[ w ]     
+  37   c cache[w  ]     b cache[ w ]     
+  38   c cache[w  ]     b cache[ w ]     
+  39   c cache[  w]     b cache[ w ]     
+---------------------------------------
+  40   a cache[  w]     b cache[ w ]     
+  41   a cache[  w]     b cache[ w ]     
+  42   a cache[  w]     b cache[ w ]     
+  43   a cache[  w]     b cache[ w ]     
+  44   a cache[  w]     b cache[ w ]     
+  45   a cache[  w]     b cache[ w ]     
+  46   a cache[  w]     b cache[ w ]     
+  47   a cache[  w]     b cache[ w ]     
+  48   a cache[  w]     b cache[ w ]     
+  49   a cache[w  ]     b cache[ w ]     
+---------------------------------------
+  50   c cache[w  ]     b cache[ w ]     
+  51   c cache[w  ]     b cache[ w ]     
+  52   c cache[w  ]     b cache[ w ]     
+  53   c cache[w  ]     b cache[ w ]     
+  54   c cache[w  ]     b cache[ w ]     
+  55   c cache[w  ]     - cache[ w ]     
+  56   c cache[w  ]     - cache[ w ]     
+  57   c cache[w  ]     - cache[ w ]     
+  58   c cache[w  ]     - cache[ w ]     
+  59   c cache[  w]     - cache[ w ]     
+---------------------------------------
+  60   a cache[  w]     - cache[ w ]     
+  61   a cache[  w]     - cache[ w ]     
+  62   a cache[  w]     - cache[ w ]     
+  63   a cache[  w]     - cache[ w ]     
+  64   a cache[  w]     - cache[ w ]     
+  65   a cache[  w]     - cache[ w ]     
+  66   a cache[  w]     - cache[ w ]     
+  67   a cache[  w]     - cache[ w ]     
+  68   a cache[  w]     - cache[ w ]     
+  69   a cache[w  ]     - cache[ w ]     
+---------------------------------------
+  70   c cache[w  ]     - cache[ w ]     
+  71   c cache[w  ]     - cache[ w ]     
+  72   c cache[w  ]     - cache[ w ]     
+  73   c cache[w  ]     - cache[ w ]     
+  74   c cache[w  ]     - cache[ w ]     
+  75   c cache[w  ]     - cache[ w ]     
+  76   c cache[w  ]     - cache[ w ]     
+  77   c cache[w  ]     - cache[ w ]     
+  78   c cache[w  ]     - cache[ w ]     
+  79   c cache[  w]     - cache[ w ]     
+---------------------------------------
+  80   a cache[  w]     - cache[ w ]     
+  81   a cache[  w]     - cache[ w ]     
+  82   a cache[  w]     - cache[ w ]     
+  83   a cache[  w]     - cache[ w ]     
+  84   a cache[  w]     - cache[ w ]     
+  85   a cache[  w]     - cache[ w ]     
+  86   a cache[  w]     - cache[ w ]     
+  87   a cache[  w]     - cache[ w ]     
+  88   a cache[  w]     - cache[ w ]     
+  89   a cache[w  ]     - cache[ w ]     
+---------------------------------------
+  90   c cache[w  ]     - cache[ w ]     
+  91   c cache[w  ]     - cache[ w ]     
+  92   c cache[w  ]     - cache[ w ]     
+  93   c cache[w  ]     - cache[ w ]     
+  94   c cache[w  ]     - cache[ w ]     
+  95   c cache[w  ]     - cache[ w ]     
+  96   c cache[w  ]     - cache[ w ]     
+  97   c cache[w  ]     - cache[ w ]     
+  98   c cache[w  ]     - cache[ w ]     
+  99   c cache[  w]     - cache[ w ]     
+---------------------------------------
+ 100   c cache[  w]     a cache[ w ]     
+ 101   c cache[  w]     a cache[ w ]     
+ 102   c cache[  w]     a cache[ w ]     
+ 103   c cache[  w]     a cache[ w ]     
+ 104   c cache[  w]     a cache[ w ]     
+ 105   c cache[  w]     a cache[ w ]     
+ 106   c cache[  w]     a cache[ w ]     
+ 107   c cache[  w]     a cache[ w ]     
+ 108   c cache[  w]     a cache[ w ]     
+ 109   c cache[  w]     a cache[w  ]     
+---------------------------------------
+ 110   c cache[  w]     a cache[w  ]     
+ 111   c cache[  w]     a cache[w  ]     
+ 112   c cache[  w]     a cache[w  ]     
+ 113   c cache[  w]     a cache[w  ]     
+ 114   c cache[  w]     a cache[w  ]     
+ 115   c cache[  w]     a cache[w  ]     
+ 116   c cache[  w]     a cache[w  ]     
+ 117   c cache[  w]     a cache[w  ]     
+ 118   c cache[  w]     a cache[w  ]     
+ 119   c cache[  w]     a cache[w  ]     
+---------------------------------------
+ 120   c cache[  w]     a cache[w  ]     
+ 121   c cache[  w]     a cache[w  ]     
+ 122   c cache[  w]     a cache[w  ]     
+ 123   c cache[  w]     a cache[w  ]     
+ 124   c cache[  w]     a cache[w  ]     
+ 125   - cache[  w]     a cache[w  ]     
+ 126   - cache[  w]     a cache[w  ]     
+ 127   - cache[  w]     a cache[w  ]     
+ 128   - cache[  w]     a cache[w  ]     
+ 129   - cache[  w]     a cache[w  ]     
+
+Finished time 130
+
+Per-CPU stats
+  CPU 0  utilization 96.15 [ warm 19.23 ]
+  CPU 1  utilization 65.38 [ warm 50.00 ]
+

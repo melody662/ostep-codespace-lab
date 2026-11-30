@@ -1,0 +1,50 @@
+ARG seed 0
+ARG job_num 3
+ARG max_run 100
+ARG max_wset 200
+ARG job_list a:30:200
+ARG affinity 
+ARG per_cpu_queues False
+ARG num_cpus 1
+ARG quantum 10
+ARG peek_interval 30
+ARG warmup_time 10
+ARG cache_size 300
+ARG random_order False
+ARG trace True
+ARG trace_time True
+ARG trace_cache True
+ARG trace_sched False
+ARG compute True
+
+Job name:a run_time:30 working_set_size:200
+
+Scheduler central queue: ['a']
+
+   0   a [ 29] cache[ ]     
+   1   a [ 28] cache[ ]     
+   2   a [ 27] cache[ ]     
+   3   a [ 26] cache[ ]     
+   4   a [ 25] cache[ ]     
+   5   a [ 24] cache[ ]     
+   6   a [ 23] cache[ ]     
+   7   a [ 22] cache[ ]     
+   8   a [ 21] cache[ ]     
+   9   a [ 20] cache[w]     
+-------------------------
+  10   a [ 18] cache[w]     
+  11   a [ 16] cache[w]     
+  12   a [ 14] cache[w]     
+  13   a [ 12] cache[w]     
+  14   a [ 10] cache[w]     
+  15   a [  8] cache[w]     
+  16   a [  6] cache[w]     
+  17   a [  4] cache[w]     
+  18   a [  2] cache[w]     
+  19   a [  0] cache[w]     
+
+Finished time 20
+
+Per-CPU stats
+  CPU 0  utilization 100.00 [ warm 50.00 ]
+

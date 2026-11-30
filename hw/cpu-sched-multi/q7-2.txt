@@ -1,0 +1,196 @@
+ARG seed 0
+ARG job_num 3
+ARG max_run 100
+ARG max_wset 200
+ARG job_list a:100:100,b:100:100,c:100:100
+ARG affinity 
+ARG per_cpu_queues False
+ARG num_cpus 2
+ARG quantum 10
+ARG peek_interval 30
+ARG warmup_time 10
+ARG cache_size 50
+ARG random_order False
+ARG trace True
+ARG trace_time False
+ARG trace_cache True
+ARG trace_sched False
+ARG compute True
+
+Job name:a run_time:100 working_set_size:100
+Job name:b run_time:100 working_set_size:100
+Job name:c run_time:100 working_set_size:100
+
+Scheduler central queue: ['a', 'b', 'c']
+
+   0   a cache[   ]     b cache[   ]     
+   1   a cache[   ]     b cache[   ]     
+   2   a cache[   ]     b cache[   ]     
+   3   a cache[   ]     b cache[   ]     
+   4   a cache[   ]     b cache[   ]     
+   5   a cache[   ]     b cache[   ]     
+   6   a cache[   ]     b cache[   ]     
+   7   a cache[   ]     b cache[   ]     
+   8   a cache[   ]     b cache[   ]     
+   9   a cache[   ]     b cache[   ]     
+---------------------------------------
+  10   c cache[   ]     a cache[   ]     
+  11   c cache[   ]     a cache[   ]     
+  12   c cache[   ]     a cache[   ]     
+  13   c cache[   ]     a cache[   ]     
+  14   c cache[   ]     a cache[   ]     
+  15   c cache[   ]     a cache[   ]     
+  16   c cache[   ]     a cache[   ]     
+  17   c cache[   ]     a cache[   ]     
+  18   c cache[   ]     a cache[   ]     
+  19   c cache[   ]     a cache[   ]     
+---------------------------------------
+  20   b cache[   ]     c cache[   ]     
+  21   b cache[   ]     c cache[   ]     
+  22   b cache[   ]     c cache[   ]     
+  23   b cache[   ]     c cache[   ]     
+  24   b cache[   ]     c cache[   ]     
+  25   b cache[   ]     c cache[   ]     
+  26   b cache[   ]     c cache[   ]     
+  27   b cache[   ]     c cache[   ]     
+  28   b cache[   ]     c cache[   ]     
+  29   b cache[   ]     c cache[   ]     
+---------------------------------------
+  30   a cache[   ]     b cache[   ]     
+  31   a cache[   ]     b cache[   ]     
+  32   a cache[   ]     b cache[   ]     
+  33   a cache[   ]     b cache[   ]     
+  34   a cache[   ]     b cache[   ]     
+  35   a cache[   ]     b cache[   ]     
+  36   a cache[   ]     b cache[   ]     
+  37   a cache[   ]     b cache[   ]     
+  38   a cache[   ]     b cache[   ]     
+  39   a cache[   ]     b cache[   ]     
+---------------------------------------
+  40   c cache[   ]     a cache[   ]     
+  41   c cache[   ]     a cache[   ]     
+  42   c cache[   ]     a cache[   ]     
+  43   c cache[   ]     a cache[   ]     
+  44   c cache[   ]     a cache[   ]     
+  45   c cache[   ]     a cache[   ]     
+  46   c cache[   ]     a cache[   ]     
+  47   c cache[   ]     a cache[   ]     
+  48   c cache[   ]     a cache[   ]     
+  49   c cache[   ]     a cache[   ]     
+---------------------------------------
+  50   b cache[   ]     c cache[   ]     
+  51   b cache[   ]     c cache[   ]     
+  52   b cache[   ]     c cache[   ]     
+  53   b cache[   ]     c cache[   ]     
+  54   b cache[   ]     c cache[   ]     
+  55   b cache[   ]     c cache[   ]     
+  56   b cache[   ]     c cache[   ]     
+  57   b cache[   ]     c cache[   ]     
+  58   b cache[   ]     c cache[   ]     
+  59   b cache[   ]     c cache[   ]     
+---------------------------------------
+  60   a cache[   ]     b cache[   ]     
+  61   a cache[   ]     b cache[   ]     
+  62   a cache[   ]     b cache[   ]     
+  63   a cache[   ]     b cache[   ]     
+  64   a cache[   ]     b cache[   ]     
+  65   a cache[   ]     b cache[   ]     
+  66   a cache[   ]     b cache[   ]     
+  67   a cache[   ]     b cache[   ]     
+  68   a cache[   ]     b cache[   ]     
+  69   a cache[   ]     b cache[   ]     
+---------------------------------------
+  70   c cache[   ]     a cache[   ]     
+  71   c cache[   ]     a cache[   ]     
+  72   c cache[   ]     a cache[   ]     
+  73   c cache[   ]     a cache[   ]     
+  74   c cache[   ]     a cache[   ]     
+  75   c cache[   ]     a cache[   ]     
+  76   c cache[   ]     a cache[   ]     
+  77   c cache[   ]     a cache[   ]     
+  78   c cache[   ]     a cache[   ]     
+  79   c cache[   ]     a cache[   ]     
+---------------------------------------
+  80   b cache[   ]     c cache[   ]     
+  81   b cache[   ]     c cache[   ]     
+  82   b cache[   ]     c cache[   ]     
+  83   b cache[   ]     c cache[   ]     
+  84   b cache[   ]     c cache[   ]     
+  85   b cache[   ]     c cache[   ]     
+  86   b cache[   ]     c cache[   ]     
+  87   b cache[   ]     c cache[   ]     
+  88   b cache[   ]     c cache[   ]     
+  89   b cache[   ]     c cache[   ]     
+---------------------------------------
+  90   a cache[   ]     b cache[   ]     
+  91   a cache[   ]     b cache[   ]     
+  92   a cache[   ]     b cache[   ]     
+  93   a cache[   ]     b cache[   ]     
+  94   a cache[   ]     b cache[   ]     
+  95   a cache[   ]     b cache[   ]     
+  96   a cache[   ]     b cache[   ]     
+  97   a cache[   ]     b cache[   ]     
+  98   a cache[   ]     b cache[   ]     
+  99   a cache[   ]     b cache[   ]     
+---------------------------------------
+ 100   c cache[   ]     a cache[   ]     
+ 101   c cache[   ]     a cache[   ]     
+ 102   c cache[   ]     a cache[   ]     
+ 103   c cache[   ]     a cache[   ]     
+ 104   c cache[   ]     a cache[   ]     
+ 105   c cache[   ]     a cache[   ]     
+ 106   c cache[   ]     a cache[   ]     
+ 107   c cache[   ]     a cache[   ]     
+ 108   c cache[   ]     a cache[   ]     
+ 109   c cache[   ]     a cache[   ]     
+---------------------------------------
+ 110   b cache[   ]     c cache[   ]     
+ 111   b cache[   ]     c cache[   ]     
+ 112   b cache[   ]     c cache[   ]     
+ 113   b cache[   ]     c cache[   ]     
+ 114   b cache[   ]     c cache[   ]     
+ 115   b cache[   ]     c cache[   ]     
+ 116   b cache[   ]     c cache[   ]     
+ 117   b cache[   ]     c cache[   ]     
+ 118   b cache[   ]     c cache[   ]     
+ 119   b cache[   ]     c cache[   ]     
+---------------------------------------
+ 120   a cache[   ]     b cache[   ]     
+ 121   a cache[   ]     b cache[   ]     
+ 122   a cache[   ]     b cache[   ]     
+ 123   a cache[   ]     b cache[   ]     
+ 124   a cache[   ]     b cache[   ]     
+ 125   a cache[   ]     b cache[   ]     
+ 126   a cache[   ]     b cache[   ]     
+ 127   a cache[   ]     b cache[   ]     
+ 128   a cache[   ]     b cache[   ]     
+ 129   a cache[   ]     b cache[   ]     
+---------------------------------------
+ 130   c cache[   ]     a cache[   ]     
+ 131   c cache[   ]     a cache[   ]     
+ 132   c cache[   ]     a cache[   ]     
+ 133   c cache[   ]     a cache[   ]     
+ 134   c cache[   ]     a cache[   ]     
+ 135   c cache[   ]     a cache[   ]     
+ 136   c cache[   ]     a cache[   ]     
+ 137   c cache[   ]     a cache[   ]     
+ 138   c cache[   ]     a cache[   ]     
+ 139   c cache[   ]     a cache[   ]     
+---------------------------------------
+ 140   b cache[   ]     c cache[   ]     
+ 141   b cache[   ]     c cache[   ]     
+ 142   b cache[   ]     c cache[   ]     
+ 143   b cache[   ]     c cache[   ]     
+ 144   b cache[   ]     c cache[   ]     
+ 145   b cache[   ]     c cache[   ]     
+ 146   b cache[   ]     c cache[   ]     
+ 147   b cache[   ]     c cache[   ]     
+ 148   b cache[   ]     c cache[   ]     
+ 149   b cache[   ]     c cache[   ]     
+
+Finished time 150
+
+Per-CPU stats
+  CPU 0  utilization 100.00 [ warm 0.00 ]
+  CPU 1  utilization 100.00 [ warm 0.00 ]
+
