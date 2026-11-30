@@ -912,13 +912,48 @@ seed=3
 4. 实验结论：彩票调度实现的是统计意义上的公平，而非绝对公平。长期多次运行，两个作业获取的 CPU 资源比例会趋近于彩票占比；单次运行受随机数影响，会出现小幅偏差，种子不同，偏差表现不同。
 
 ## Q4
-
+How does your answer to the previous question change as the quantum size (-q) gets larger?
 
 - Prediction / 预测：
-执行命令：
+执行命令：python3 lottery.py -l 10:1,10:100 -q 5
+ARG jlist 10:1,10:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 5
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 10, tickets = 1 )
+  Job 1 ( length = 10, tickets = 100 )
 
 
-- Reasoning / 理由：
+Here is the set of random numbers you will need (at most):
+Random 844422
+Random 757955
+Random 420572
+Random 258917
+Random 511275
+Random 404934
+Random 783799
+Random 303313
+Random 476597
+Random 583382
+Random 908113
+Random 504687
+Random 281838
+Random 755804
+Random 618369
+Random 250506
+Random 909747
+Random 982786
+Random 810218
+Random 902166
+
+相比 Q2 中量子大小 q=1 的情况，当量子大小改为 5 之后，抽签的频率会下降。一旦 Job1 被抽中，就会连续运行 5 个时间单位才重新抽签。Job0 在 Job1 完成前抢到 CPU 的概率会比 q=1 时更低；在极端情况下，两次抽签就可以让 Job1 直接跑完，Job0 几乎没有机会在 Job1 结束前运行。更大的时间片会放大单次抽签带来的影响，彩票失衡带来的资源垄断效果会更明显。
+
+
+- Reasoning / 理由：彩票调度的规则是选中一个作业后，连续运行一个 quantum 的时长，之后才进行下一次抽签。Q2 中 q=1，每 1 个时间单位就重新抽签，拥有很多次机会去抽到 Job0；本题 q=5，一次抽签可以连续运行 5 个时间单位，抽签次数变少。Job1 拥有 100/101 的高概率被抽中，Job1 只需要两次成功抽签就能跑完 10 单位 CPU。更少的抽签轮次，意味着 Job0 能够被选中的机会窗口变少，所以它在 Job1 运行期间获得调度的可能性进一步下降。
 
 - Verified result / 验证结果：
 
