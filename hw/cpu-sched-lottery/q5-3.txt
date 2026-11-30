@@ -1,0 +1,317 @@
+ARG jlist 50:1,50:100
+ARG jobs 3
+ARG maxlen 10
+ARG maxticket 100
+ARG quantum 1
+ARG seed 0
+
+Here is the job list, with the run time of each job: 
+  Job 0 ( length = 50, tickets = 1 )
+  Job 1 ( length = 50, tickets = 100 )
+
+
+** Solutions **
+
+Random 844422 -> Winning ticket 62 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:50 tix:100 ) 
+Random 757955 -> Winning ticket 51 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:49 tix:100 ) 
+Random 420572 -> Winning ticket 8 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:48 tix:100 ) 
+Random 258917 -> Winning ticket 54 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:47 tix:100 ) 
+Random 511275 -> Winning ticket 13 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:46 tix:100 ) 
+Random 404934 -> Winning ticket 25 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:45 tix:100 ) 
+Random 783799 -> Winning ticket 39 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:44 tix:100 ) 
+Random 303313 -> Winning ticket 10 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:43 tix:100 ) 
+Random 476597 -> Winning ticket 79 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:42 tix:100 ) 
+Random 583382 -> Winning ticket 6 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:41 tix:100 ) 
+Random 908113 -> Winning ticket 22 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:40 tix:100 ) 
+Random 504687 -> Winning ticket 91 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:39 tix:100 ) 
+Random 281838 -> Winning ticket 48 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:38 tix:100 ) 
+Random 755804 -> Winning ticket 21 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:37 tix:100 ) 
+Random 618369 -> Winning ticket 47 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:36 tix:100 ) 
+Random 250506 -> Winning ticket 26 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:35 tix:100 ) 
+Random 909747 -> Winning ticket 40 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:34 tix:100 ) 
+Random 982786 -> Winning ticket 56 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:33 tix:100 ) 
+Random 810218 -> Winning ticket 97 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:32 tix:100 ) 
+Random 902166 -> Winning ticket 34 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:31 tix:100 ) 
+Random 310147 -> Winning ticket 77 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:30 tix:100 ) 
+Random 729832 -> Winning ticket 6 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:29 tix:100 ) 
+Random 898839 -> Winning ticket 40 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:28 tix:100 ) 
+Random 683984 -> Winning ticket 12 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:27 tix:100 ) 
+Random 472143 -> Winning ticket 69 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:26 tix:100 ) 
+Random 100701 -> Winning ticket 4 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:25 tix:100 ) 
+Random 434172 -> Winning ticket 74 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:24 tix:100 ) 
+Random 610887 -> Winning ticket 39 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:23 tix:100 ) 
+Random 913011 -> Winning ticket 72 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:22 tix:100 ) 
+Random 966607 -> Winning ticket 37 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:21 tix:100 ) 
+Random 477010 -> Winning ticket 88 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:20 tix:100 ) 
+Random 865310 -> Winning ticket 43 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:19 tix:100 ) 
+Random 260492 -> Winning ticket 13 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:18 tix:100 ) 
+Random 805028 -> Winning ticket 58 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:17 tix:100 ) 
+Random 548699 -> Winning ticket 67 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:16 tix:100 ) 
+Random 14041 -> Winning ticket 2 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:15 tix:100 ) 
+Random 719705 -> Winning ticket 80 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:14 tix:100 ) 
+Random 398823 -> Winning ticket 75 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:13 tix:100 ) 
+Random 824845 -> Winning ticket 79 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:12 tix:100 ) 
+Random 668153 -> Winning ticket 38 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:11 tix:100 ) 
+Random 1142 -> Winning ticket 31 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:10 tix:100 ) 
+Random 493578 -> Winning ticket 92 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:9 tix:100 ) 
+Random 867603 -> Winning ticket 13 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:8 tix:100 ) 
+Random 243911 -> Winning ticket 97 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:7 tix:100 ) 
+Random 325204 -> Winning ticket 85 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:6 tix:100 ) 
+Random 870472 -> Winning ticket 54 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:5 tix:100 ) 
+Random 191067 -> Winning ticket 76 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:4 tix:100 ) 
+Random 567511 -> Winning ticket 93 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:3 tix:100 ) 
+Random 238616 -> Winning ticket 54 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:2 tix:100 ) 
+Random 967541 -> Winning ticket 62 (of 101) -> Run 1
+  Jobs:
+ (  job:0 timeleft:50 tix:1 )  (* job:1 timeleft:1 tix:100 ) 
+--> JOB 1 DONE at time 50
+Random 803180 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:50 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 447970 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:49 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 80445 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:48 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 320054 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:47 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 507941 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:46 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 932834 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:45 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 109057 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:44 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 551267 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:43 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 706562 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:42 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 547441 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:41 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 814467 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:40 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 540284 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:39 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 963839 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:38 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 603186 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:37 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 587617 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:36 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 444989 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:35 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 596287 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:34 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 384901 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:33 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 575651 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:32 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 290329 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:31 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 189391 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:30 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 186729 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:29 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 612773 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:28 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 656660 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:27 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 476531 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:26 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 89824 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:25 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 757604 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:24 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 876771 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:23 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 923381 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:22 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 842461 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:21 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 898174 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:20 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 923083 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:19 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 540600 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:18 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 391296 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:17 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 705284 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:16 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 275634 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:15 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 811629 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:14 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 849486 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:13 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 895039 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:12 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 589801 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:11 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 949765 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:10 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 579695 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:9 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 450563 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:8 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 660246 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:7 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 996258 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:6 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 916942 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:5 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 793325 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:4 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 82373 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:3 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 612783 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:2 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+Random 486444 -> Winning ticket 0 (of 1) -> Run 0
+  Jobs:
+ (* job:0 timeleft:1 tix:1 )  (  job:1 timeleft:0 tix:--- ) 
+--> JOB 0 DONE at time 100
+
