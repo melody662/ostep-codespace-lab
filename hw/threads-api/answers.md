@@ -284,13 +284,14 @@ Helgrind 检测到锁顺序冲突告警，提示违反锁的获取顺序，最�
 - Analysis / 分析：代码使用互斥锁保护共享变量 done，配合条件变量完成线程等待与唤醒，共享变量的读写都被锁保护，不存在并发访问冲突，因此 Helgrind 没有检出数据竞争。同时 pthread_cond_wait 会让等待线程阻塞休眠，不再进行忙等待，既解决了上一题的数据竞争问题，也避免了 CPU 资源无效消耗，这份同步代码是正确规范的。
 
 ## Q8
-问题：
+问题：Now look at a slightly modified version of the code, which is found in main-signal-cv.c. This version uses a condition variable to do the signaling (and associated lock). Why is this code preferred to the previous version? Is it correctness, or performance, or both?
 
-- Prediction / 预测：  
+- Prediction / 预测：这个版本在正确性和性能两方面都更好。性能上，等待线程调用 pthread_cond_wait 进入阻塞休眠，不再占用 CPU 循环轮询；正确性上，共享变量 done 的读写都由互斥锁保护，消除了数据竞争。所以它同时兼顾性能与并发安全，是更推荐的写法。  
+执行命令： make
 
-- Reasoning / 理由：
+- Reasoning / 理由：main-signal-cv.c 使用互斥锁包裹 done 的读写，保证并发访问安全；条件变量让等待线程阻塞休眠，只有收到 signal 信号时才被唤醒，不会持续消耗 CPU。因此在正确性、性能两个维度都得到改善。
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
