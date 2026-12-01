@@ -72,13 +72,33 @@ Helgrind 成功检测到两处数据竞争，准确定位到 main-race.c 的第 
 - Analysis / 分析：Helgrind 精准定位到了数据竞争对应的源代码行，和代码里无保护并发访问共享变量 balance 的位置匹配。输出信息包含冲突线程、读写操作类型、共享变量地址、调用栈，帮助定位并发冲突。该结果说明，在没有同步锁保护的前提下，多线程同时读写同一个共享变量会触发数据竞争；同时 Helgrind 仅负责发现数据竞争，不会自动修复并发问题。
 
 ## Q2
-问题：
+问题：What happens when you remove one of the offending lines of code? Now add a lock around one of the updates to the shared variable, and then around both. What does helgrind report in each of these cases?
 
 - Prediction / 预测：  
+场景 1：删除其中一处引发竞争的代码行
+删除 main 函数中的 balance 自增语句之后，整个程序只有 worker 线程会读写共享全局变量 balance，不存在两个线程同时访问 balance 的情况。数据竞争的必要条件（多线程并发访问同一个共享变量，且至少一个是写操作）不满足，因此预测 Helgrind 不会输出 Possible data race 的数据竞争警告。
+执行编译命令：make
+
+场景 2：恢复原始两行 balance++，仅给 worker 内的共享变量更新加锁
+虽然 worker 线程内的 balance 自增操作被互斥锁保护，但是 main 函数中的 balance++ 没有任何同步保护。主线程和 worker 线程仍然可以并发访问共享变量 balance，并且存在写操作，因此预测 Helgrind 会检测到数据竞争，输出 Possible data race 警告。
+执行编译命令：make
+
+场景 3：两处 balance++ 都加上同一把互斥锁
+worker 线程和 main 线程中对 balance 的自增操作，都由同一把互斥锁保护。同一时刻只会有一个线程进入临界区修改 balance，不存在无同步的并发访问，不满足数据竞争的判定条件，预测 Helgrind 不会检测到数据竞争错误。
+执行编译命令：make
 
 - Reasoning / 理由：
+场景 1：删除其中一处引发竞争的代码行    
+数据竞争的判定需要同时满足 4 个条件：1）多个线程；2）访问同一个共享内存变量；3）没有同步互斥机制；4）至少一个访问是写操作。本场景删掉主线程的写操作之后，只有 worker 线程会修改 balance，主线程不再修改该变量，不存在并发写，竞争的根源消失，所以不会触发 Helgrind 的竞争告警。
 
-- Verified result / 验证结果：。
+场景 2：恢复原始两行 balance++，仅给 worker 内的共享变量更新加锁
+互斥锁的作用是保证同一时刻只有一个线程进入临界区，但是锁只包裹了 worker 里面的访问点。主线程可以绕过锁，直接修改 balance。两个线程依然存在无同步的并发访问，且都包含写操作，满足数据竞争全部判定条件，竞争依然存在。
+
+场景 3：两处 balance++ 都加上同一把互斥锁
+互斥锁可以保证临界区代码的原子访问，两个线程修改 balance 前都需要先获取这同一把锁，锁会强制串行化两处对 balance 的写操作，不会出现两个线程同时访问该共享变量的情况，因此数据竞争会被消除。
+
+
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
