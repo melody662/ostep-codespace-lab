@@ -241,13 +241,14 @@ Helgrind 检测到锁顺序冲突告警，提示违反锁的获取顺序，最�
 本程序中一个线程先拿 m1 再拿 m2，另一个线程先拿 m2 再拿 m1，锁顺序不一致，因此触发该告警。该工具的这个功能可以在死锁还没有实际发生的情况下，提前发现锁顺序问题；但该告警不等于数据竞争，代码里不存在共享变量无保护并发读写的情况。想要消除这个告警以及潜在死锁，需要统一所有线程获取锁的先后顺序。
 
 ## Q5
-问题：
+问题：Now run helgrind on main-deadlock-global.c. Examine the code; does it have the same problem that main-deadlock.c has? Should helgrind be reporting the same error? What does this tell you about tools like helgrind?
 
-- Prediction / 预测：  
+- Prediction / 预测：main-deadlock-global.c 依然是两个线程以相反顺序获取 m1、m2 两把锁，和 main-deadlock.c 拥有完全一样的潜在死锁问题。Helgrind 会记录锁的获取顺序，检测到锁顺序倒置，应当输出同样的 lock order violated 锁顺序违规告警。
+执行命令：make
 
-- Reasoning / 理由：
+- Reasoning / 理由：两份代码的核心逻辑一致：线程 0 先拿 m1 再拿 m2，线程 1 先拿 m2 再拿 m1，满足循环等待条件，存在死锁风险。只是这个版本里锁的定义方式、变量作用域做了调整（锁是全局变量），锁的获取顺序没有改变。Helgrind 判断锁顺序违规，只关心不同线程获取锁的先后关系，不关心锁是全局变量还是局部变量。因此理论上应该触发相同告警。
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
