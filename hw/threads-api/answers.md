@@ -97,10 +97,119 @@ worker 线程和 main 线程中对 balance 的自增操作，都由同一把互�
 场景 3：两处 balance++ 都加上同一把互斥锁
 互斥锁可以保证临界区代码的原子访问，两个线程修改 balance 前都需要先获取这同一把锁，锁会强制串行化两处对 balance 的写操作，不会出现两个线程同时访问该共享变量的情况，因此数据竞争会被消除。
 
-
 - Verified result / 验证结果：
+场景 1：删除其中一处引发竞争的代码行
+执行命令：valgrind --tool=helgrind ./main-race
+==29342== Helgrind, a thread error detector
+==29342== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==29342== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==29342== Command: ./main-race
+==29342== 
+==29342== 
+==29342== Use --history-level=approx or =none to gain increased speed, at
+==29342== the cost of reduced accuracy of conflicting-access information
+==29342== For lists of detected and suppressed errors, rerun with: -s
+==29342== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+Helgrind 检测结束后，一共检测出 0 个错误，没有出现Possible data race数据竞争警告，实验现象和之前的预测保持一致。
+- Analysis / 分析：删除 main 函数中的 balance 自增代码后，只有 worker 线程会对共享变量 balance 执行写操作，不存在多个线程并发访问该共享变量的情况，不满足数据竞争的形成条件，因此 Helgrind 没有检测到竞争错误。该方式是通过移除并发写点来规避竞争，而不是依靠互斥锁同步；这种手段实用性有限，实际并发场景通常需要多个线程操作共享数据，不能依靠删减业务代码消除竞争，也验证了数据竞争的前提是多线程同时访问同一共享变量且至少一处是写操作。
+
+场景 2：恢复原始两行 balance++，仅给 worker 内的共享变量更新加锁
+执行命令：valgrind --tool=helgrind ./main-race
+==33880== Helgrind, a thread error detector
+==33880== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==33880== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==33880== Command: ./main-race
+==33880== 
+==33880== ---Thread-Announcement------------------------------------------
+==33880== 
+==33880== Thread #1 is the program's root thread
+==33880== 
+==33880== ---Thread-Announcement------------------------------------------
+==33880== 
+==33880== Thread #2 was created
+==33880==    at 0x4991C73: clone (clone.S:76)
+==33880==    by 0x4991DF2: __clone_internal_fallback (clone-internal.c:64)
+==33880==    by 0x4991DF2: __clone_internal (clone-internal.c:109)
+==33880==    by 0x490460F: create_thread (pthread_create.c:297)
+==33880==    by 0x4905264: pthread_create@@GLIBC_2.34 (pthread_create.c:836)
+==33880==    by 0x4854975: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x10926B: main (main-race.c:18)
+==33880== 
+==33880== ----------------------------------------------------------------
+==33880== 
+==33880==  Lock at 0x10C040 was first observed
+==33880==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x109207: worker (main-race.c:10)
+==33880==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x4904B63: start_thread (pthread_create.c:447)
+==33880==    by 0x4991C83: clone (clone.S:100)
+==33880==  Address 0x10c040 is 0 bytes inside data symbol "lock"
+==33880== 
+==33880== Possible data race during read of size 4 at 0x10C068 by thread #1
+==33880== Locks held: none
+==33880==    at 0x109298: main (main-race.c:19)
+==33880== 
+==33880== This conflicts with a previous write of size 4 by thread #2
+==33880== Locks held: 1, at address 0x10C040
+==33880==    at 0x109211: worker (main-race.c:11)
+==33880==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x4904B63: start_thread (pthread_create.c:447)
+==33880==    by 0x4991C83: clone (clone.S:100)
+==33880==  Address 0x10c068 is 0 bytes inside data symbol "balance"
+==33880== 
+==33880== ----------------------------------------------------------------
+==33880== 
+==33880==  Lock at 0x10C040 was first observed
+==33880==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x109207: worker (main-race.c:10)
+==33880==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x4904B63: start_thread (pthread_create.c:447)
+==33880==    by 0x4991C83: clone (clone.S:100)
+==33880==  Address 0x10c040 is 0 bytes inside data symbol "lock"
+==33880== 
+==33880== Possible data race during write of size 4 at 0x10C068 by thread #1
+==33880== Locks held: none
+==33880==    at 0x1092A1: main (main-race.c:19)
+==33880== 
+==33880== This conflicts with a previous write of size 4 by thread #2
+==33880== Locks held: 1, at address 0x10C040
+==33880==    at 0x109211: worker (main-race.c:11)
+==33880==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==33880==    by 0x4904B63: start_thread (pthread_create.c:447)
+==33880==    by 0x4991C83: clone (clone.S:100)
+==33880==  Address 0x10c068 is 0 bytes inside data symbol "balance"
+==33880== 
+==33880== 
+==33880== Use --history-level=approx or =none to gain increased speed, at
+==33880== the cost of reduced accuracy of conflicting-access information
+==33880== For lists of detected and suppressed errors, rerun with: -s
+==33880== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
+
+Helgrind 检测到 2 处数据竞争错误，输出了Possible data race警告，对应主线程无锁访问 balance 和 worker 线程加锁访问 balance 发生冲突，实验结果和预测一致。
+
+场景 3：两处 balance++ 都加上同一把互斥锁
+执行命令：valgrind --tool=helgrind ./main-race
+==36388== Helgrind, a thread error detector
+==36388== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==36388== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==36388== Command: ./main-race
+==36388== 
+==36388== 
+==36388== Use --history-level=approx or =none to gain increased speed, at
+==36388== the cost of reduced accuracy of conflicting-access information
+==36388== For lists of detected and suppressed errors, rerun with: -s
+==36388== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 7 from 7)
+Helgrind 检测完成后，一共检测出 0 个错误，没有出现Possible data race数据竞争警告，存在的 7 个 suppressed 属于系统自带抑制项，不属于本次实验的数据竞争问题，实验结果和预测一致。
 
 - Analysis / 分析：
+场景 1：删除其中一处引发竞争的代码行
+删除 main 函数中的 balance 自增代码后，只有 worker 线程会对共享变量 balance 执行写操作，不存在多个线程并发访问该共享变量的情况，不满足数据竞争的形成条件，因此 Helgrind 没有检测到竞争错误。该方式是通过移除并发写点来规避竞争，而不是依靠互斥锁同步；这种手段实用性有限，实际并发场景通常需要多个线程操作共享数据，不能依靠删减业务代码消除竞争，也验证了数据竞争的前提是多线程同时访问同一共享变量且至少一处是写操作。
+
+场景 2：恢复原始两行 balance++，仅给 worker 内的共享变量更新加锁
+虽然 worker 线程中对 balance 的自增操作被互斥锁保护，但是 main 函数里的 balance++ 没有加锁，主线程可以不经过锁的保护直接修改共享变量 balance。同一个共享变量的并发访问点没有全部被同一把互斥锁包裹，同步保护不完整，依然会产生数据竞争。这说明互斥锁必须覆盖该共享变量所有并发读写位置，只保护其中一处访问无法消除竞争。
+
+场景 3：两处 balance++ 都加上同一把互斥锁
+worker 线程和主线程中对 balance 的写操作都被同一把互斥锁保护，所有并发访问共享变量的位置都完成了同步保护，线程访问临界区被串行化，不再存在无同步的并发写冲突，数据竞争被消除。结合前面场景对比可知，只有共享变量全部并发读写点都使用同一互斥锁包裹，才能够彻底消除数据竞争。被抑制的告警是系统库层面的无关告警，不影响本次实验结论。
 
 ## Q3
 问题：
