@@ -1,0 +1,70 @@
+==80970== Helgrind, a thread error detector
+==80970== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==80970== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==80970== Command: ./main-deadlock-global
+==80970== 
+==80970== ---Thread-Announcement------------------------------------------
+==80970== 
+==80970== Thread #3 was created
+==80970==    at 0x4991C73: clone (clone.S:76)
+==80970==    by 0x4991DF2: __clone_internal_fallback (clone-internal.c:64)
+==80970==    by 0x4991DF2: __clone_internal (clone-internal.c:109)
+==80970==    by 0x490460F: create_thread (pthread_create.c:297)
+==80970==    by 0x4905264: pthread_create@@GLIBC_2.34 (pthread_create.c:836)
+==80970==    by 0x4854975: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x10946A: main (main-deadlock-global.c:27)
+==80970== 
+==80970== ----------------------------------------------------------------
+==80970== 
+==80970== Thread #3: lock order "0x10C080 before 0x10C0C0" violated
+==80970== 
+==80970== Observed (incorrect) order is: acquisition of lock at 0x10C0C0
+==80970==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x1092C3: worker (main-deadlock-global.c:15)
+==80970==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x4904B63: start_thread (pthread_create.c:447)
+==80970==    by 0x4991C83: clone (clone.S:100)
+==80970== 
+==80970==  followed by a later acquisition of lock at 0x10C080
+==80970==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x1092FE: worker (main-deadlock-global.c:16)
+==80970==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x4904B63: start_thread (pthread_create.c:447)
+==80970==    by 0x4991C83: clone (clone.S:100)
+==80970== 
+==80970== Required order was established by acquisition of lock at 0x10C080
+==80970==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x109249: worker (main-deadlock-global.c:12)
+==80970==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x4904B63: start_thread (pthread_create.c:447)
+==80970==    by 0x4991C83: clone (clone.S:100)
+==80970== 
+==80970==  followed by a later acquisition of lock at 0x10C0C0
+==80970==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x109284: worker (main-deadlock-global.c:13)
+==80970==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x4904B63: start_thread (pthread_create.c:447)
+==80970==    by 0x4991C83: clone (clone.S:100)
+==80970== 
+==80970==  Lock at 0x10C080 was first observed
+==80970==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x109249: worker (main-deadlock-global.c:12)
+==80970==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x4904B63: start_thread (pthread_create.c:447)
+==80970==    by 0x4991C83: clone (clone.S:100)
+==80970==  Address 0x10c080 is 0 bytes inside data symbol "m1"
+==80970== 
+==80970==  Lock at 0x10C0C0 was first observed
+==80970==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x109284: worker (main-deadlock-global.c:13)
+==80970==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==80970==    by 0x4904B63: start_thread (pthread_create.c:447)
+==80970==    by 0x4991C83: clone (clone.S:100)
+==80970==  Address 0x10c0c0 is 0 bytes inside data symbol "m2"
+==80970== 
+==80970== 
+==80970== 
+==80970== Use --history-level=approx or =none to gain increased speed, at
+==80970== the cost of reduced accuracy of conflicting-access information
+==80970== For lists of detected and suppressed errors, rerun with: -s
+==80970== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 8 from 8)
