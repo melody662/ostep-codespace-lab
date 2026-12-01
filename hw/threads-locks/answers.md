@@ -45,11 +45,19 @@ flag.s 无法实现正确的互斥锁功能，不过最终 flag 的值为 1，�
 - Analysis / 分析：设置 bx=2 代表每个线程会执行两轮加锁、count 自增、释放锁的流程。本次调度顺序刚好在线程完整执行完一轮临界区之后才发生线程切换，所以没有触发数据竞争，count 得到了正确结果。但这只是调度时机巧合，并没有修复锁的根本问题：获取锁的读、判断、写操作是非原子的。只要中断发生在读取 flag 之后、写入 flag=1 之前，依旧会出现多个线程同时进入临界区、计数丢失的情况。循环次数只会改变临界区执行总次数，不会消除竞争窗口，因此锁本身仍然是错误的实现。
 
 ## Q4
-问题：
+问题：Set bx to a high value for each thread, and then use the -i flag to generate different interrupt frequencies; what values lead to bad outcomes? Which lead to good outcomes?
 
 - Prediction / 预测：
+  -i 代表中断频率，也就是每隔多少条指令触发一次线程切换。
+当  -i  的数值比较小（中断频繁，例如  -i 3 ），很容易在【读取 flag】和【写入 flag=1】这两条指令之间插入中断，触发竞争，count 出现丢失更新，得到错误结果（bad outcome）。
+当  -i  的数值很大（中断间隔很长，比如  -i 100 ），线程经常一口气连续执行完加锁、临界区、释放锁的全部指令，不会在竞争窗口里被打断，更容易得到正确的 count 值（good outcome）。
+bx 设为较大值，只是增加循环次数，放大竞争现象，不会修复锁本身的缺陷。
 
 - Reasoning / 理由：
+bad outcome 的根源：中断落在竞争窗口（ mov flag, %ax  读 flag 之后、 mov $1, flag  写 flag 之前）。
+ -i  越小，中断越频繁，命中这个危险窗口的概率越高，越容易出现竞态，计数出错。
+ -i  越大，中断越稀少，线程大概率可以连续跑完一整个加锁流程，不会被切在危险位置，不容易触发竞争。
+无论  -i  取何值，锁本身依旧是非原子的错误实现，只是出错概率随中断频率变化。
 
 - Verified result / 验证结果：
 执行命令:  
