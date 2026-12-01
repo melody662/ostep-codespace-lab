@@ -212,14 +212,14 @@ Helgrind 检测完成后，一共检测出 0 个错误，没有出现Possible da
 worker 线程和主线程中对 balance 的写操作都被同一把互斥锁保护，所有并发访问共享变量的位置都完成了同步保护，线程访问临界区被串行化，不再存在无同步的并发写冲突，数据竞争被消除。结合前面场景对比可知，只有共享变量全部并发读写点都使用同一互斥锁包裹，才能够彻底消除数据竞争。被抑制的告警是系统库层面的无关告警，不影响本次实验结论。
 
 ## Q3
-问题：
+问题：Now let’s look at main-deadlock.c. Examine the code. This code has a problem known as deadlock (which we discuss in much more depth in a forthcoming chapter). Can you see what problem it might have?
 
-- Prediction / 预测：  
+- Prediction / 预测：  代码里有两个线程，按照相反的顺序申请两把不同的互斥锁。线程 1 拿到锁 A 之后等待锁 B，线程 2 拿到锁 B 之后等待锁 A，两个线程互相持有对方需要的锁，谁都无法继续执行，程序卡住，形成死锁。
 
-- Reasoning / 理由：
+- Reasoning / 理由：死锁产生的四个必要条件：互斥、占有并等待、不可剥夺、循环等待。这个程序的核心是**锁获取顺序相反，形成循环等待环**。线程各自拿到一把锁，同时又在请求对方手里持有的锁，没有线程可以释放已经拿到的锁，程序永久阻塞。
 
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
