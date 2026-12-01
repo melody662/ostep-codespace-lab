@@ -83,13 +83,14 @@ bad outcome 的根源：中断落在竞争窗口（ mov flag, %ax  读 flag 之�
 不管中断在任意指令位置触发，都不会出现两个线程同时进入临界区的情况，临界区 count 自增操作可以被可靠保护，所以最终结果正确。对比之前 flag.s 的错误锁实现，基于 test-and-set 的自旋锁是正确的互斥原语。
 
 ## Q6
-问题：
+问题：Now run the code, changing the value of the interrupt interval (-i) again, and making sure to loop for a number of times. Does the code always work as expected? Does it sometimes lead to an inefficient use of the CPU? How could you quantify that?
 
-- Prediction / 预测：
+- Prediction / 预测：test-and-set 自旋锁代码**无论 -i 取何值，都可以正确实现互斥，结果永远符合预期**，不会出现计数丢失。但是自旋等待会持续占用 CPU，造成 CPU 低效。中断频率越高，线程切换越频繁，自旋等待的机会变多，CPU 浪费越明显；可以用自旋循环执行的指令数量、自旋占用的指令占总指令的比例来量化 CPU 浪费。
 
-- Reasoning / 理由：
+- Reasoning / 理由：xchg 是原子指令，消除了竞争窗口，不管中断在哪条指令处触发，都不会出现两个线程同时拿到锁的情况，正确性不受 -i 影响。
+自旋锁的特点：锁被别的线程持有时，线程会一直循环重试 xchg，反复占用 CPU，这就是忙等（busy waiting）。
 
-- Verified result / 验证结果：
+- Verified result / 验证结果：cl
 执行命令:  
 
 - Analysis / 分析：
