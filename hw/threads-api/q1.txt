@@ -1,0 +1,53 @@
+==20339== Helgrind, a thread error detector
+==20339== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==20339== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==20339== Command: ./main-race
+==20339== 
+==20339== ---Thread-Announcement------------------------------------------
+==20339== 
+==20339== Thread #1 is the program's root thread
+==20339== 
+==20339== ---Thread-Announcement------------------------------------------
+==20339== 
+==20339== Thread #2 was created
+==20339==    at 0x4991C73: clone (clone.S:76)
+==20339==    by 0x4991DF2: __clone_internal_fallback (clone-internal.c:64)
+==20339==    by 0x4991DF2: __clone_internal (clone-internal.c:109)
+==20339==    by 0x490460F: create_thread (pthread_create.c:297)
+==20339==    by 0x4905264: pthread_create@@GLIBC_2.34 (pthread_create.c:836)
+==20339==    by 0x4854975: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==20339==    by 0x109209: main (main-race.c:14)
+==20339== 
+==20339== ----------------------------------------------------------------
+==20339== 
+==20339== Possible data race during read of size 4 at 0x10C014 by thread #1
+==20339== Locks held: none
+==20339==    at 0x109236: main (main-race.c:15)
+==20339== 
+==20339== This conflicts with a previous write of size 4 by thread #2
+==20339== Locks held: none
+==20339==    at 0x1091BE: worker (main-race.c:8)
+==20339==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==20339==    by 0x4904B63: start_thread (pthread_create.c:447)
+==20339==    by 0x4991C83: clone (clone.S:100)
+==20339==  Address 0x10c014 is 0 bytes inside data symbol "balance"
+==20339== 
+==20339== ----------------------------------------------------------------
+==20339== 
+==20339== Possible data race during write of size 4 at 0x10C014 by thread #1
+==20339== Locks held: none
+==20339==    at 0x10923F: main (main-race.c:15)
+==20339== 
+==20339== This conflicts with a previous write of size 4 by thread #2
+==20339== Locks held: none
+==20339==    at 0x1091BE: worker (main-race.c:8)
+==20339==    by 0x4854B7A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==20339==    by 0x4904B63: start_thread (pthread_create.c:447)
+==20339==    by 0x4991C83: clone (clone.S:100)
+==20339==  Address 0x10c014 is 0 bytes inside data symbol "balance"
+==20339== 
+==20339== 
+==20339== Use --history-level=approx or =none to gain increased speed, at
+==20339== the cost of reduced accuracy of conflicting-access information
+==20339== For lists of detected and suppressed errors, rerun with: -s
+==20339== ERROR SUMMARY: 2 errors from 2 contexts (suppressed: 0 from 0)
