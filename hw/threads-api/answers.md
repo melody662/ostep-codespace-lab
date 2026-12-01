@@ -271,13 +271,15 @@ Helgrind 检测到锁顺序冲突告警，提示违反锁的获取顺序，最�
 
 
 ## Q7
-问题：
+问题：Now run helgrind on this program. What does it report? Is the code correct?
 
-- Prediction / 预测：  
+- Prediction / 预测：代码使用互斥锁保护共享变量 done，搭配条件变量完成等待与唤醒，所有对 done 的并发读写都被锁保护，不存在数据竞争。预测 Helgrind 不会输出 Possible data race 数据竞争警告，代码是正确的同步实现。
+执行命令： make  
 
-- Reasoning / 理由：
+- Reasoning / 理由：条件变量的标准用法：先加锁，判断 done 条件，不满足则调用 pthread_cond_wait 阻塞休眠；子线程完成后修改 done，调用 pthread_cond_signal 唤醒等待线程。 
+共享变量 done 的读写全部在同一个互斥锁的临界区内，满足同步要求，不会产生数据竞争；同时 wait 会让父线程阻塞休眠，不再占用 CPU 忙等待，解决了上一题的效率问题。
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
