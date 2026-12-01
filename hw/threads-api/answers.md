@@ -279,9 +279,9 @@ Helgrind 检测到锁顺序冲突告警，提示违反锁的获取顺序，最�
 - Reasoning / 理由：条件变量的标准用法：先加锁，判断 done 条件，不满足则调用 pthread_cond_wait 阻塞休眠；子线程完成后修改 done，调用 pthread_cond_signal 唤醒等待线程。 
 共享变量 done 的读写全部在同一个互斥锁的临界区内，满足同步要求，不会产生数据竞争；同时 wait 会让父线程阻塞休眠，不再占用 CPU 忙等待，解决了上一题的效率问题。
 
-- Verified result / 验证结果：
+- Verified result / 验证结果：执行命令  valgrind --tool=helgrind ./main-signal-cv ，Helgrind 最终统计错误数量为 0，没有检测到数据竞争，程序按预期顺序打印输出，和之前的预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：代码使用互斥锁保护共享变量 done，配合条件变量完成线程等待与唤醒，共享变量的读写都被锁保护，不存在并发访问冲突，因此 Helgrind 没有检出数据竞争。同时 pthread_cond_wait 会让等待线程阻塞休眠，不再进行忙等待，既解决了上一题的数据竞争问题，也避免了 CPU 资源无效消耗，这份同步代码是正确规范的。
 
 ## Q8
 问题：
