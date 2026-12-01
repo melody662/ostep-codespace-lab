@@ -15,11 +15,14 @@
 该锁的实现将 “判断 flag” 和 “修改 flag” 拆成两条独立访存指令，不是原子操作，因此无法实现互斥。想要正确实现自旋锁，必须使用硬件提供的原子指令（如 test-and-set、swap），把检查和抢占锁合并为一条不可被打断的指令，消除竞争窗口。
 
 ## Q2
-问题：
+问题：When you run with the defaults, does flag.s work? Use the -M and -R flags to trace variables and registers (and turn on -c to see their values). Can you predict what value will end up in flag?
 
-- Prediction / 预测：
+- Prediction / 预测：flag.s 不能正常工作；预测 flag 最终的值为 1。
 
-- Reasoning / 理由：
+- Reasoning / 理由：flag.s 是一个简单的自旋锁汇编实现，核心逻辑：循环读取 flag，判断 flag 为 0 时，把 flag 设置成 1，代表拿到锁。
+它的问题和第一题 flag 逻辑一样：读 flag、判断 flag、写入 flag 是三条独立、非原子的汇编指令。
+默认配置下模拟器会在指令之间产生中断、线程切换。线程 A 读取 flag=0 之后，还没来得及把 flag 写为 1，发生中断切换到线程 B；线程 B 同样读到 flag=0，也去执行写 1。两个线程都认为自己拿到锁，锁失效。
+只要有任意一个线程成功执行  mov $1, flag ，flag 就会被置为 1；即便发生竞争，最后 flag 变量的值一定是 1，不会回到 0。
 
 - Verified result / 验证结果：
 执行命令:  
