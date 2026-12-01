@@ -306,5 +306,6 @@ Helgrind 检测结果为 0 错误，不存在数据竞争；程序运行时父�
 - Reasoning / 理由：该代码遵循条件变量标准写法，done 的读取和修改都放在同一互斥锁的临界区内，不存在无保护的并发读写，不满足数据竞争的判定条件。Helgrind 只检测数据竞争，因此不会输出告警。
 
 - Verified result / 验证结果：
+执行命令  valgrind --tool=helgrind ./main-signal-cv ，Helgrind 检测后没有发现任何错误，程序输出顺序正常，和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：Helgrind 没有检出错误，说明该条件变量同步代码不存在数据竞争。共享变量 done 的读写操作都被互斥锁保护，线程同步逻辑规范，并发访问安全。
