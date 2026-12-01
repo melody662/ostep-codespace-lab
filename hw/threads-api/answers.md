@@ -226,13 +226,14 @@ worker 线程和主线程中对 balance 的写操作都被同一把互斥锁保�
 另外 Helgrind 很难稳定抓到这种死锁，它重点检测数据竞争。
 
 ## Q4
-问题：
+问题：现在在这份死锁代码上运行 helgrind。Helgrind 会输出什么报告？
 
-- Prediction / 预测：  
+- Prediction / 预测：  Helgrind 的检测目标是数据竞争，而本程序的问题是死锁，不存在无同步保护的并发读写共享变量。预测 Helgrind 不会输出  Possible data race  数据竞争告警；如果运行时刚好触发死锁，程序连同 helgrind 一起卡住，不会输出最终汇总；如果调度时序避开死锁、程序正常跑完，则错误汇总为 0。
+执行命令：make
 
-- Reasoning / 理由：
+- Reasoning / 理由：数据竞争和死锁是两类完全不同的并发 bug。本代码里所有对锁的操作都是规范的，没有共享变量无保护并发读写，不满足数据竞争的判定条件。Helgrind 只负责检测数据竞争，本身不具备检测死锁的能力。死锁是线程互相等待锁而阻塞，不是内存访问冲突，不在 Helgrind 的检测范围内。
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
