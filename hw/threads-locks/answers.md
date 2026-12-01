@@ -68,11 +68,11 @@ bad outcome 的根源：中断落在竞争窗口（ mov flag, %ax  读 flag 之�
 但要注意：无论中断频率是大还是小，flag.s 的锁实现本身依然是错误的，没有原子指令保护。大的中断频率只是降低了竞态发生的概率，并不是真正修复了锁，只要调度时机合适，依旧会出现计数丢失的坏结果。
 
 ## Q5
-问题：
+问题：Now let's look at the program test-and-set.s. First, try to understand the code, which uses the xchg instruction to build a simple locking primitive. How is the lock acquire written? How about lock release?
 
-- Prediction / 预测：
+- Prediction / 预测：acquire（加锁）使用  xchg  原子交换指令，把寄存器里的 1 和 mutex 内存值交换，这条指令是原子不可分割的；交换之后检查换回的值，如果是 0 代表拿到锁，否则循环自旋重试。release（解锁）直接把 mutex 写回 0。这套方案是正确的自旋锁，无论中断在何处发生，都能保证互斥。
 
-- Reasoning / 理由：
+- Reasoning / 理由：xchg 是硬件原子指令，交换操作一次性完成，不会在 “读 mutex” 和 “修改 mutex” 之间被线程切换打断。 acquire 流程：把立即数 1 放入 ax，原子交换 ax 和 mutex 的值；查看 ax 中交换得到的旧值，如果旧值是 0，说明锁之前空闲，当前线程抢到锁；如果旧值是 1，说明锁被占用，继续循环自旋。 release 流程：直接执行 mov $0, mutex，将标记置 0，释放锁。
 
 - Verified result / 验证结果：
 执行命令:  
