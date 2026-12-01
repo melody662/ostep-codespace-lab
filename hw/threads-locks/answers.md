@@ -197,16 +197,37 @@ Peterson 算法核心优势就是能够抵御任意指令粒度的抢占。哪�
 
 
 ## Q9
-问题：
+问题：Now run the code with different values of -i. What kinds of different behavior do you see? Make sure to set the thread IDs appropriately (using -a bx=0,bx=1 for example) as the code assumes it.
 
 - Prediction / 预测：
+flag.s 是一个简陋的、有缺陷的软件互斥尝试：只用一个 flag 标记 “锁是否空闲”，没有 Peterson 算法的 turn 礼让变量。 预期特点：
+如果中断很久才触发（-i很大，线程一次性跑完），看起来好像可以正常互斥；
+如果中断插在 “判断 flag” 和 “修改 flag” 两条指令中间，两个线程会同时进入临界区，发生竞争，count 结果出错。 本次实验通过修改中断间隔 -i，搭配 -a bx=0,bx=1 设置线程 ID，观察两种不同调度下的行为差异。
+
+场景一：中断间隔 -i 100（低频切换，很少打断）
+低频中断、线程几乎不会中途被抢占，线程会完整走完判断 flag、抢占 flag、进入临界区的流程，看起来互斥正常，count 结果正确。
+
+场景二：中断间隔 -i 2（高频切换，每 2 条指令中断）
+高频中断会抢占在判断 flag 和写入 flag 中间，两个线程同时看到 flag=0，先后进入临界区，发生数据竞争，count 结果错误。
 
 - Reasoning / 理由：
+场景一：中断间隔 -i 100（低频切换，很少打断）
+中断间隔很大，线程拿到 CPU 之后一口气执行完抢锁 + 临界区 + 释放锁，不会卡在 “判断 flag 之后、修改 flag 之前” 这个危险断点。两个线程串行执行，不会触发竞争条件。
+
+场景二：中断间隔 -i 2（高频切换，每 2 条指令中断）
+flag.s 的漏洞：先读 flag 判断是否空闲，再写 flag 标记占用。这两条指令不是原子的。如果线程 A 读完 flag=0、还没写 flag=1 的时候，发生中断切到线程 B；线程 B 同样读到 flag=0，两个线程都会进入临界区，破坏互斥。
 
 - Verified result / 验证结果：
+场景一：中断间隔 -i 100（低频切换，很少打断）
+执行命令: 
+
+场景二：中断间隔 -i 2（高频切换，每 2 条指令中断）
 执行命令:  
 
 - Analysis / 分析：
+场景一：中断间隔 -i 100（低频切换，很少打断）
+
+场景二：中断间隔 -i 2（高频切换，每 2 条指令中断）
 
 ## Q10
 问题：
