@@ -151,11 +151,30 @@ bad outcome 的根源：中断落在竞争窗口（ mov flag, %ax  读 flag 之�
 本次实验基于 test-and-set 自旋锁模拟器，在不同中断频率、不同线程数量的场景下开展测试。实验结果表明：test-and-set 借助原子交换指令 xchg，能够保证临界区的互斥访问。无论线程切换发生在自旋抢锁阶段还是临界区内部，也不管是 2 线程还是 3 线程竞争，自旋锁都可以阻止多个线程同时修改共享变量，避免数据竞争。但自旋锁的缺点是抢锁失败的线程会持续循环自旋，浪费 CPU 资源。
 
 ## Q8
-问题：
+问题：Now let’s look at the code in peterson.s, which implements Peterson’s algorithm (mentioned in a sidebar in the text). Study the code and see if you can make sense of it. Run the simulator with different interrupt intervals (-i). Does Peterson’s algorithm work correctly? What properties does it have? What does it lack?
 
 - Prediction / 预测：
+Peterson 算法是经典的双线程纯软件互斥算法，不需要硬件原子指令，依靠两个 flag 数组（标记线程是否想要进入临界区）、一个 turn 礼让变量实现同步。
+线程进入临界区流程：
+
+1. 将自己的 flag 置 1，声明自己想要进入临界区
+2. 将 turn 设置为对方线程，主动礼让
+3. while 循环等待：当对方 flag 为 1，并且轮次 turn 是对方时，持续等待
+线程退出临界区：将自己的 flag 置 0，释放临界区
+本次实验通过修改中断间隔  i ，改变线程被抢占、切换的时机，测试算法在不同调度时序下的正确性。
+
+场景一：中断间隔 -i 100（低频切换，长时间才触发一次中断）
+在 2 线程、低频中断的条件下，Peterson 算法可以正确运行，能够保证临界区互斥，不会产生数据竞争，共享变量 count 的计算结果正确。
+
+场景二：中断间隔 -i 2（高频切换，每执行 2 条指令就触发中断）
+在 2 线程、高频中断的条件下，线程会在任意指令之间被打断、切换，哪怕抢锁逻辑执行一半就被切走，Peterson 算法依旧可以正确运行，保证临界区互斥，count 结果正确。
 
 - Reasoning / 理由：
+场景一：中断间隔 -i 100（低频切换，长时间才触发一次中断）
+Peterson 算法理论上支持双线程，并且可以抵抗任意位置的抢占。中断间隔 100 代表很久才会切换线程，线程大多可以完整跑完抢锁逻辑。基于算法本身的互斥特性，预判不会出现并发冲突。
+
+场景二：中断间隔 -i 2（高频切换，每执行 2 条指令就触发中断）
+Peterson 算法核心优势就是能够抵御任意指令粒度的抢占。哪怕线程执行到抢锁代码中间就被中断切走，flag 和 turn 的组合判断规则依然可以阻止两个线程同时进入临界区。只要线程数量为 2，无论中断插入在哪一条指令之后，算法的互斥逻辑都成立。
 
 - Verified result / 验证结果：
 执行命令:  
