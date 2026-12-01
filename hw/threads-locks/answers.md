@@ -32,11 +32,11 @@ flag.s 无法实现正确的互斥锁功能，不过最终 flag 的值为 1，�
 本次运行结束 flag 最后变回 0 是线程执行完临界区后主动释放锁的行为，但这不代表锁是安全正确的。这个自旋锁实现方式本身是错误的，缺少原子指令保护，不能保证临界区的互斥访问，想要正确自旋锁，需要使用 xchg 这类原子指令完成 “检测 + 修改”。
 
 ## Q3
-问题：
+问题：Change the value of the register %bx with the -a flag (e.g., -a bx=2, bx=2 if you are running just two threads). What does the code do? How does it change your answer for the question above?
 
-- Prediction / 预测：
+- Prediction / 预测：bx 代表每个线程的循环次数，设置  -a bx=2  之后，每个线程会循环执行 2 次抢锁、临界区自增、释放锁的流程。代码本身的锁实现逻辑没有任何改动，读 flag 和写 flag 依旧是两条非原子指令，锁本身依然存在竞争漏洞，因此上一题的结论不会改变，锁依旧不能可靠实现互斥，只是 count 的理论最大值变为 4。
 
-- Reasoning / 理由：
+- Reasoning / 理由：bx 仅用来控制循环次数，只决定每个线程会多少次尝试进入临界区，不会修改加锁、解锁的汇编逻辑。锁的缺陷根源是判断锁和抢占锁不是原子操作，这个缺陷和循环次数无关。不管 bx 是多少，只要中断调度时机合适，依旧会出现多个线程同时进入临界区、计数丢失的竞争现象。
 
 - Verified result / 验证结果：
 执行命令:  
