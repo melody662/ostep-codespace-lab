@@ -255,13 +255,15 @@ Helgrind 检测到锁顺序冲突告警，提示违反锁的获取顺序，最�
 
 
 ## Q6
-问题：
+问题：Let’s next look at main-signal.c. This code uses a variable (done) to signal that the child is done and that the parent can now continue. Why is this code inefficient? (what does the parent end up spending its time doing, particularly if the child thread takes a long time to complete?)
 
-- Prediction / 预测：  
+- Prediction / 预测：父线程采用忙等待（自旋循环）的方式，不断循环检查 done 变量的值。在子线程运行的漫长时间里，父线程持续占用 CPU 反复判断条件，不会进入休眠，造成 CPU 资源浪费，因此代码效率低下。
+执行命令：make
 
-- Reasoning / 理由：
+- Reasoning / 理由：main-signal.c 的核心逻辑：子线程完成工作后，修改共享变量 done = 1；父线程写  while (!done) {}  循环持续轮询 done。
+忙等待（busy-waiting）的特点：线程不主动让出 CPU，一直反复执行判断指令。如果子线程执行耗时很久，父线程会长时间占用 CPU 做无意义的循环判断，CPU 资源被无效消耗。理想的做法应该是让父线程阻塞休眠，等子线程完成后再唤醒它，休眠时不占用 CPU。
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
 
