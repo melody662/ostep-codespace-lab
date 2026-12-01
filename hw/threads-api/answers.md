@@ -298,12 +298,13 @@ Helgrind 检测结果为 0 错误，不存在数据竞争；程序运行时父�
 - Analysis / 分析：对比上一个忙等待版本，这份代码在正确性和性能两个方面都更好。正确性上，互斥锁保护共享变量，避免了无同步的并发读写，消除数据竞争；性能上， pthread_cond_wait 使等待线程进入阻塞休眠，不会持续循环轮询浪费 CPU 资源。所以带条件变量的实现是更优的写法。
 
 ## Q9
-问题：
+问题：Once again run helgrind on main-signal-cv. Does it report any errors?
 
-- Prediction / 预测：  
+- Prediction / 预测：main-signal-cv 使用互斥锁保护共享变量 done，配合条件变量完成线程通知，所有对共享变量的并发访问都被锁保护，不存在数据竞争，预测 Helgrind 不会报告任何错误。  
+执行命令： make
 
-- Reasoning / 理由：
+- Reasoning / 理由：该代码遵循条件变量标准写法，done 的读取和修改都放在同一互斥锁的临界区内，不存在无保护的并发读写，不满足数据竞争的判定条件。Helgrind 只检测数据竞争，因此不会输出告警。
 
-- Verified result / 验证结果：。
+- Verified result / 验证结果：
 
 - Analysis / 分析：
