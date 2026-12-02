@@ -331,6 +331,22 @@ ticket.s 的代码逻辑和教材里票锁实现一致。两个线程按照取�
 
 
 ## Q13
+问题：Now examine yield.s, in which a yield instruction enables one thread to yield control of the CPU (realistically, this would be an OS primitive, but for the simplicity, we assume an instruction does the task). Find a scenario where test‑and‑set.s wastes cycles spinning, but yield.s does not. How many instructions are saved? In what scenarios do these savings arise?
+
+- Prediction / 预测：本次实验使用 x86.py 模拟器，使用相同的调度序列，分别运行test‑and‑set.s测试并置位自旋锁与yield.s。构造时序让线程 0 先成功获取锁，之后线程 1 尝试去获取已经被占用的锁，对比两份程序的指令执行行为，观察自旋带来的开销差异。
+
+场景：线程 0 先行获取锁，线程 1 尝试获取被占用的锁
+在该调度时序下，两份锁代码均可以保证临界区互斥。test‑and‑set.s中线程 1 抢锁失败后，会在循环内反复执行 test‑and‑set 指令自旋忙等，消耗较多 CPU 指令周期；yield.s中线程 1 抢锁失败后执行 yield 主动让出 CPU，不再循环自旋，省去大量自旋相关指令。锁被持有的时间越长，能够节省的指令数量就越多，该节省效果主要出现在临界区执行时间较长的场景。
+
+- Reasoning / 理由：
+
+- Verified result / 验证结果：
+执行命令:  
+
+- Analysis / 分析：
+
+
+## Q14
 问题：
 
 - Prediction / 预测：
