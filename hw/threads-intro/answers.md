@@ -14,11 +14,11 @@
 - Analysis / 分析：出现不一致的原因是当前加载的 loop.s 使用的是 jgte 指令（大于等于就跳转），而不是之前预想的 jgt 指令。当 dx 等于 0 时，仍然满足 jgte 的跳转条件，会继续进入循环执行自减，dx 变为 - 1 之后跳转条件才不成立，随后执行 halt 结束程序。本次中断间隔为 100 条指令，程序指令总量少，运行过程没有触发中断，线程连续执行。
 
 ## Q2
-问题：
+问题：Same code, different flags: (./x86.py -p loop.s -t 2 -i 100 -a dx=3,dx=3 -R dx) This specifies two threads, and initializes each %dx to 3. What values will %dx see? Run with -c to check. Does the presence of multiple threads affect your calculations? Is there a race in this code?
 
-- Prediction / 预测：
+- Prediction / 预测：两个线程各自拥有独立的 dx 寄存器，互不干扰。每个线程的 dx 都会从 3 依次递减到 2、1、0、-1 之后停止。中断阈值是 100 条指令，线程全部指令总量不足 100，不会触发中断，两个线程依次连续跑完。多线程不会改变各自的计算过程，不存在数据竞争，因为 dx 是线程私有的寄存器，没有共享变量。
 
-- Reasoning / 理由：
+- Reasoning / 理由：寄存器属于每个线程独立的上下文，线程切换时会保存和恢复寄存器，两个线程的 dx 互相隔离，不会互相修改。loop.s 只操作自身线程的 dx 寄存器，没有读写任何共享内存，所以不存在多个线程同时修改同一个共享数据的情况，不会产生数据竞争。中断间隔设置为 100 条指令，程序指令总量很少，运行过程不会发生中断抢占。
 
 - Verified result / 验证结果：
 执行命令: 
