@@ -296,6 +296,23 @@ Peterson 锁算法专门用来应对这种在锁判断阶段的抢占。虽然�
 所有测试时序中，同一时刻最多只有一个线程进入临界区，满足互斥性；两个线程最终都能顺利完成临界区代码、释放锁，满足前进性（无死锁）。综上，Peterson 锁在这几种典型并发抢占场景下都可以正确运行。
 
 ## Q11
+问题：Now study the code for the ticket lock in ticket.s. Does it match the code in the chapter? Then run with the following flags: -a bx=1000,bx=1000 (causing each thread to loop through the critical section 1000 times). Watch what happens; do the threads spend much time spin-waiting for the lock?
+
+- Prediction / 预测：本次实验使用目录内 x86.py 模拟器，测试文件为 ticket.s（票锁）。票锁是公平自旋锁，包含两个共享变量：ticket（用来取票，原子自增）、turn（当前允许进入临界区的票号）。线程先获取唯一票号，然后循环等待，直到 turn 等于自己的票号；退出临界区时 turn 加一。票锁遵循先来先服务（FIFO），不会产生饥饿。本次实验两个线程各循环访问临界区 1000 次，观察自旋等待行为。
+
+场景：双线程，每个线程循环临界区 1000 次
+ticket.s 的代码逻辑和教材里票锁实现一致。两个线程按照取票的先后顺序依次进入临界区，锁可以保证互斥，不会出现数据竞争；未轮到票号的线程会持续循环判断 turn 的值，存在大量自旋忙等待。票锁是公平锁，严格按照取票顺序进入临界区，不会出现线程饥饿。
+
+- Reasoning / 理由：票锁通过原子的 fetch-and-add 操作拿到唯一票据，保证每个线程的票号互不相同；之后线程循环判断 `turn == my_ticket`。当一个线程正在临界区执行时，另一个线程拿到票号后只能不断循环检测 turn 变量，进入自旋等待。等持有锁的线程退出临界区、turn 自增之后，等待的线程才可以进入临界区。
+
+
+- Verified result / 验证结果：
+执行命令:  
+
+- Analysis / 分析：
+
+
+## Q12
 问题：
 
 - Prediction / 预测：
