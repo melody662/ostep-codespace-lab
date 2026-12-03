@@ -107,9 +107,101 @@ int main(int argc, char *argv[]) {
 - Reasoning / 理由：用一个计数器记录已经到达屏障的线程数量，两个信号量分别用来等待、重置屏障。线程到达时计数器自增；计数器等于 N 时，通过信号量唤醒全部线程；第二个信号量用来把计数器归零，支持屏障重复使用。
 
 - Verified result / 验证结果：
-执行命令：
+补全后的完整代码:
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
-- Analysis / 分析：
+#include "common_threads.h"
+
+// If done correctly, each child should print their "before" message
+// before either prints their "after" message. Test by adding sleep(1)
+// calls in various locations.
+
+// You likely need two semaphores to do this correctly, and some
+// other integers to track things.
+
+typedef struct __barrier_t {
+    // add semaphores and other information here
+    sem_t mutex;
+    sem_t sem;
+    int count;
+    int total;
+} barrier_t;
+
+
+// the single barrier we are using for this program
+barrier_t b;
+
+void barrier_init(barrier_t *b, int num_threads) {
+    // initialization code goes here
+    sem_init(&b->mutex, 0, 1);
+    sem_init(&b->sem, 0, 0);
+    b->count = 0;
+    b->total = num_threads;
+}
+
+void barrier(barrier_t *b) {
+    // barrier code goes here
+    sem_wait(&b->mutex);
+    b->count++;
+    if (b->count == b->total) {
+        // 最后一个线程到达，放行
+        sem_post(&b->sem);
+    }
+    sem_post(&b->mutex);
+
+    sem_wait(&b->sem);
+    sem_post(&b->sem);
+}
+
+//
+// XXX: don't change below here (just run it!)
+//
+typedef struct __tinfo_t {
+    int thread_id;
+} tinfo_t;
+
+void *child(void *arg) {
+    tinfo_t *t = (tinfo_t *) arg;
+    printf("child %d: before\n", t->thread_id);
+    barrier(&b);
+    printf("child %d: after\n", t->thread_id);
+    return NULL;
+}
+
+
+// run with a single argument indicating the number of 
+// threads you wish to create (1 or more)
+int main(int argc, char *argv[]) {
+    assert(argc == 2);
+    int num_threads = atoi(argv[1]);
+    assert(num_threads > 0);
+
+    pthread_t p[num_threads];
+    tinfo_t t[num_threads];
+
+    printf("parent: begin\n");
+    barrier_init(&b, num_threads);
+    
+    int i;
+    for (i = 0; i < num_threads; i++) {
+	t[i].thread_id = i;
+	Pthread_create(&p[i], NULL, child, &t[i]);
+    }
+
+    for (i = 0; i < num_threads; i++) 
+	Pthread_join(p[i], NULL);
+
+    printf("parent: end\n");
+    return 0;
+}
+编译命令：gcc barrier.c -o barrier -pthread
+执行命令：./barrier 3
+程序运行正常，运行结果和预测保持一致。三个线程的 before 信息全部打印完成之后，才依次打印各个线程的 after 信息，屏障同步约束生效，没有线程提前越过屏障。
+
+- Analysis / 分析：屏障是会合问题向多线程的推广。结构体中使用互斥信号量保护到达计数，另一个信号量用来统一放行。线程到达屏障时计数增加，最后一个到达的线程触发信号量唤醒其余等待线程，保证所有线程完成屏障前的代码后，才可以继续执行屏障之后的代码。
 
 ## Q4
 问题：
