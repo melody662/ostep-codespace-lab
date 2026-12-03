@@ -18,14 +18,26 @@
 Cond_wait会原子释放互斥锁再阻塞线程，其他线程可以进入临界区修改共享状态；线程被唤醒后会重新获取锁再继续执行。线程等待事件时处于阻塞状态，不会像自旋忙等待那样持续消耗 CPU。两个条件变量分工使用，实现定向唤醒，减少无效的信号通知，提升同步效率。helgrind 的 0 错误结果也印证：这套同步逻辑可以正确保护共享内存，不会产生数据竞争。
 
 ## Q2
-问题：
+问题：Run with one producer and one consumer, and have the producer produce a few values. Start with a buffer (size 1), and then increase it. How does the behavior of the code change with larger buffers? (or does it?) What would you predict num_full to be with different buffer sizes (e.g., -m 10) and different numbers of produced items (e.g., -l 100), when you change the consumer sleep string from default (no sleep) to -C 0,0,0,0,0,0,1?
 
 - Prediction / 预测：
+- num_full代表缓冲区中现存数据的数量，它的取值范围被限制在  0 ≤ num_full ≤ 缓冲区大小‑m。
+在消费者默认不睡眠、消费速度很快的情况下，生产者生产出的数据会被消费者迅速取走，缓冲区很难堆积数据，num_full大多处于比较低的数值。
+当缓冲区尺寸增大，可以缓存更多尚未被消费的数据，能够容忍生产者和消费者短暂的速度差异，减少生产者阻塞等待的次数。缓冲区尺寸为 1 时，生产者每生产一条数据缓冲区就满，生产和消费高度耦合，生产者会频繁阻塞。
+
+当使用参数  -C 0,0,0,0,0,0,1 配置消费者睡眠行为：该序列一共 7 个元素，前 6 次消费后不休眠，第 7 次消费后休眠 1 秒，序列循环往复。消费者休眠期间不会取出数据，生产者可以持续向缓冲区填充，直到 num_full 达到缓冲区的最大容量，此时生产者会在 empty 条件变量上阻塞等待。
+如果总生产数量小于缓冲区容量，消费者休眠期间生产者可以把全部数据放入缓冲区；若生产总数大于缓冲区容量，生产者会多次因为缓冲区满而阻塞， num_full 最高等于缓冲区设置的大小。
 
 - Reasoning / 理由：
+缓冲区大小 ‑m 是有界缓冲的存储上限， num_full不可能超过该上限。
+ ‑l 参数控制单个生产者生产数据总条数。
+ ‑C 是消费者睡眠序列，0 代表消费完成后不睡眠，1 代表消费完成后 sleep(1) 休眠 1 秒；消费动作会循环读取该序列配置。
+生产者逻辑：当 num_full == max （缓冲区满），在条件变量 empty 上等待，缓冲区出现空位才会被唤醒继续填充数据。
+消费者逻辑：当 num_full == 0 （缓冲区空），在条件变量 fill 上等待；取出一条数据后，发送信号唤醒生产者。
+缓冲区越大，越可以抹平生产、消费短暂的速度差；消费者休眠会人为降低消费速度，造成缓冲区数据堆积，推高 num_full ，触发生产者阻塞。
 
 - Verified result / 验证结果：
-执行命令: 
+
 
 - Analysis / 分析：
 
