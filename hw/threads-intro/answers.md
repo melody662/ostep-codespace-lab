@@ -209,11 +209,22 @@ looping‑race‑nolock.s 没有同步互斥保护，共享变量更新的三条
 忙等待自旋的同步逻辑不需要硬件锁，但是一旦进入循环会持续消耗 CPU 资源。本次依靠共享内存标记完成线程执行顺序的协调，地址 2000 承担线程之间通知信号的作用。
 
 ## Q10
-问题：
+问题：Now switch the inputs: ./x86.py -p wait-for-me.s -a ax=0,ax=1 -R ax -M 2000 How do the threads behave? What is thread 0 doing? How would changing the interrupt interval (e.g., -i 1000, or perhaps to use random intervals) change the trace outcome? Is the program efficiently using the CPU?
 
 - Prediction / 预测：
+参数调换之后：线程 0 的  ax=0 ，线程 1 的  ax=1 。
+对照  wait-for-me.s  的逻辑： ax=1  的线程走发送信号分支，把 1 写入地址 2000； ax=0  的线程进入等待分支。
+所以线程 0 进入等待循环，持续读取共享内存 2000，自旋等待线程 1 写入标记；线程 1 是信号发送者，在合适时机往 2000 写信号。
+如果中断间隔很大（-i 1000），线程 0 会一直占用 CPU，反复自旋，直到中断切到线程 1；如果中断间隔很小或者使用随机中断，线程会频繁切换，trace 里可以看到线程 0 多次进入等待循环读共享内存。
+这个是忙等待自旋，等待期间线程持续占用 CPU，没有让出，CPU 利用率并不高效。
 
 - Reasoning / 理由：
+%ax  是线程私有寄存器，用来决定该线程是发送方还是等待方。
+当  ax=0 ，线程进入 waiter 自旋循环，反复加载、检测共享内存 2000； ax=1  走 signaller 分支，设置共享标记然后退出。
+中断间隔决定什么时候发生上下文切换：
+-  -i 1000 ：很长一段时间只跑当前线程。如果线程 0 先拿到 CPU，它会一直在自旋循环里跑很久，很久都切不到线程 1，等待会持续很久；
+- 短中断 / 随机中断：切换频繁，trace 会出现两个线程交替执行，线程 0 多次执行等待循环指令。
+忙等待的特点：线程在等待条件时仍然占用 CPU，不会休眠，因此 CPU 使用低效。
 
 - Verified result / 验证结果：
 执行命令: 
