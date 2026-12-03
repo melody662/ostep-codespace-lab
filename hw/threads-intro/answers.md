@@ -66,16 +66,32 @@
 - Analysis / 分析：bx 寄存器是每个线程私有的，初始值设置为 3，循环每次将 bx 减 1，bx 大于 0 时继续循环，所以每个线程都会执行 3 次自增。本次中断频率 50，线程 0 一口气跑完全部三轮循环之后才发生切换，两个线程的读、加、写序列没有交错重叠，因此得到了理论上的最大值 6。但该代码没有锁保护，自增操作的读 - 改 - 写不是原子操作；如果中断发生在线程读取 value 之后、写回之前，就会发生数据竞争，造成计数丢失，最终结果小于 6。本次只是刚好没有触发竞争的特殊调度，不代表代码是安全正确的。
 
 ## Q6
-问题：
+问题：Run with random interrupt intervals: ./x86.py -p looping-race-nolock.s -t 2 -M 2000 -i 4 -r -s 0 with different seeds (-s 1, -s 2, etc.) Can you tell by looking at the thread interleaving what the final value of value will be? Does the timing of the interrupt matter? Where can it safely occur? Where not? In other words, where is the critical section exactly?
 
-- Prediction / 预测：
+- Prediction / 预测：可以通过观察线程指令交错顺序判断共享变量最终值。中断的发生时机非常关键。 中断发生在读 - 改 - 写序列之前、或者整条读 - 改 - 写全部执行完成之后，属于安全位置，不会引发数据竞争； 中断发生在读共享变量之后、写回内存之前，属于不安全位置，会造成更新丢失。 临界区就是三条指令：mov 2000, %ax、add $1, %ax、mov %ax, 2000。 不同随机种子会生成不同的线程交错，最终 value 结果不同，有可能等于 6，也有可能小于 6。
 
 - Reasoning / 理由：
+参数 -r 开启随机中断， -i 4  代表最多 4 条指令就可能触发中断， -s  用来指定随机种子，控制调度序列。
+共享变量自增拆分为三步独立指令，不是原子操作：
+1. 把内存 2000 的值读到寄存器 ax
+2. ax 寄存器加 1
+3. 把 ax 的值写回内存 2000
+如果线程在第 1 步完成、第 3 步还没执行的时候被中断切换，另一个线程读到旧值，后续写回会覆盖本次修改，产生丢失更新。
+只有这三条操作共享变量的指令，是需要互斥保护的临界区。
 
 - Verified result / 验证结果：
-执行命令: 
+执行命令1: 
+
+执行命令2: 
+
+执行命令3: 
 
 - Analysis / 分析：
+执行命令1: 
+
+执行命令2: 
+
+执行命令3: 
 
 ## Q7
 问题：
