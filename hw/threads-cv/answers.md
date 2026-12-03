@@ -244,12 +244,12 @@ main-two-cvs-if.c 和之前 while 版本的区别：等待条件用的是 if，�
 总结：main-two-cvs-if 使用 if 判断条件变量等待，存在缺陷。单消费者场景下通常可以正常运行，难以复现错误；多消费者场景很容易出现一个消费者抢到数据、另一个被唤醒后访问空缓冲区，触发报错。条件变量标准实现必须用 while 循环，保证唤醒后重新检查条件。
 
 ## Q11
-问题：
+问题：Finally, examine main-two-cvs-while-extra-unlock.c. What problem arises when you release the lock before doing a put or a get? Can you reliably cause such a problem to happen, given the sleep strings? What bad thing can happen?
 
 - Prediction / 预测：
-
+put、get 负责修改共享缓冲区、填充指针、取出指针、计数变量，这些共享状态必须在锁保护下访问。提前解锁之后，临界区被破坏，多个线程可以同时修改共享缓冲区，产生数据竞争。使用 sleep string 可以在解锁之后、实际读写缓冲区之前插入延时，拉开竞争窗口，有机会稳定复现错误；可能出现缓冲区状态不一致、断言失败。
 - Reasoning / 理由：
-
+互斥锁的作用就是保证共享数据的修改是互斥、原子的。这份代码在执行 do_fill（put）、do_get（get）之前提前调用解锁，锁只保护了条件变量等待判断部分，真正修改共享缓冲区的代码不再受锁保护。sleep string 可以控制线程在指定位置休眠，人为构造线程交错时序，让竞争更容易发生。
 
 - Verified result / 验证结果：
 执行命令: 
