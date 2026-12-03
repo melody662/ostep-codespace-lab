@@ -211,9 +211,120 @@ int main(int argc, char *argv[]) {
 - Reasoning / 理由：使用一个互斥锁保护读者计数，一个互斥锁保护写操作。读者到来时，计数为 0 才抢占写锁；后续读者只增加计数，不需要重复拿写锁，因此读者可以并发。只要不断有新读者抵达，写锁就一直无法被获取，写者持续阻塞，形成饥饿。
 
 - Verified result / 验证结果：
-执行命令：
+补全后的完整代码:
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include "common_threads.h"
+
+//
+// Your code goes in the structure and functions below
+//
+
+typedef struct __rwlock_t {
+    sem_t mutex;      // 保护 read_cnt
+    sem_t writelock;  // 写者独占锁
+    int read_cnt;
+} rwlock_t;
+
+
+void rwlock_init(rwlock_t *rw) {
+    sem_init(&rw->mutex, 0, 1);
+    sem_init(&rw->writelock, 0, 1);
+    rw->read_cnt = 0;
+}
+
+void rwlock_acquire_readlock(rwlock_t *rw) {
+    sem_wait(&rw->mutex);
+    rw->read_cnt++;
+    if (rw->read_cnt == 1) {
+        // 第一个读者，抢占写锁
+        sem_wait(&rw->writelock);
+    }
+    sem_post(&rw->mutex);
+}
+
+void rwlock_release_readlock(rwlock_t *rw) {
+    sem_wait(&rw->mutex);
+    rw->read_cnt--;
+    if (rw->read_cnt == 0) {
+        // 最后一个读者离开，释放写锁
+        sem_post(&rw->writelock);
+    }
+    sem_post(&rw->mutex);
+}
+
+void rwlock_acquire_writelock(rwlock_t *rw) {
+    sem_wait(&rw->writelock);
+}
+
+void rwlock_release_writelock(rwlock_t *rw) {
+    sem_post(&rw->writelock);
+}
+
+//
+// Don't change the code below (just use it!)
+// 
+
+int loops;
+int value = 0;
+
+rwlock_t lock;
+
+void *reader(void *arg) {
+    int i;
+    for (i = 0; i < loops; i++) {
+	rwlock_acquire_readlock(&lock);
+	printf("read %d\n", value);
+	rwlock_release_readlock(&lock);
+    }
+    return NULL;
+}
+
+void *writer(void *arg) {
+    int i;
+    for (i = 0; i < loops; i++) {
+	rwlock_acquire_writelock(&lock);
+	value++;
+	printf("write %d\n", value);
+	rwlock_release_writelock(&lock);
+    }
+    return NULL;
+}
+
+int main(int argc, char *argv[]) {
+    assert(argc == 4);
+    int num_readers = atoi(argv[1]);
+    int num_writers = atoi(argv[2]);
+    loops = atoi(argv[3]);
+
+    pthread_t pr[num_readers], pw[num_writers];
+
+    rwlock_init(&lock);
+
+    printf("begin\n");
+
+    int i;
+    for (i = 0; i < num_readers; i++)
+	Pthread_create(&pr[i], NULL, reader, NULL);
+    for (i = 0; i < num_writers; i++)
+	Pthread_create(&pw[i], NULL, writer, NULL);
+
+    for (i = 0; i < num_readers; i++)
+	Pthread_join(pr[i], NULL);
+    for (i = 0; i < num_writers; i++)
+	Pthread_join(pw[i], NULL);
+
+    printf("end: value %d\n", value);
+
+    return 0;
+}
+编译命令：gcc reader-writer.c -o reader-writer -pthread
+执行命令：./reader-writer 3 1 2 
+程序运行结果和预期一致。多个读者可以并发读取同一个值，写者需要等待当前读者全部完成之后才可以进入临界区执行写操作，最终的计数结果正确。该读者优先实现能够正常工作，同时该机制存在写者饥饿的潜在风险，在读者持续不断到达的场景下可以观察到该饥饿现象。
 
 - Analysis / 分析：
+采用读者优先的读写锁实现，使用互斥信号量保护读者计数，另一个信号量作为写者独占锁。第一个读者获取写锁，后续读者只增加计数，实现读者并发；只有最后一个读者退出时，才释放写锁给写者。该方案读的效率高，但缺陷是源源不断的读者会持续占用写锁，造成写者饥饿，这也是本题需要展示的问题。
 
 ## Q5
 问题：

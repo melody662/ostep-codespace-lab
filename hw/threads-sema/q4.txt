@@ -1,0 +1,10 @@
+begin
+read 0
+read 0
+read 0
+read 0
+read 0
+read 0
+write 1
+write 2
+end: value 2
