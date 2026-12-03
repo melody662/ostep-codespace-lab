@@ -47,11 +47,10 @@
 - Reasoning / 理由：只有一个线程执行，不存在上下文切换打断 “读 - 改 - 写” 这个操作序列。线程可以完整走完一次读取变量、加法修改、写回内存的全过程，不会有其他线程同时修改这块共享内存，所以变量可以稳定、正确地累加。-M 2000 用来监控地址 2000 的内存数值变化。
 
 - Verified result / 验证结果：
-执行命令: 
+执行命令: python3 x86.py -p looping-race-nolock.s -t 1 -M 2000 -c
+运行结果和预测一致。单线程执行时，内存地址 2000 的共享变量 value 从初始值 0 开始，完整完成读、加 1、写回的操作，最终 value 变为 1，整个过程没有数值丢失。
 
-- Analysis / 分析：
-
-
+- Analysis / 分析：单线程运行时，不存在其他线程并发访问共享内存。“读 - 修改 - 写” 这一串指令可以完整执行，不会被别的线程打断。虽然程序没有加锁保护共享变量，但只有一个线程访问，不存在数据竞争，变量能够正常累加。本次 bx 初始值为 1，只执行一轮自增，所以 2000 地址的值最终由 0 变成 1。
 
 ## Q5
 问题：Run with multiple iterations/threads: ./x86.py -p looping-race-nolock.s -t 2 -a bx=3 -M 2000 Why does each thread loop three times? What is final value of value?
