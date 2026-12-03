@@ -8,9 +8,39 @@
 - Reasoning / 理由：使用初值为 0 的信号量实现线程版 fork/join。信号量初始为 0，父线程创建子线程后执行 sem_wait，进入阻塞；子线程打印、执行 sleep(1) 之后调用 sem_post，信号量加 1，唤醒阻塞的父线程，父线程才继续向后执行。
 
 - Verified result / 验证结果：
-执行命令：
+补全后的完整代码:
+#include <stdio.h>
+#include <unistd.h>
+#include <pthread.h>
+#include "common_threads.h"
+
+sem_t s; 
+
+void *child(void *arg) {
+    printf("child\n");
+    // use semaphore here
+    sleep(1);
+    sem_post(&s);
+    return NULL;
+}
+
+int main(int argc, char *argv[]) {
+    pthread_t p;
+    printf("parent: begin\n");
+    // init semaphore here
+    sem_init(&s, 0, 0);
+    Pthread_create(&p, NULL, child, NULL);
+    // use semaphore here
+    sem_wait(&s);
+    printf("parent: end\n");
+    return 0;
+}
+编译命令：gcc fork-join.c -o fork-join -pthread
+执行命令：./fork-join
+程序成功运行，输出顺序符合预期，和之前的预测保持一致。子线程的 sleep(1) 生效，父线程没有提前打印 parent: end，信号量同步机制正常工作。
 
 - Analysis / 分析：
+信号量初始值设置为 0，父线程创建子线程后调用 sem_wait 阻塞等待。子线程打印信息、经过 sleep(1) 延迟后执行 sem_post，信号量的值加一，唤醒父线程。该同步方式实现了线程版 fork/join，保证子线程任务完成之后，主线程才继续执行后续代码，完成汇合。
 
 ## Q2
 问题：
