@@ -1,4 +1,4 @@
-# OSTEP Threads-locks Homework Answers
+# OSTEP Threads-intro Homework Answers
 
 ## Q1
 问题：Let’s examine a simple program, “loop.s”. First, just read and understand it. Then, run it with these arguments (./x86.py -t 1 -p loop.s -i 100 -R dx). This specifies a single thread, an interrupt every 100 instructions, and tracing of register %dx. What will %dx be during the run? Use the -c flag to check your answers; the answers, on the left, show the value of the register (or memory value) after the instruction on the right has run.
@@ -34,9 +34,10 @@
 - Reasoning / 理由：dx 是线程私有的寄存器，线程切换时会自动保存和恢复寄存器上下文，两个线程的 dx 相互隔离。-i 3 代表每 3 条指令就可能触发中断，-r 代表开启随机中断，这两个参数只会改变线程什么时候发生切换、指令如何交错运行。程序只操作私有寄存器，没有共享内存变量，无论线程怎么交替执行，都不会互相干扰对方的计算结果。更换不同随机种子只会产生不一样的交错调度序列，不会改变每个线程最终 dx 的结果。
 
 - Verified result / 验证结果：
-执行命令: 
+执行命令: python3 x86.py -p loop.s -t 2 -i 3 -r -R dx -a dx=3,dx=3 -c
+运行结果和预测一致。两个线程在随机中断的作用下频繁交替交错执行指令，调度穿插顺序复杂多变，但线程 0 和线程 1 各自的 dx 最终都递减到 - 1 后停止，两个线程的计算过程互相独立，不会互相干扰。
 
-- Analysis / 分析：
+- Analysis / 分析：开启随机中断并且调小中断频率后，线程会在执行少量指令后就发生上下文切换，指令交错的顺序相比之前固定低频中断的版本变得更加多样。dx 是线程私有寄存器，每次切换时寄存器上下文都会被保存和恢复，线程之间的 dx 互不影响。虽然中断频率改变、切换时机随机，只会改变线程指令穿插的顺序，不会改变每个线程内部 dx 的递减逻辑和最终结果。这段代码没有共享内存变量，不存在数据竞争，因此中断频率不会影响最终的计算结果。
 
 ## Q4
 问题：Now, a different program, looping-race-nolock.s, which accesses a shared variable located at address 2000; we’ll call this variable value. Run it with a single thread to confirm your understanding: ./x86.py -p looping-race-nolock.s -t 1 -M 2000 What is value (i.e., at memory address 2000) throughout the run? Use -c to check.
