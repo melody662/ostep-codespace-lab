@@ -55,9 +55,9 @@
 ## Q5
 问题：Run with multiple iterations/threads: ./x86.py -p looping-race-nolock.s -t 2 -a bx=3 -M 2000 Why does each thread loop three times? What is final value of value?
 
-- Prediction / 预测：
+- Prediction / 预测：参数-a bx=3代表每个线程的 bx 寄存器初始值为 3。循环逻辑是每次循环 bx 减 1，当 bx>0 时继续循环，因此每个线程一共会执行 3 次自增循环。 如果没有中断、线程顺序完整跑完，两个线程各加 3 次，理论上最终 value=6；但因为没有锁保护共享变量，一旦中途发生中断切换线程，“读 - 改 - 写” 序列被打断，会出现丢失更新，最终结果可能小于 6。
 
-- Reasoning / 理由：
+- Reasoning / 理由：bx 是线程私有寄存器，-a bx=3把两个线程的 bx 都初始化为 3。循环内部每次执行sub $1, %bx，jgt .top判断大于 0 就回到循环开头，bx=3、2、1 时都满足条件，一共执行 3 轮循环，bx 变为 0 后退出循环。 程序对地址 2000 的共享变量 value 的更新分为三步：读入 ax、ax 加 1、写回内存。这三步不是原子操作。如果在三步中间发生线程切换，就会产生数据竞争，发生更新丢失，最终结果不一定等于 6。-M 2000用来监控这个共享内存变量。
 
 - Verified result / 验证结果：
 执行命令: 
