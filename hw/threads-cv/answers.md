@@ -158,11 +158,68 @@ c6 是消费者已经取出数据、释放缓冲区空位、发送信号唤醒�
 
 
 ## Q7
+问题：Finally, change the buffer size to 3 again ( -m 3 ). What time do you predict now?
+
+- Prediction / 预测：
+缓冲区上限提升到 3，相比  -m 1 ，缓冲区可以存放最多 3 条数据。sleep 仍然放在 c6，也就是消费者取出数据、释放空位之后再休眠。消费者休眠不会阻塞生产者，同时更大的缓冲区给了生产者提前填充数据的空间。
+当消费者出现休眠时，生产者可以继续向缓冲区填充，不必立刻阻塞。只要缓冲区还没填满，生产者就可以持续生产。因此相比单缓冲槽版本，总耗时有机会进一步缩短。耗时依旧受线程调度、消费者什么时候触发 sleep 的影响。
+
+- Reasoning / 理由：
+ -m 3  允许缓冲区最多保存 3 条数据， num_full  的上限变为 3。sleep 在 c6，休眠发生在释放缓冲区空位之后，sleep 本身不会拖住生产者。
+生产者只有在  num_full == 3  时才会在  empty  条件变量上阻塞等待空位。如果消费者周期性休眠，生产者可以预先把缓冲区填满，在消费者后续的休眠周期里，缓冲区里已经存在数据，消费者睡醒可以直接消费。
+三个消费者独立按照自己的睡眠序列运行，调度决定哪个消费者拿到数据。缓冲区起到平滑速度差的作用，降低生产者阻塞等待的概率。
+
+- Verified result / 验证结果：
+执行命令: 
+
+- Analysis / 分析：
+
+## Q8
 问题：
 
 - Prediction / 预测：
 
 - Reasoning / 理由：
+
+
+- Verified result / 验证结果：
+执行命令: 
+
+- Analysis / 分析：
+
+## Q9
+问题：
+
+- Prediction / 预测：
+
+- Reasoning / 理由：
+
+
+- Verified result / 验证结果：
+执行命令: 
+
+- Analysis / 分析：
+
+## 10
+问题：
+
+- Prediction / 预测：
+
+- Reasoning / 理由：
+
+
+- Verified result / 验证结果：
+执行命令: 
+
+- Analysis / 分析：
+
+## Q11
+问题：
+
+- Prediction / 预测：
+
+- Reasoning / 理由：
+
 
 - Verified result / 验证结果：
 执行命令: 
