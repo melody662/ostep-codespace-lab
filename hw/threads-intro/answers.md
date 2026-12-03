@@ -109,16 +109,36 @@
 该代码缺少互斥保护，随机调度下结果不稳定，存在数据竞争、更新丢失的问题。
 
 ## Q7
-问题：
+问题：Now examine fixed interrupt intervals: ./x86.py -p looping-race-nolock.s -a bx=1 -t 2 -M 2000 -i 1 What will the final value of the shared variable value be? What about when you change -i 2, -i 3, etc.? For which interrupt intervals does the program give the “correct” answer?
 
 - Prediction / 预测：
+-a bx=1 代表每个线程只执行一轮自增，理论正确结果是 value = 2。
+-i 1：每 1 条指令就触发中断，很容易打断读 - 改 - 写序列，大概率发生数据竞争，最终 value=1；
+-i 2：每 2 条指令触发中断，同样有可能卡在临界区中间，容易竞争丢失；
+-i 3：临界区刚好是 3 条指令，中断时机有可能落在临界区末尾；
 
 - Reasoning / 理由：
+bx 初始值为 1，每个线程只执行一次自增操作。临界区是连续 3 条指令：mov 2000,%ax、add $1,%ax、mov %ax,2000。 如果中断间隔小于 3，中断很容易插入到这三条指令中间，线程切换后两个线程读到同一个旧值，发生更新丢失； 如果中断间隔 ≥ 4，三条临界指令可以一口气全部执行完毕之后才触发中断，临界区不会被打断，两个线程各自完成自增，得到正确结果 2。 -M 2000 用来监控地址 2000 的共享变量。
 
 - Verified result / 验证结果：
-执行命令: 
+执行命令1: 
+
+执行命令2: 
+
+执行命令3: 
+
+执行命令4: 
 
 - Analysis / 分析：
+执行命令1: 
+
+执行命令2: 
+
+执行命令3: 
+
+执行命令4: 
+
+
 
 ## Q8
 问题：
