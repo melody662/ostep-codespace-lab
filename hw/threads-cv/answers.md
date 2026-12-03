@@ -137,11 +137,14 @@ POSIX 标准规定了互斥锁、条件变量的语义，只要系统合规，�
 缓冲区改为 3 之后，具备缩短总耗时的潜力，因为生产者可以提前生产；但总时间是否变少、变化多少，取决于线程调度以及休眠触发的时机。
 
 ## Q6
-问题：
+问题：Now change the location of the sleep to c6 (this models a consumer taking something off the queue and then doing something with it), again using a single-entry buffer. What time do you predict in this case?
+./main-two-cvs-while -p 1 -c 3 -m 1 -C 0,0,0,0,0,0,1:0,0,0,0,0,0,1:0,0,0,0,0,0,1 -l 10 -v -t
 
 - Prediction / 预测：
+c6 是消费者已经取出数据、释放缓冲区空位、发送信号唤醒生产者之后的位置。睡眠放在这里，不会阻塞生产者往缓冲区放入下一条数据。 缓冲区大小为 1，生产者收到唤醒就可以立刻生产下一条，不需要等待消费者完成后面的 sleep。三个消费者各自的睡眠序列是前 6 次不休眠，第 7 次消费后休眠 1 秒，循环往复。 对比 sleep 在 c3 的版本：sleep 在 c3 时消费者拿着锁、占用缓冲槽；sleep 在 c6 时锁已经释放、空位已经还给缓冲区。因此 sleep 的延迟可以和生产者的生产并发，不会串行叠加。 10 次消费触发的 sleep 开销可以和生产过程重叠，总耗时会比 sleep 在 c3 的版本更短。
 
 - Reasoning / 理由：
+消费者流程：c1 加锁 → c2 判断缓冲非空 → c3 Cond_wait → c4 do_get 取出数据 → c5 发信号唤醒生产者 → c6 解锁之后的代码。 sleep 在 c6：数据已经取走，缓冲区空位已经释放，生产者可以拿到锁继续生产。消费者自己在后台 sleep，和生产者并发执行。 -m 1 依然限制同一时刻只能存放一条数据，但是睡眠不再占用缓冲槽。三个消费者独立轮流，只要有消费者可取数据，流程就可以推进。 总延迟来自 sleep，但 sleep 可以和生产者工作重叠，不会全部串行累加。
 
 - Verified result / 验证结果：
 执行命令: 
