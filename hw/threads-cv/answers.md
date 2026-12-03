@@ -182,11 +182,13 @@ c6 是消费者已经取出数据、释放缓冲区空位、发送信号唤醒�
 缓冲区改为 3，sleep 在 c6，程序运行结果和预测一致，较大缓冲区缓冲了生产者、消费者的速度差异，优化了整体运行时间。
 
 ## Q8
-问题：
+问题：Now let’s look at main-one-cv-while.c. Can you configure a sleep string, assuming a single producer, one consumer, and a buffer of size 1, to cause a problem with this code?
 
 - Prediction / 预测：
+main-one-cv-while.c 只用单个条件变量，生产者和消费者都在同一个条件变量上等待、唤醒。 当使用单条件变量时，会出现 “错误唤醒（错误的线程被唤醒）” 的风险：生产者发信号，唤醒的可能还是生产者；消费者发信号，唤醒的可能还是消费者。 配合合适的睡眠序列，可以制造场景：被唤醒的线程发现条件仍然不满足，继续等待，最终程序死锁。因此是可以构造出触发故障的睡眠序列。
 
 - Reasoning / 理由：
+双条件变量版本是分开 empty、fill，生产者只等空位、消费者只等数据，唤醒目标明确。 而 main-one-cv-while.c 只有一个条件变量。不管是生产者还是消费者，通知的时候都在这个 cv 上 signal。 如果时序变成：消费者发送信号，唤醒另一个消费者（这里只有一个消费者，换成：生产者唤醒生产者，或者消费者唤醒消费者），唤醒之后 while 判断条件不成立，线程重新回到 cond_wait，再也没有线程来唤醒它，形成死锁。 在 -m 1、单生产者单消费者模型下，设计睡眠序列，人为控制线程时序，就可以触发这类错误唤醒，造成死锁。
 
 
 - Verified result / 验证结果：
