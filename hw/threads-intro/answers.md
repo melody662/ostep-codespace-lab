@@ -192,6 +192,18 @@ looping‑race‑nolock.s 没有同步互斥保护，共享变量更新的三条
 
 
 ## Q9
+问题：One last program: wait-for-me.s. Run: ./x86.py -p wait-for-me.s -a ax=1,ax=0 -R ax -M 2000 This sets the %ax register to 1 for thread 0, and 0 for thread 1, and watches %ax and memory location 2000. How should the code behave? How is the value at location 2000 being used by the threads? What will its final value be?
+
+- Prediction / 预测：wait-for-me.s 是一个简单的同步等待代码。线程 1 初始 ax=0，会循环轮询等待，直到内存地址 2000 被线程 0 设置为某个标记；线程 0 初始 ax=1，先执行，随后写入共享标记到地址 2000，通知线程 1 可以继续运行。 地址 2000 充当同步信号、等待标志，用来协调两个线程执行顺序，实现 “线程 1 等待线程 0 完成”。 正常行为：线程 1 在自旋等待，不会继续往后执行，直到线程 0 修改 2000；线程 0 完成它的工作后设置这个标记。最终地址 2000 的值会被线程 0 设置为约定好的值。
+
+- Reasoning / 理由：两个线程的 ax 是线程私有寄存器，初始值互不干扰。地址 2000 是共享内存，作为同步标志。 线程 1 进入忙等待（自旋），反复读取 2000，检查条件；线程 0 先运行，完成任务之后向 2000 写入信号，唤醒等待的线程 1。 只要调度没有特殊异常，线程 0 先写标记，线程 1 检测到标记之后退出等待循环，继续执行。最终 2000 的值等于线程 0 写入的值。
+
+- Verified result / 验证结果：
+执行命令: 
+
+- Analysis / 分析：
+
+## Q10
 问题：
 
 - Prediction / 预测：
