@@ -27,7 +27,19 @@
 - Analysis / 分析：寄存器 dx 属于线程私有资源，每个线程拥有独立的 dx 副本，线程切换时会保存和恢复寄存器上下文，一个线程修改 dx 不会影响另一个线程。本次中断频率设置为 100，单个线程执行完所有指令也不会触发中断，所以线程 0 连续跑完之后才切换到线程 1 执行。代码只操作私有寄存器，不存在共享内存变量，因此不存在数据竞争。多线程只是先后独立执行相同的循环逻辑，不会改变单个线程内部 dx 的递减规律。
 
 ## Q3
-问题：
+问题：Run this: ./x86.py -p loop.s -t 2 -i 3 -r -R dx -a dx=3,dx=3 This makes the interrupt interval small/random; use different seeds (-s) to see different interleavings. Does the interrupt frequency change anything?
+
+- Prediction / 预测：两个线程各自拥有独立的 dx 寄存器，不受对方影响。虽然中断间隔变小、开启随机中断，线程会频繁交替穿插执行，但每个线程内部 dx 的变化规律不变，依旧从 3 递减到 - 1 结束。中断频率只会改变两个线程指令的交错顺序，不会改变每个线程最终 dx 的值，代码不存在数据竞争。
+
+- Reasoning / 理由：dx 是线程私有的寄存器，线程切换时会自动保存和恢复寄存器上下文，两个线程的 dx 相互隔离。-i 3 代表每 3 条指令就可能触发中断，-r 代表开启随机中断，这两个参数只会改变线程什么时候发生切换、指令如何交错运行。程序只操作私有寄存器，没有共享内存变量，无论线程怎么交替执行，都不会互相干扰对方的计算结果。更换不同随机种子只会产生不一样的交错调度序列，不会改变每个线程最终 dx 的结果。
+
+- Verified result / 验证结果：
+执行命令: 
+
+- Analysis / 分析：
+
+## Q4
+问题：Now, a different program, looping-race-nolock.s, which accesses a shared variable located at address 2000; we’ll call this variable value. Run it with a single thread to confirm your understanding: ./x86.py -p looping-race-nolock.s -t 1 -M 2000 What is value (i.e., at memory address 2000) throughout the run? Use -c to check.
 
 - Prediction / 预测：
 
@@ -38,8 +50,10 @@
 
 - Analysis / 分析：
 
-## Q4
-问题：
+
+
+## Q5
+问题：Run with multiple iterations/threads: ./x86.py -p looping-race-nolock.s -t 2 -a bx=3 -M 2000 Why does each thread loop three times? What is final value of value?
 
 - Prediction / 预测：
 
