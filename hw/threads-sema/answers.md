@@ -43,11 +43,12 @@ int main(int argc, char *argv[]) {
 信号量初始值设置为 0，父线程创建子线程后调用 sem_wait 阻塞等待。子线程打印信息、经过 sleep(1) 延迟后执行 sem_post，信号量的值加一，唤醒父线程。该同步方式实现了线程版 fork/join，保证子线程任务完成之后，主线程才继续执行后续代码，完成汇合。
 
 ## Q2
-问题：
+问题：Let’s now generalize this a bit by investigating the rendezvous problem.
+The problem is as follows: you have two threads, each of which are about to enter the rendezvous point in the code. Neither should exit this part of the code before the other enters it. Consider using two semaphores for this task, and see rendezvous.c for details.
 
-- Prediction / 预测：
+- Prediction / 预测：两个线程无论谁先运行，先到达会合点的线程会阻塞等待；必须等两个线程都抵达会合点之后，两个线程才可以继续往下执行，不会出现一个线程提前越过会合点先跑完的情况。
 
-- Reasoning / 理由：
+- Reasoning / 理由：采用两个初值为 0 的信号量，分别用来标记线程 A、线程 B 是否到达。线程到达会合点后先给对方信号量 post，再等待对方的信号量 wait。保证二者全部抵达会合点，wait 才会放行，实现双向同步会合。
 
 - Verified result / 验证结果：
 执行命令：
