@@ -42,9 +42,9 @@
 ## Q4
 问题：Now, a different program, looping-race-nolock.s, which accesses a shared variable located at address 2000; we’ll call this variable value. Run it with a single thread to confirm your understanding: ./x86.py -p looping-race-nolock.s -t 1 -M 2000 What is value (i.e., at memory address 2000) throughout the run? Use -c to check.
 
-- Prediction / 预测：
+- Prediction / 预测：单线程运行该程序，没有线程切换、没有竞争。程序会循环读取共享变量 value，自增，再写回内存。地址 2000 的 value 会从初始值，按照循环次数依次稳定递增，最终结果等于初始值加上循环次数。单线程下不存在数据竞争，每一次自增都可以完整执行，不会出现丢失更新的情况。
 
-- Reasoning / 理由：
+- Reasoning / 理由：只有一个线程执行，不存在上下文切换打断 “读 - 改 - 写” 这个操作序列。线程可以完整走完一次读取变量、加法修改、写回内存的全过程，不会有其他线程同时修改这块共享内存，所以变量可以稳定、正确地累加。-M 2000 用来监控地址 2000 的内存数值变化。
 
 - Verified result / 验证结果：
 执行命令: 
