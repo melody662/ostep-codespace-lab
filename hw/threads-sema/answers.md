@@ -51,9 +51,53 @@ The problem is as follows: you have two threads, each of which are about to ente
 - Reasoning / 理由：采用两个初值为 0 的信号量，分别用来标记线程 A、线程 B 是否到达。线程到达会合点后先给对方信号量 post，再等待对方的信号量 wait。保证二者全部抵达会合点，wait 才会放行，实现双向同步会合。
 
 - Verified result / 验证结果：
-执行命令：
+补全后的完整代码:
+#include <stdio.h>
+#include <unistd.h>
+#include "common_threads.h"
 
-- Analysis / 分析：
+// If done correctly, each child should print their "before" message
+// before either prints their "after" message. Test by adding sleep(1)
+// calls in various locations.
+
+sem_t s1, s2;
+
+void *child_1(void *arg) {
+    printf("child 1: before\n");
+    // what goes here?
+    sem_post(&s1);
+    sem_wait(&s2);
+    printf("child 1: after\n");
+    return NULL;
+}
+
+void *child_2(void *arg) {
+    printf("child 2: before\n");
+    // what goes here?
+    sem_post(&s2);
+    sem_wait(&s1);
+    printf("child 2: after\n");
+    return NULL;
+}
+
+int main(int argc, char *argv[]) {
+    pthread_t p1, p2;
+    printf("parent: begin\n");
+    // init semaphores here
+    sem_init(&s1, 0, 0);
+    sem_init(&s2, 0, 0);
+    Pthread_create(&p1, NULL, child_1, NULL);
+    Pthread_create(&p2, NULL, child_2, NULL);
+    Pthread_join(p1, NULL);
+    Pthread_join(p2, NULL);
+    printf("parent: end\n");
+    return 0;
+}
+编译命令：gcc rendezvous.c -o rendezvous -pthread
+执行命令：./rendezvous 
+程序运行正常，执行行为和预测保持一致。两个线程的 before 信息都打印完成之后，才会打印任意一个 after 信息，满足会合问题的约束，信号量同步机制生效。
+
+- Analysis / 分析：本题是双向会合同步问题，使用两个初值为 0 的信号量。线程打印 before 之后执行 sem_post 通知对方自己已经到达会合点，再执行 sem_wait 阻塞等待另一个线程抵达。只有两个线程都到达会合点，才会继续向下执行打印 after，保证不会出现一个线程提前输出 after 的情况。
 
 ## Q3
 问题：
