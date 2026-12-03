@@ -204,11 +204,11 @@ int main(int argc, char *argv[]) {
 - Analysis / 分析：屏障是会合问题向多线程的推广。结构体中使用互斥信号量保护到达计数，另一个信号量用来统一放行。线程到达屏障时计数增加，最后一个到达的线程触发信号量唤醒其余等待线程，保证所有线程完成屏障前的代码后，才可以继续执行屏障之后的代码。
 
 ## Q4
-问题：
+问题：Now let’s solve the reader-writer problem, also as described in the text. In this first take, don’t worry about starvation. See the code in reader-writer.c for details. Add sleep() calls to your code to demonstrate it works as you expect. Can you show the existence of the starvation problem?
 
-- Prediction / 预测：
+- Prediction / 预测：采用读者优先的经典实现：多个读者可以同时进入临界区；写者必须等到所有读者全部离开之后才能进入。如果读者持续不断到来，写者会一直得不到机会，出现写者饥饿。加入 sleep() 可以拉长临界区停留时间，更容易观察到该现象。
 
-- Reasoning / 理由：
+- Reasoning / 理由：使用一个互斥锁保护读者计数，一个互斥锁保护写操作。读者到来时，计数为 0 才抢占写锁；后续读者只增加计数，不需要重复拿写锁，因此读者可以并发。只要不断有新读者抵达，写锁就一直无法被获取，写者持续阻塞，形成饥饿。
 
 - Verified result / 验证结果：
 执行命令：
