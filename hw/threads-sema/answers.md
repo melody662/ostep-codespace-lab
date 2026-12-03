@@ -100,11 +100,11 @@ int main(int argc, char *argv[]) {
 - Analysis / 分析：本题是双向会合同步问题，使用两个初值为 0 的信号量。线程打印 before 之后执行 sem_post 通知对方自己已经到达会合点，再执行 sem_wait 阻塞等待另一个线程抵达。只有两个线程都到达会合点，才会继续向下执行打印 after，保证不会出现一个线程提前输出 after 的情况。
 
 ## Q3
-问题：
+问题：Now go one step further by implementing a general solution to barrier synchronization. Assume there are two points in a sequential piece of code, called P1 and P2. Putting a barrier between P1 and P2 guarantees that all threads will execute P1 before any one thread executes P2. Your task: write the code to implement a barrier() function that can be used in this manner. It is safe to assume you know N (the total number of threads in the running program) and that all N threads will try to enter the barrier. Again, you should likely use two semaphores to achieve the solution, and some other integers to count things. See barrier.c for details.
 
-- Prediction / 预测：
+- Prediction / 预测：所有线程先运行 P1，到达屏障调用 barrier()。先到达的线程阻塞等待；等到全部 N 个线程都抵达屏障之后，所有线程才被放行，继续执行 P2。不会出现部分线程提前跑到 P2 的情况。
 
-- Reasoning / 理由：
+- Reasoning / 理由：用一个计数器记录已经到达屏障的线程数量，两个信号量分别用来等待、重置屏障。线程到达时计数器自增；计数器等于 N 时，通过信号量唤醒全部线程；第二个信号量用来把计数器归零，支持屏障重复使用。
 
 - Verified result / 验证结果：
 执行命令：
