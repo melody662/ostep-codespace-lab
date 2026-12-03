@@ -67,11 +67,17 @@ Cond_wait会原子释放互斥锁再阻塞线程，其他线程可以进入临�
 
 
 ## Q3
-问题：
+问题：If possible, run the code on different systems (e.g., a Mac and Linux). Do you see different behavior across these systems?
 
 - Prediction / 预测：
+这份生产者‑消费者程序的同步逻辑是标准 POSIX  pthread_mutex_t 、 pthread_cond_t ，规范定义的行为在所有符合 POSIX 的系统上都应该保证同步正确性：不会出现数据竞争、不会访问空 / 满缓冲区、条件变量唤醒语义正确。
+但是线程调度器是操作系统自己实现的，Linux 和 macOS 的调度策略、时间片、线程切换时机不一样。因此， 同步正确性不变，但运行时时序、线程交替顺序会不一样。
+比如同样参数，在 Linux 上可能更容易看到缓冲区堆积；在 Mac 上消费者可能更容易被调度到， num_full  的变化轨迹会不一样。极端情况下，某一个平台更容易触发生产者阻塞，另一个平台不容易触发。
 
 - Reasoning / 理由：
+POSIX 标准规定了互斥锁、条件变量的语义，只要系统合规，同步正确性必须保证，程序不会出现逻辑层面的错误。
+线程调度策略不属于 POSIX 强制规定的固定时序：Linux 的 CFS、macOS 的调度器实现不同，线程什么时候获得 CPU、什么时候被抢占没有统一固定时序。
+因此：程序逻辑保证不变（不会崩溃、不会竞争出错），但 trace 里面  num_full  的变化序列、什么时候发生阻塞、什么时候唤醒，会随平台调度器变化。
 
 - Verified result / 验证结果：
 执行命令: 
