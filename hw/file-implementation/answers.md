@@ -35,12 +35,11 @@
 - Analysis / 分析：-r 反向模式先展示操作、由人推断状态变化。从多组运行结果可以看出，vsfs 的分配策略是从低位向高位扫描位图，优先分配编号最小的空闲 inode 和空闲数据块。当块被 unlink 释放后，再次分配时会优先复用这个已经空闲、编号更小的位置，而不是往后分配更大编号的块。该首次适配策略实现简单，同时也能直观解释位图标记、inode 引用计数、目录项增减、数据块分配回收之间的联动关系。
 
 ## 3
-问题：
+问题：Now reduce the number of data blocks in the file system, to very low numbers (say two), and run the simulator for a hundred or so requests. What types of files end up in the file system in this highly-constrained layout? What types of operations would fail?
 
-- Prediction / 预测：
+- Prediction / 预测：数据块总数极少时，目录本身会优先占用数据块；普通文件写入操作很容易因为没有空闲数据块而失败。小文件、不写入数据的空文件更容易存活；需要分配数据块的写操作会失败。
 
-
-- Reasoning / 理由：
+- Reasoning / 理由：目录本身也需要占用数据块存放目录项。当数据块总量只有 2 个时，留给普通文件存放内容的空间非常紧张。creat 只分配 inode，不需要数据块，可以成功；但 append 写文件需要分配空闲数据块，若无空闲块就会失败。
 
 - Verified result / 验证结果：
 
