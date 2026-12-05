@@ -230,13 +230,124 @@ int main(int argc, char *argv[]) {
 
 
 ## 5
-问题：
+问题：Now build a tool (create-csum.c) that computes a single-byte checksum for every 4KB block of a file, and records the results in an output file (specified on the command line). Build a related tool (check-csum.c) that reads a file, computes the checksums over each block, and compares the results to the stored checksums stored in another file. If there is a problem, the program should print that the file has been corrupted. Test the program by manually corrupting the file.
 
-- Prediction / 预测：
+- Prediction / 预测：create-csum 按 4096 字节分块，每块算出一个 1 字节校验值，依次写入校验文件。check-csum 读取原文件、逐块重算，和校验文件里保存的值一一比对；全部一致则文件完好，任意一块不匹配就输出文件损坏。手动篡改原文件任意位置，再运行校验程序，应该检测出损坏。
 
+- Reasoning / 理由：块大小固定为 4KB（4096 字节）；最后一块不足 4KB 时，就按实际读到的字节计算。单字节校验和可以用累加取模 256。create-csum 接收两个参数：原始文件路径、校验结果保存路径。check-csum 接收两个参数：待检测文件、保存好的校验文件。校验文件里依次存放每一块对应的单字节校验值，顺序一一对应。修改原文件任意字节，对应块的校验和就会改变，比对失败。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
-执行命令：
+create-csum.c
+#include <stdio.h>
+#include <stdlib.h>
 
-- Analysis / 分析：
+#define BLOCK_SIZE 4096
+
+// 单字节累加校验和
+unsigned char block_checksum(unsigned char *buf, int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += buf[i];
+    }
+    return (unsigned char)(sum % 256);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        fprintf(stderr, "usage: %s infile csumfile\n", argv[0]);
+        return 1;
+    }
+    FILE *in = fopen(argv[1], "rb");
+    if (!in) {
+        perror("open infile");
+        return 1;
+    }
+    FILE *out = fopen(argv[2], "wb");
+    if (!out) {
+        perror("open csumfile");
+        fclose(in);
+        return 1;
+    }
+
+    unsigned char buf[BLOCK_SIZE];
+    int n;
+    while ((n = fread(buf, 1, BLOCK_SIZE, in)) > 0) {
+        unsigned char csum = block_checksum(buf, n);
+        fwrite(&csum, 1, 1, out);
+    }
+
+    fclose(in);
+    fclose(out);
+    return 0;
+}
+check-csum.c
+#include <stdio.h>
+#include <stdlib.h>
+
+#define BLOCK_SIZE 4096
+
+unsigned char block_checksum(unsigned char *buf, int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += buf[i];
+    }
+    return (unsigned char)(sum % 256);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        fprintf(stderr, "usage: %s infile csumfile\n", argv[0]);
+        return 1;
+    }
+    FILE *in = fopen(argv[1], "rb");
+    if (!in) {
+        perror("open infile");
+        return 1;
+    }
+    FILE *csumf = fopen(argv[2], "rb");
+    if (!csumf) {
+        perror("open csumfile");
+        fclose(in);
+        return 1;
+    }
+
+    unsigned char buf[BLOCK_SIZE];
+    unsigned char saved, computed;
+    int n;
+    int ok = 1;
+
+    while ((n = fread(buf, 1, BLOCK_SIZE, in)) > 0) {
+        if (fread(&saved, 1, 1, csumf) != 1) {
+            ok = 0;
+            break;
+        }
+        computed = block_checksum(buf, n);
+        if (computed != saved) {
+            ok = 0;
+            break;
+        }
+    }
+    // 校验文件还有多余数据
+    if (ok && fread(&saved, 1, 1, csumf) == 1) {
+        ok = 0;
+    }
+
+    fclose(in);
+    fclose(csumf);
+
+    if (ok) {
+        printf("File is OK\n");
+    } else {
+        printf("the file has been corrupted\n");
+    }
+    return 0;
+}
+编译命令：gcc create-csum.c -o create-csum
+编译命令：gcc check-csum.c -o check-csum
+执行命令：./create-csum ../../../hw/file-integrity/q3-1.txt ../../../hw/file-integrity/q5-csum.bin
+执行命令：./check-csum ../../../hw/file-integrity/q3-1.txt ../../../hw/file-integrity/q5-csum.bin
+执行命令：echo "x" >> ../../../hw/file-integrity/q4-1.txt
+执行命令：./check-csum ../../../hw/file-integrity/q4-1.txt ../../../hw/file-integrity/q5-csum.bin
+原始未修改文件校验时提示文件正常；手动修改原文件内容之后，程序成功检测出不一致，输出文件损坏，符合预期。
+
+- Analysis / 分析：程序按 4KB 分块独立计算单字节校验和，可以定位到某一块发生改动；但单字节校验和空间有限，存在碰撞概率，不同内容有可能算出相同校验值，因此只适合简单完整性检测，安全性弱于 CRC。这套工具的核心思想就是预先保存每一块的校验值，后续比对，实现文件完整性检查。
