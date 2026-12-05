@@ -30,12 +30,12 @@
 - Analysis / 分析：该故障属于 inode 分配位图和实际 inode 使用状态不一致：inode 13 仍然被目录项引用、inode 内部数据有效，但是 inode 位图把它标记成了空闲。文件系统修复工具在处理这类问题时，会扫描所有目录项，统计哪些 inode 正在被引用，然后把对应的 inode 位图位重新置为已占用，保证位图和实际使用状态保持一致，消除元数据矛盾。
 
 ## 3
-问题：
+问题：Change the seed to -S 3 or -S 19; which inconsistency do you see? Use -c to check your answer. What is different in these two cases?
 
-- Prediction / 预测：
+- Prediction / 预测：-S 3 和 -S 19 会注入两种不同类型的元数据不一致。一个可能是数据块位图与实际引用不一致，另一个可能是 inode 引用计数和目录链接数量不匹配；或者一个是重复引用块、一个是未被引用却标记占用。两者故障类别不一样，对应的修复方式也不同。
 
+- Reasoning / 理由：-S 用来选择故障编号，不同编号对应模拟器预先写好的不同损坏场景。-c 展示检测到的不一致。fsck 区分故障类型，再针对性修复。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
