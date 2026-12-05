@@ -89,12 +89,14 @@
 - Analysis / 分析：本次是单次写入 4 个块，只会生成一次包含全部 4 个数据块指针的文件 inode 和对应的 imap，不会产生多次写入带来的大量中间元数据。对比上一题分四次写入，逐块写会每一次都追加新版 inode 与 imap，日志中留下很多不再被引用的旧元数据。这体现了真实 LFS 内存缓冲的价值：在内存中缓存多次更新，合并成一次批量写入日志，减少元数据的更新次数，降低日志存储开销，提升文件系统性能。
 
 ## 7
-问题：
+问题：Let’s do another specific example. First, run the following: ./lfs.py -L c,/foo:w,/foo,0,1. What does this set of commands do? Now, run ./lfs.py -L c,/foo:w,/foo,7,1. What does this set of commands do? How are the two different? What can you tell about the size field in the inode from these two sets of commands?
 
 - Prediction / 预测：
+第一组：创建 /foo，在偏移 0 写入 1 块；文件大小变为 1 块。 
+第二组：创建 /foo，在偏移 7 写入 1 块。文件会出现空洞（hole），inode 的 size 会更新为 8，代表文件的逻辑长度到偏移 7 这块为止，中间没有写入的块是空洞。二者区别在于写入位置，inode 的 size 记录文件逻辑大小，不是实际占用块的数量。
 
+- Reasoning / 理由：LFS 的 inode 中 size 保存文件的逻辑长度，也就是文件能访问到的最大偏移位置，而不是已经写入的数据块计数。在大于当前文件末尾的偏移写入时，会生成文件空洞，文件逻辑大小被拉长，中间区域没有实际数据块。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
