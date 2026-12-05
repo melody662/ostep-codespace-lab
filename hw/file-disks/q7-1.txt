@@ -1,0 +1,93 @@
+OPTIONS seed 0
+OPTIONS addr -1
+OPTIONS addrDesc 5,-1,0
+OPTIONS seekSpeed 1
+OPTIONS rotateSpeed 1
+OPTIONS skew 0
+OPTIONS window -1
+OPTIONS policy FIFO
+OPTIONS compute True
+OPTIONS graphics False
+OPTIONS zoning 10,20,30
+OPTIONS lateAddr -1
+OPTIONS lateAddrDesc 0,-1,0
+
+z 0 10
+z 1 20
+z 2 30
+0 10 0
+0 10 1
+0 10 2
+0 10 3
+0 10 4
+0 10 5
+0 10 6
+0 10 7
+0 10 8
+0 10 9
+0 10 10
+0 10 11
+0 10 12
+0 10 13
+0 10 14
+0 10 15
+0 10 16
+0 10 17
+0 10 18
+0 10 19
+0 10 20
+0 10 21
+0 10 22
+0 10 23
+0 10 24
+0 10 25
+0 10 26
+0 10 27
+0 10 28
+0 10 29
+0 10 30
+0 10 31
+0 10 32
+0 10 33
+0 10 34
+0 10 35
+1 0 20 36
+1 0 20 37
+1 0 20 38
+1 0 20 39
+1 0 20 40
+1 0 20 41
+1 0 20 42
+1 0 20 43
+1 0 20 44
+1 0 20 45
+1 0 20 46
+1 0 20 47
+1 0 20 48
+1 0 20 49
+1 0 20 50
+1 0 20 51
+1 0 20 52
+1 0 20 53
+2 0 30 54
+2 0 30 55
+2 0 30 56
+2 0 30 57
+2 0 30 58
+2 0 30 59
+2 0 30 60
+2 0 30 61
+2 0 30 62
+2 0 30 63
+2 0 30 64
+2 0 30 65
+REQUESTS [45, 40, 22, 13, 27]
+
+Block:  45  Seek: 40  Rotate:310  Transfer: 20  Total: 370
+Block:  40  Seek:  0  Rotate:240  Transfer: 20  Total: 260
+Block:  22  Seek: 40  Rotate: 85  Transfer: 10  Total: 135
+Block:  13  Seek:  0  Rotate:260  Transfer: 10  Total: 270
+Block:  27  Seek:  0  Rotate:130  Transfer: 10  Total: 140
+
+TOTALS      Seek: 80  Rotate:1025  Transfer: 70  Total:1175
+
