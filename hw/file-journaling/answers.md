@@ -62,12 +62,12 @@
 -S 642 产生同一目录下重名，文件系统规范不允许目录内重名，fsck 遍历目录条目时可以直接检测到冲突；修复时需要人工介入判断保留哪一条，没有完全安全、自动的方案。这类只改名字、不改 inode 编号的损坏，区分重点在于是否破坏目录结构约束（父子关系、名字唯一性）。
 
 ## 5
-问题：
+问题：Change the seed to -S 6 or -S 13; which inconsistency do you see? Use -c to check your answer. What is the difference across these two cases? What should the repair tool do when encountering such a situation?
 
-- Prediction / 预测：
+- Prediction / 预测：-S 6 和 -S 13 一般是数据块重复引用（同一个数据块被多个文件引用）的两种变体。一种可能是合法硬链接，另一种是非法重复占用；二者的区别在于是否符合文件系统规则。修复工具要区分是正常硬链接还是块重复损坏，非法重复时需要做复制或者切断引用，避免修改一个文件同时破坏另一个文件。
 
+- Reasoning / 理由：文件系统允许多个 inode 通过硬链接指向同一个文件内容，但不能让两个无关文件随意共享同一个数据块。fsck 扫描所有数据块引用计数，判断重复引用是否合法。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
