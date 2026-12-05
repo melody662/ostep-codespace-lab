@@ -1,0 +1,47 @@
+ARG blockSize 4096
+ARG seed 10
+ARG numDisks 4
+ARG chunkSize 4k
+ARG numRequests 8
+ARG reqSize 4k
+ARG workload rand
+ARG writeFrac 0
+ARG randRange 10000
+ARG level 0
+ARG raid5 LS
+ARG reverse True
+ARG timing False
+
+5714 1
+LOGICAL READ from addr:5714 size:4096
+  read  [disk 2, offset 1428]  
+
+5780 1
+LOGICAL READ from addr:5780 size:4096
+  read  [disk 0, offset 1445]  
+
+8133 1
+LOGICAL READ from addr:8133 size:4096
+  read  [disk 1, offset 2033]  
+
+6534 1
+LOGICAL READ from addr:6534 size:4096
+  read  [disk 2, offset 1633]  
+
+5206 1
+LOGICAL READ from addr:5206 size:4096
+  read  [disk 2, offset 1301]  
+
+2499 1
+LOGICAL READ from addr:2499 size:4096
+  read  [disk 3, offset 624]  
+
+9965 1
+LOGICAL READ from addr:9965 size:4096
+  read  [disk 1, offset 2491]  
+
+8601 1
+LOGICAL READ from addr:8601 size:4096
+  read  [disk 1, offset 2150]  
+
+
