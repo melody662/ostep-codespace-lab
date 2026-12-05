@@ -1,0 +1,11 @@
+
+INITIAL file system contents:
+[   0 ] live checkpoint: 3 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+[   1 ] live [.,0] [..,0] -- -- -- -- -- -- 
+[   2 ] live type:dir size:1 refs:2 ptrs: 1 -- -- -- -- -- -- -- 
+[   3 ] live chunk(imap): 2 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+
+create file /sd8 
+create file /le0 
+create file /fw3 
+
