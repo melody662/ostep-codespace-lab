@@ -1,0 +1,39 @@
+ARG blockSize 4096
+ARG seed 20
+ARG numDisks 4
+ARG chunkSize 4k
+ARG numRequests 8
+ARG reqSize 4k
+ARG workload rand
+ARG writeFrac 0
+ARG randRange 10000
+ARG level 5
+ARG raid5 LS
+ARG reverse True
+ARG timing False
+
+9056 1
+LOGICAL OPERATION is ?
+  read  [disk 0, offset 3018]  
+7665 1
+LOGICAL OPERATION is ?
+  read  [disk 1, offset 2555]  
+2598 1
+LOGICAL OPERATION is ?
+  read  [disk 2, offset 866]  
+9049 1
+LOGICAL OPERATION is ?
+  read  [disk 1, offset 3016]  
+5729 1
+LOGICAL OPERATION is ?
+  read  [disk 1, offset 1909]  
+4115 1
+LOGICAL OPERATION is ?
+  read  [disk 3, offset 1371]  
+1032 1
+LOGICAL OPERATION is ?
+  read  [disk 0, offset 344]  
+9500 1
+LOGICAL OPERATION is ?
+  read  [disk 0, offset 3166]  
+
