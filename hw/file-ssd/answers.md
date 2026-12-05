@@ -16,12 +16,12 @@
 - Analysis / 分析：-q 模式用来练习根据 FTL 映射表、块状态、live 标记反推发生的写、读、trim 操作；-C 提供标准答案进行校验。日志结构 SSD 写入采用追加方式，不会原地覆盖；trim 会标记对应的逻辑页无效，不再作为 live 数据。随机种子 -s 控制随机负载，固定种子可以复现同一组测试，修改种子可以得到不同的测试用例，方便多次对比。
 
 ## 2
-问题：
+问题：Now just show the commands and see if you can figure out the intermediate states of the Flash. Run with flags -T log -s 2 -n 10 -C to show each command. Now, determine the state of the Flash between each command; use -F to show the states and see if you were right. Use different random seeds to test your burgeoning expertise.
 
-- Prediction / 预测：
+- Prediction / 预测：-T log 代表日志结构 SSD；-s 2 固定随机种子，得到固定的 10 条操作序列；-C 只输出命令，不自动附带中间 Flash 状态。拿到命令列表后，可以按照日志 SSD 追加写、trim 标记无效、FTL 映射更新的规则，手动推演每一步之后 FTL、块、live 标记的变化。加上 -F 之后，模拟器会输出每一步执行后的 Flash 中间状态，用来核对手动推演结果。更换 -s 会得到另一组命令，重复这个推演练习。
 
+- Reasoning / 理由：日志结构 SSD 不会原地覆盖页面，写操作追加到日志尾部，更新 FTL 逻辑页到物理页的映射；trim 把对应逻辑页标记为无效，live 标记清除；读操作不会改变 Flash 和 FTL 状态。这个题目的目的就是反过来：只看命令，自己推演状态，再用  -F  校验。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
