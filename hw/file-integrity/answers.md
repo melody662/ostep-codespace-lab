@@ -164,12 +164,12 @@ int main(int argc, char *argv[]) {
 
 
 ## 4
-问题：
+问题：Read about the 16-bit CRC and then implement it. Test it on a number of different inputs to ensure that it works. How is its performance as compared to the simple XOR and Fletcher? How about its checking ability?
 
-- Prediction / 预测：
+- Prediction / 预测：16-bit CRC 每字节需要按位或者查表做移位、异或运算。直接逐位实现会比 XOR、Fletcher 慢；查表优化版 CRC 速度可以接近 Fletcher。检错能力上 CRC 最强，Fletcher 次之，简单 XOR 最弱。文件变大时，CRC 耗时同样随文件大小近似线性增加。
 
+- Reasoning / 理由：CRC 基于多项式除法，擅长检测连续位错误、突发错误。朴素逐位版本循环处理每一位，运算量大；常用查表法（CRC 表预计算）降低开销。XOR 只有一次异或，运算最简单；Fletcher 两次加法取模；CRC 逻辑更复杂。多组不同文件（空文件、小文本、大随机文件）测试，配合  gettimeofday  计时对比三者耗时。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
