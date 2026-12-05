@@ -68,12 +68,12 @@
 - Analysis / 分析：dirspan 衡量一个目录自身以及它包含所有文件的 inode、数据块之间的最大距离。FFS 利用块组局部性策略，将每个目录和下属文件尽量分配到同一个块组，有效控制了 dirspan 的大小。较小的 dirspan 代表目录内相关资源在磁盘上位置集中，能够减少磁盘寻道开销，提升批量访问目录内文件的性能，说明 FFS 在最小化 dirspan 上效果良好。
 
 ## 6
-问题：
+问题：Now change the size of the inode table per group to 5 (-i 5). How do you think this will change the layout of the files? Run with -c to see if you were right. How does it affect the dirspan?
 
-- Prediction / 预测：
+- Prediction / 预测：每个块组可容纳的 inode 变少，一个块组放满 5 个 inode 之后，后续新建文件或目录的 inode 就必须分配到下一个块组。原本聚集在同一个块组的目录和它的文件会被分散到多个块组，布局更分散，dirspan 会变大。
 
+- Reasoning / 理由：FFS 的局部性策略希望目录和内部文件放在同一组，但该策略受限于每组 inode 数量。-i 5 降低每组 inode 上限，更容易耗尽当前组的 inode，新的 inode 只能分配到别的块组，从而拉开目录与文件之间的距离，增大 dirspan。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
