@@ -56,7 +56,7 @@
 - Reasoning / 理由：每个文件、目录都要占用一个独立 inode。creat、mkdir 都需要分配空闲 inode；link 只是增加引用计数，不分配新 inode；write 只占用数据块，不消耗 inode；unlink 可以释放 inode（引用计数降到 0 时）。当 inode 位图全部占满，新建文件、目录的请求就会失败。
 
 - Verified result / 验证结果：
+执行命令：python3 vsfs.py -i 2 -n 100
+设置 inode 数量为 2，执行 100 次请求，模拟器运行中途提示 inode 资源耗尽，无法继续执行后续需要分配 inode 的操作。该现象和预期一致，inode 资源耗尽会阻止新建文件或目录的操作。
 
-执行命令1：
-
-- Analysis / 分析：
+- Analysis / 分析：初始时根目录已经占用一个 inode，只剩下一个空闲 inode。当这个空闲 inode 被分配之后，文件系统没有多余 inode 可供分配。creat、mkdir 这类需要新建文件或目录的操作会失败；而针对已经存在文件的写入、硬链接、删除等不需要申请新 inode 的操作，在资源条件允许时仍可继续执行。最终文件系统保留已经成功分配 inode 的目录与文件，缺少空闲 inode 来创建新文件对象。
