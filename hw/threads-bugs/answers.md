@@ -81,10 +81,11 @@
 - Analysis / 分析：-p 让两个线程分别操作不同向量，不存在共享数据争抢，不需要互相等待锁，消除了锁竞争带来的开销，也规避了反向加锁造成死锁的风险。任务可以并行执行，因此整体运行速度很快。
 
 ## Q7
-问题：
-- Prediction / 预测：
+问题：Now let’s study vector-try-wait.c. First make sure you understand the code. Is the first call to pthread_mutex_trylock() really needed? Now run the code. How fast does it run compared to the global order approach? How does the number of retries, as counted by the code, change as the number of threads increases?
 
-- Reasoning / 理由：
+- Prediction / 预测：第一个 trylock 是尝试无阻塞拿锁，是该退避重试方案的组成部分，不能直接去掉。和全局顺序方案相比，冲突多时会反复重试，开销更高；冲突少时性能接近。线程数量越多，锁竞争概率上升，重试次数整体会变多。
+
+- Reasoning / 理由：trylock 不会阻塞，拿不到锁就立刻返回，代码会计数重试、短暂退让之后再次尝试。全局顺序方案是阻塞等待，保证一定拿到锁；本方案是自旋重试。线程越多，同时竞争同一把锁的概率越高，重试次数随之上涨。
 
 - Verified result / 验证结果：
 
