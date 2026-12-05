@@ -1,0 +1,2 @@
+CRC16: 0x12FA
+Time: 0.593437 seconds
