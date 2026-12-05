@@ -55,10 +55,11 @@
 - Analysis / 分析：代码采用全局固定顺序获取锁，破除了循环等待这个死锁必要条件，因此可以规避死锁。vector_add 中源向量与目的向量相同的特殊分支，是因为此时只访问同一个向量，仅需要一把锁，不需要申请两把锁，减少多余的锁请求与竞争。
 
 ## Q5
-问题：
-- Prediction / 预测：
+问题：Now run the code with the following flags: -t -n 2 -l 100000 -d. How long does the code take to complete? How does the total time change when you increase the number of loops, or the number of threads?
 
-- Reasoning / 理由：
+- Prediction / 预测：-t 开启计时输出。在没有触发死锁的前提下，循环次数增加，总的计算工作量上升，运行时间变长；增加线程数量，如果没有死锁，在有空闲 CPU 的场景下可以并行分担任务，耗时有机会下降，但线程变多也会带来锁竞争、调度开销。一旦触发死锁，程序会一直卡住，无法结束。
+
+- Reasoning / 理由：循环次数直接决定向量加法的总工作量，循环越多，要执行的临界区操作越多，基础耗时增加。线程数量增加一方面可以并行运算，另一方面会加剧锁竞争、线程上下文切换开销。又因为 -d 开启反向加锁，存在死锁风险，一旦发生死锁程序停止推进，计时结果无效。
 
 - Verified result / 验证结果：
 
