@@ -95,10 +95,11 @@
 
 
 ## Q8
-问题：
-- Prediction / 预测：
+问题：Now let’s look at vector-avoid-hold-and-wait.c. What is the main problem with this approach? How does its performance compare to the other versions, when running both with -p and without it?
 
-- Reasoning / 理由：
+- Prediction / 预测：该方案通过一次性申请全部需要的锁来破坏 “占有且等待” 条件，以此避免死锁。它的缺点是资源利用率差：线程拿到多把锁之后才开始工作，持有锁的时间更长，锁被占用的时间变长。不使用 -p 时，锁竞争更明显，性能偏低；开启 -p，线程操作独立向量，没有锁争抢，性能会变好。和全局顺序方案、try-wait 方案对比，无竞争时差距不大，存在共享向量竞争时它更容易阻塞其他线程。
+
+- Reasoning / 理由：避免占有且等待的思路：线程必须一次性拿到所有需要的锁，拿不到就一把都不占有。代价是锁被提前占用，其他线程无法访问这些向量，锁的占用时间拉长。-p 让线程操作不同向量，锁互不重叠，竞争消失。
 
 - Verified result / 验证结果：
 
