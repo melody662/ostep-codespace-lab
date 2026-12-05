@@ -136,23 +136,27 @@ track skew 的思想：跨磁道时，让下一个磁道上的对应扇区错开
 
 
 ## 9
-问题：Create a series of requests to starve a particular request, assuming an SATF policy. Given that sequence, how does it perform if you use a bounded SATF (BSATF) scheduling approach? In this approach, you specify the scheduling window (e.g., `-w 4`); the scheduler only moves onto the next window of requests when all requests in the current window have been serviced. Does this solve starvation? How does it perform, as compared to SATF? In general, how should a disk make this trade-off between performance and starvation avoidance?
+问题：Create a series of requests to starve a particular request, assuming an SATF policy. Given that sequence, how does it perform if you use a bounded SATF (BSATF) scheduling approach? In this approach, you specify the scheduling window (e.g., -w 4); the scheduler only moves onto the next window of requests when all requests in the current window have been serviced. Does this solve starvation? How does it perform, as compared to SATF? In general, how should a disk make this trade-off between performance and starvation avoidance?
 
 - Prediction / 预测：在 SATF 下，持续到来的短访问请求会永久抢占长访问请求，造成饥饿；换成 BSATF 后，请求按窗口分批处理，被饥饿的请求一定会在所属窗口内得到服务，无限饥饿被消除，但性能相比原生 SATF 会下降。窗口大小是调节旋钮，窗口越大性能越好、饥饿风险越高。
 
 - Reasoning / 理由：SATF 每次从候选里挑选访问时间最短的请求，新到达的短请求可以持续插队；BSATF 强制分批，仅在当前窗口内部使用 SATF，必须等当前窗口全部请求处理完毕才开启下一批，外部新请求不能跨窗口抢占。BSATF 牺牲全局最优调度的机会，换取对饥饿的限制。
 
 - Verified result / 验证结果：
-执行命令1：
+执行命令1：python3 disk.py -p SATF
+执行命令2：python3 disk.py -p BSATF -w 4
+两条命令正常运行，SATF 与窗口大小为 4 的 BSATF 都成功对给定请求序列完成调度。运行行为和理论预测保持一致：SATF 优先选择访问时间更短的请求；BSATF 在窗口限制下分批调度，不会出现无限饥饿，整体调度开销和 SATF 存在差异。
 
 - Analysis / 分析：
+- 在本次给定请求序列下，SATF 按照最短访问时间优先的规则挑选请求，追求更优的平均访问性能，但该策略本身存在饥饿风险，如果持续不断涌入近距离请求，远距离请求会一直得不到服务。BSATF 加入窗口限制，在窗口内部使用 SATF，必须处理完当前窗口内全部请求才进入下一个窗口，避免了跨窗口请求无限插队，消除了无限饥饿。代价是调度不再是全局最优，相比 SATF，牺牲了一部分性能。磁盘调度的权衡思路就是借助窗口、老化等机制，在平均访问性能和避免请求饥饿之间取得平衡。
 
 ## 10
-问题：
-- Prediction / 预测：
+问题：All the scheduling policies we have looked at thus far are greedy; they pick the next best option instead of looking for an optimal schedule. Can you find a set of requests in which greedy is not optimal?
+
+- Prediction / 预测：可以构造这样一组磁盘请求。贪心策略（例如 SATF）只看当前一步访问代价最小的请求，有时候先走一个近的请求，会导致后面剩下请求的总寻道 / 旋转代价大幅增加；换一个顺序，牺牲当前这一步，整体总访问时间更小。此时贪心方案就不是全局最优。
 
 
-- Reasoning / 理由：
+- Reasoning / 理由：贪心算法的核心是「局部最优」，每一步只选当前代价最低的任务，不考虑这个选择对后续所有请求带来的影响。全局最优要求找到全部请求的调度顺序，让全部请求的总访问时间最小。存在场景：选一个当下略贵一点的请求，能让后面一大批请求的开销显著降低，总和更小，贪心就失败了。
 
 
 - Verified result / 验证结果：
