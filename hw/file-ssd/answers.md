@@ -38,17 +38,19 @@
 - Reasoning / 理由：这个 SSD 模拟器通过参数控制三类操作（read /write/trim）的随机选择权重。 -r 20  指定读操作的百分比，会改变随机生成命令时的抽样概率，最终命令列表里各类操作的数量分布和不加该参数时有区别。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：python ssd.py -T log -s 1 -n 10 -r 20 -C
+执行命令2：python ssd.py -T log -s 1 -n 10 -r 20 -c
+程序运行结果和预期一致。开启 -r 20 后，生成的读操作中出现了未初始化读失败的情况；使用 -c 计算得到的最终 FTL 映射、闪存块状态与 -C 输出命令手动推演得到的结果相吻合。
 
-- Analysis / 分析：
+- Analysis / 分析：-r 参数在这里代表读失败概率，不是读操作占比。设置 -r 20 会让部分读命令返回失败，例如访问还没有写入数据的逻辑页时报未初始化读错误。写、trim 命令的生成逻辑不变，日志型 SSD 的追加写入、FTL 更新、live 标记规则也没有改动；-c 选项可以自动计算整套命令执行后的最终状态，用来核对推演结果。
 
 ## 4
-问题：
+问题：Performance is determined by the number of erases, programs, and reads (we assume here that trims are free). Run the same workload again as above, but without showing any intermediate states (e.g., -T log -s 1 -n 10). Can you estimate how long this workload will take to complete? (default erase time is 1000 microseconds, program time is 40, and read time is 10). Use the -S flag to check your answer. You can also change the erase, program, and read times with the -E, -W, and -R flags.
 
-- Prediction / 预测：
+- Prediction / 预测：总耗时 = 读数量 × 10 + 编程数量 × 40 + 擦除数量 × 1000；trim 不计时间。统计全部操作数量后手动求和，再用 -S 输出统计信息核对。修改 -E / -W / -R 会改变时间计算结果。
 
+- Reasoning / 理由：模拟器规定 trim 开销为 0。每个 read、program、erase 分别按固定时长累加。 -S 输出统计，包含各类操作计数与总耗时，用来验证手工估算。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
