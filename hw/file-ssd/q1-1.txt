@@ -1,0 +1,132 @@
+ARG seed 1
+ARG num_cmds 10
+ARG op_percentages 40/50/10
+ARG skew 
+ARG skew_start 0
+ARG read_fail 0
+ARG cmd_list 
+ARG ssd_type log
+ARG num_logical_pages 50
+ARG num_blocks 7
+ARG pages_per_block 10
+ARG high_water_mark 10
+ARG low_water_mark 8
+ARG erase_time 1000
+ARG program_time 40
+ARG read_time 10
+ARG show_gc False
+ARG show_state False
+ARG show_cmds False
+ARG quiz_cmds True
+ARG show_stats False
+ARG compute False
+
+FTL   (empty)
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data                                                                               
+Live                                                                               
+
+cmd   0:: command(??) -> ??
+
+FTL    12:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vEEEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  u                                                                            
+Live  +                                                                            
+
+cmd   1:: command(??) -> ??
+
+FTL    12:  0  32:  1 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvEEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM                                                                           
+Live  ++                                                                           
+
+cmd   2:: read(32) -> ??
+
+FTL    12:  0  32:  1 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvEEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM                                                                           
+Live  ++                                                                           
+
+cmd   3:: command(??) -> ??
+
+FTL    12:  0  32:  1  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0                                                                          
+Live  +++                                                                          
+
+cmd   4:: command(??) -> ??
+
+FTL    12:  0  32:  1  36:  3  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  ++++                                                                         
+
+cmd 5:: command(??) -> ??
+
+FTL    12:  0  32:  1  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  +++                                                                          
+
+cmd   6:: read(32) -> ??
+
+FTL    12:  0  32:  1  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  +++                                                                          
+
+cmd 7:: command(??) -> ??
+
+FTL    12:  0  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  + +                                                                          
+
+cmd   8:: read(12) -> ??
+
+FTL    12:  0  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  + +                                                                          
+
+cmd   9:: read(12) -> ??
+
+FTL    12:  0  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  + +                                                                          
+
+

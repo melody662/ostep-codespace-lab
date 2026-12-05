@@ -1,0 +1,50 @@
+ARG seed 2
+ARG num_cmds 10
+ARG op_percentages 40/50/10
+ARG skew 
+ARG skew_start 0
+ARG read_fail 0
+ARG cmd_list 
+ARG ssd_type log
+ARG num_logical_pages 50
+ARG num_blocks 7
+ARG pages_per_block 10
+ARG high_water_mark 10
+ARG low_water_mark 8
+ARG erase_time 1000
+ARG program_time 40
+ARG read_time 10
+ARG show_gc False
+ARG show_state False
+ARG show_cmds True
+ARG quiz_cmds False
+ARG show_stats False
+ARG compute False
+
+FTL   (empty)
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data                                                                               
+Live                                                                               
+
+cmd   0:: write(36, F) -> success
+cmd   1:: write(29, 9) -> success
+cmd   2:: write(19, I) -> success
+cmd   3:: trim(19) -> success
+cmd   4:: write(22, g) -> success
+cmd   5:: read(29) -> 9
+cmd   6:: read(22) -> g
+cmd   7:: write(28, e) -> success
+cmd   8:: read(36) -> F
+cmd   9:: write(49, F) -> success
+
+FTL    22:  3  28:  4  29:  1  36:  0  49:  5 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvvvEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9IgeF                                                                       
+Live  ++ +++                                                                       
+
