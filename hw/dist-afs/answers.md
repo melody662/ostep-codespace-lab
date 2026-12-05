@@ -64,17 +64,25 @@ refcnt：记录文件被打开且尚未关闭的次数，open 加一、close 减
 -d 7 是调试掩码（1 + 2 + 4），开启服务器事件、失效事件以及客户端缓存状态打印，输出中括号内就是每一步缓存快照。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python afs.py -C 2 -n 2 -s 12 -c -d 7
+执行命令2：
+python afs.py -C 2 -n 3 -s 7 -c -d 7
+执行命令3：
+python afs.py -C 3 -n 2 -s 19 -c -d 7
+三组命令运行结果与预测相符。-s 12 的完整轨迹验证了整套缓存状态流转：回调只会作废有效位，不会清除缓存数据和引用计数；已经打开的文件描述符依旧操作本地副本，出现 “缓存无效但还可以读写旧数据” 的现象。-s 7 和 -s 19 只有末尾片段可供核对，末尾缓存状态、服务器最终值和预判一致；中间省略部分无法确认。
 
 - Analysis / 分析：
+本题重点区分 valid、dirty、refcnt 三个独立属性，这也是 AFS 缓存理解最容易出错的地方。 第一，回调失效不等于删除缓存，只是标记 valid=0，原有数据和引用计数保留；c1 在收到回调后，依靠还打开的 fd，继续基于旧缓存数据执行写操作。 第二，缓存失效不代表不能读。c0 在缓存被置为无效之后，依旧读到缓存里保存的旧值，而不是服务器最新版本。AFS 的语义是：已经打开的会话继续使用当时拿到的本地副本，下一次 open 才会重新拉取最新文件。 第三，写修改延迟提交。write 只改本地，只有 close 并且文件为脏时，才会通过 putfile 更新服务器。 另外，如果输出截断、中间轨迹缺失，就不能强行推断全部中间缓存状态；想要完整逐步追踪，必须拿到完整 -d 7 的输出。
 
 ## 4
-问题：
+问题：Now let’s construct some specific workloads. Run the simulation with -A oa1:w1:c1,oa1:r1:c1 flag. What are different possible values observed by client 1 when it reads the file a, when running with the random scheduler? (try different random seeds to see different outcomes)? Of all the possible schedule interleavings of the two clients’ operations, how many of them lead to client 1 reading the value 1, and how many reading the value 0?
 
 - Prediction / 预测：
+一共有 20 种合法执行交错。只有一种交错顺序：c0 完整走完 open、write、close 提交更新之后，c1 才执行 open、read、close，此时 c1 读到 1。剩下 19 种交错，c1 都会读到 0。 使用 -A 指定固定动作序列 oa1:w1:c1,oa1:r1:c1，配合不同随机种子、显式调度串测试：种子 1、种子 12、调度串 011100 对应的执行顺序都会让 c1 在 c0 完成 close 提交之前打开文件，读取结果为 0；调度串 000111 是唯一可以让 c1 读到 1 的交错。
 
+- Reasoning / 理由：AFS 的修改是延迟提交的：write 仅修改客户端本地缓存，只有写者执行 close 并且文件为脏时，才会执行 putfile，更新服务器上的文件。 c1 读取到的值，取决于它 open 文件的时刻： 如果 c1 在 c0 的 close（putfile）之前执行 open：它拿到的是服务器旧值 0；就算后续收到回调失效，只要文件描述符已经打开，依然读取本地旧副本。 如果 c1 在 c0 的 close（putfile）之后执行 open：open 时从服务器拉取最新值，读到 1。 随机调度只是随机选择交错，不等于在全部 20 种交错上等概率均匀抽样，不能用少量运行结果估算概率。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
