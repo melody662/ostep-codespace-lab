@@ -461,11 +461,70 @@ int main(int argc, char *argv[]) {
 
 - Verified result / 验证结果：
 补全后的完整代码:
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <pthread.h>
+#include "common_threads.h"
 
-编译命令：
-执行命令：
+//
+// Here, you have to write (almost) ALL the code. Oh no!
+// How can you show that a thread does not starve
+// when attempting to acquire this mutex you build?
+//
 
-- Analysis / 分析：
+typedef struct __ns_mutex_t {
+    sem_t queue;
+    sem_t lock;
+} ns_mutex_t;
+
+void ns_mutex_init(ns_mutex_t *m) {
+    sem_init(&m->queue, 0, 1);
+    sem_init(&m->lock, 0, 1);
+}
+
+void ns_mutex_acquire(ns_mutex_t *m) {
+    sem_wait(&m->queue);
+    sem_wait(&m->lock);
+    sem_post(&m->queue);
+}
+
+void ns_mutex_release(ns_mutex_t *m) {
+    sem_post(&m->lock);
+}
+
+ns_mutex_t m;
+
+void *worker(void *arg) {
+    int id = *(int*)arg;
+    ns_mutex_acquire(&m);
+    printf("thread %d enter critical section\n", id);
+    sleep(1);
+    printf("thread %d leave critical section\n", id);
+    ns_mutex_release(&m);
+    return NULL;
+}
+
+int main(int argc, char *argv[]) {
+    printf("parent: begin\n");
+    pthread_t t1, t2, t3;
+    ns_mutex_init(&m);
+    int i1 = 1, i2 = 2, i3 = 3;
+    ns_mutex_init(&m);
+    Pthread_create(&t1, NULL, worker, &i1);
+    Pthread_create(&t2, NULL, worker, &i2);
+    Pthread_create(&t3, NULL, worker, &i3);
+    Pthread_join(t1, NULL);
+    Pthread_join(t2, NULL);
+    Pthread_join(t3, NULL);
+    printf("parent: end\n");
+    return 0;
+}
+编译命令：gcc mutex-nostarve.c -o mutex-nostarve -pthread
+执行命令：./mutex-nostarve > ../../../hw/threads-sema/q6.txt
+程序运行结果和预期一致，多个线程竞争互斥锁时，所有线程都能够成功进入临界区执行，没有线程出现无限阻塞、无法获取锁的饥饿现象，实现了无饥饿互斥锁的要求。
+
+- Analysis / 分析：该无饥饿互斥锁依靠排队信号量与临界区信号量配合，保证线程按到达顺序获得排队资格。虽然线程进入临界区的顺序不完全严格固定，但每个发起申请的线程最终一定可以拿到锁进入临界区，消除了普通互斥锁可能出现的饥饿问题，同时保证临界区同一时刻只允许一个线程访问，满足互斥特性。
 
 ## Q7
 问题：

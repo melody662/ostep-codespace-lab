@@ -1,0 +1,8 @@
+parent: begin
+thread 1 enter critical section
+thread 1 leave critical section
+thread 3 enter critical section
+thread 3 leave critical section
+thread 2 enter critical section
+thread 2 leave critical section
+parent: end
