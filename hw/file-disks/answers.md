@@ -118,3 +118,42 @@ track skew 的思想：跨磁道时，让下一个磁道上的对应扇区错开
 多组不同随机种子的测试结果与预期一致。外道区块的传输耗时为 10，中道传输耗时为 20，内道传输耗时为 30；对应带宽外道最高、中道次之、内道最低。更换随机种子只会改变随机请求的序列、寻道开销与旋转等待时间，不会改变三个区域固有的传输带宽特性。
 
 - Analysis / 分析：-z 10,20,30 代表外道、中道、内道的块角度间隔。磁盘角速度固定，角度间隔越小，读完一个块花费的时间越少，带宽越高。外道间隔最小，传输一个块耗时最短；内道间隔最大，传输一个块耗时最长。随机种子仅控制随机请求落到哪个磁道，影响寻道时间和旋转延迟，不改变分区本身的带宽。寻道时间由磁道距离和寻道速率决定，和分区密度无关。
+
+## 8
+问题：A scheduling window determines how many requests the disk can examine at once. Generate random workloads (e.g., -A 1000,-1,0, with different seeds) and see how long the SATF scheduler takes when the scheduling window is changed from 1 up to the number of requests. How big of a window is needed to maximize performance? Hint: use the -c flag and don’t turn on graphics (-G) to run these quickly. When the scheduling window is set to 1, does it matter which policy you are using?
+
+- Prediction / 预测：窗口大小为 1 时，调度器只能看到当前这一条请求，没有选择空间，等价于 FIFO，任何策略表现都一样。随着窗口不断扩大，SATF 可以从更多候选请求里挑选总访问时间最短的请求，整体耗时下降；当窗口足够大、能看见全部请求之后，继续增大窗口不会再带来性能提升，此时达到 SATF 的性能上限。
+
+- Reasoning / 理由：SATF 是在可见的候选请求里挑选访问时间最短的。窗口限制候选集合大小；窗口越小，可选范围越小，优化空间越小。窗口 = 1，没有备选，只能依次处理。窗口覆盖全部请求，SATF 可以充分发挥它的调度能力。
+
+
+- Verified result / 验证结果：
+执行命令1：
+
+- Analysis / 分析：
+
+## 9
+问题：
+- Prediction / 预测：
+
+
+- Reasoning / 理由：
+
+
+- Verified result / 验证结果：
+执行命令1：
+
+- Analysis / 分析：
+
+## 10
+问题：
+- Prediction / 预测：
+
+
+- Reasoning / 理由：
+
+
+- Verified result / 验证结果：
+执行命令1：
+
+- Analysis / 分析：
