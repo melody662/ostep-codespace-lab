@@ -27,12 +27,12 @@
 - Analysis / 分析：阈值 -L 30 提高后，文件在块组 0 内尽可能连续分配，填满该组数据块之后，才继续在块组 1 中分配剩余块。可以看出 FFS 优先在同一个块组内连续存放文件数据，有利于顺序读取；当本组空间耗尽时，才顺延到下一个块组继续分配。-S 输出的块地址列表直观展示了文件占用的全部块编号，方便核对分配位置。
 
 ## 3
-问题：
+问题：Now we will compute some statistics about the file. The first is something we call filespan, which is the max distance between any two data blocks of the file or between the inode and any data block. Calculate the filespan of /a. Run ffs.py -f in.largefile -L 4 -T -c to see what it is. Do the same with -L 100. What difference do you expect in filespan as the large-file exception parameter changes from low values to high values?
 
-- Prediction / 预测：
+- Prediction / 预测：-L 较小时，更容易提前触发跨块组分配，块分布更分散，filespan 更大；-L 变大时，模拟器倾向于在同一个块组内尽量连续分配，块集中在更近的区域，filespan 更小。
 
+- Reasoning / 理由：filespan 衡量的是文件相关位置的最大跨度。-L 控制大文件例外阈值，阈值越高，越会优先在同一块组内连续放置数据块，数据块和 inode 之间的距离不会拉得很开；阈值低时，分配策略更早切换，块更容易分散到不同块组，拉大最大距离。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
