@@ -334,6 +334,120 @@ int main(int argc, char *argv[]) {
 - Reasoning / 理由：原版读者优先方案的饥饿根源：新读者可以在已有读者在读的时候直接加入，持续压制写者。增加一个公共的排队信号量，任何线程（读者、写者）进入流程前都要先  sem_wait ；读者拿到之后，再走原来的读者计数逻辑，完成读之后，如果是第一个读者才释放写锁，最后释放排队信号量；写者拿到排队信号量之后，拿到写锁，写完依次释放。这个方式保证请求按到达顺序排队，消除无限等待。
 
 - Verified result / 验证结果：
-执行命令：
+补全后的完整代码:
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include "common_threads.h"
 
-- Analysis / 分析：
+//
+// Your code goes in the structure and functions below
+//
+
+typedef struct __rwlock_t {
+    sem_t queue;       // 排队门，实现先来先服务，防饥饿
+    sem_t writelock;
+    sem_t mutex;
+    int read_cnt;
+} rwlock_t;
+
+
+void rwlock_init(rwlock_t *rw) {
+    sem_init(&rw->queue, 0, 1);
+    sem_init(&rw->writelock, 0, 1);
+    sem_init(&rw->mutex, 0, 1);
+    rw->read_cnt = 0;
+}
+
+void rwlock_acquire_readlock(rwlock_t *rw) {
+    sem_wait(&rw->queue);
+    sem_wait(&rw->mutex);
+    rw->read_cnt++;
+    if (rw->read_cnt == 1) {
+        sem_wait(&rw->writelock);
+    }
+    sem_post(&rw->mutex);
+    sem_post(&rw->queue);
+}
+
+void rwlock_release_readlock(rwlock_t *rw) {
+    sem_wait(&rw->mutex);
+    rw->read_cnt--;
+    if (rw->read_cnt == 0) {
+        sem_post(&rw->writelock);
+    }
+    sem_post(&rw->mutex);
+}
+
+void rwlock_acquire_writelock(rwlock_t *rw) {
+    sem_wait(&rw->queue);
+    sem_wait(&rw->writelock);
+}
+
+void rwlock_release_writelock(rwlock_t *rw) {
+    sem_post(&rw->writelock);
+    sem_post(&rw->queue);
+}
+
+//
+// Don't change the code below (just use it!)
+// 
+
+int loops;
+int value = 0;
+
+rwlock_t lock;
+
+void *reader(void *arg) {
+    int i;
+    for (i = 0; i < loops; i++) {
+	rwlock_acquire_readlock(&lock);
+	printf("read %d\n", value);
+	rwlock_release_readlock(&lock);
+    }
+    return NULL;
+}
+
+void *writer(void *arg) {
+    int i;
+    for (i = 0; i < loops; i++) {
+	rwlock_acquire_writelock(&lock);
+	value++;
+	printf("write %d\n", value);
+	rwlock_release_writelock(&lock);
+    }
+    return NULL;
+}
+
+int main(int argc, char *argv[]) {
+    assert(argc == 4);
+    int num_readers = atoi(argv[1]);
+    int num_writers = atoi(argv[2]);
+    loops = atoi(argv[3]);
+
+    pthread_t pr[num_readers], pw[num_writers];
+
+    rwlock_init(&lock);
+
+    printf("begin\n");
+
+    int i;
+    for (i = 0; i < num_readers; i++)
+	Pthread_create(&pr[i], NULL, reader, NULL);
+    for (i = 0; i < num_writers; i++)
+	Pthread_create(&pw[i], NULL, writer, NULL);
+
+    for (i = 0; i < num_readers; i++)
+	Pthread_join(pr[i], NULL);
+    for (i = 0; i < num_writers; i++)
+	Pthread_join(pw[i], NULL);
+
+    printf("end: value %d\n", value);
+
+    return 0;
+}
+编译命令：gcc reader-writer-nostarve.c -o reader-writer-nostarve -pthread
+执行命令：./reader-writer-nostarve 3 2 2 > ../../../hw/threads-sema/q5.txt
+程序运行结果和预期一致，读写锁能够正常保护共享变量，同时实现了避免写者饥饿的效果，写操作可以顺利获得锁并修改共享值，没有出现写者长期阻塞无法执行的情况。
+
+- Analysis / 分析：该无饥饿读写锁通过额外的排队信号量保证先来先服务的顺序，读者不会持续抢占锁把写者一直挡住。当写者到达后，后续新来的读者会被拦住，等待当前已经拿到锁的读者完成，之后写者可以成功获取写锁进行修改，从而消除读者优先带来的写者饥饿问题，保证写请求有机会被执行。
