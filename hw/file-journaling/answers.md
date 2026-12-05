@@ -44,14 +44,14 @@
 - Analysis / 分析：这两个故障都属于 inode 引用计数和实际目录链接数量不匹配，但方向相反。-S 3 是引用计数偏高，fsck 统计真实链接后，需要把引用计数调低到真实链接数量；-S 19 是引用计数偏低，需要把引用计数修正为实际目录统计得到的链接数目。如果不修复，引用计数偏高会导致文件删除时无法释放 inode，造成资源泄漏；引用计数偏低会出现文件还有目录引用却被提前释放的错误。fsck 通过遍历全部目录项统计真实链接数，再覆盖修正 inode 的引用计数，从而消除这类不一致。
 
 ## 4
-问题：
+问题：Change the seed to -S 5; which inconsistency do you see? How hard would it be to fix this problem in an automatic way? Use -c to check your answer. Then, introduce a similar inconsistency with -S 38; is this harder/possible to detect? Finally, use -S 642; is this inconsistency detectable? If so, how would you fix the file system?
 
-- Prediction / 预测：
+- Prediction / 预测：-S 5 是一类明显的元数据矛盾，fsck 可以识别并自动修复；-S 38 构造的场景更隐蔽，检测难度更高；-S 642 的不一致要看是否存在可对比的元数据证据，有证据则可以检测并修复，无证据则无法自动判断。
 
+- Reasoning / 理由：fsck 依靠多份元数据互相校验（inode、目录项、块位图）。如果冲突会造成两份记录对不上，就能够检出；如果冲突之后各个元数据表面自洽，就很难被发现。不同编号对应不同损坏场景，检测难度差别很大。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
-执行命令：
+
 
 - Analysis / 分析：
 
