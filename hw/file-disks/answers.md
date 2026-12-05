@@ -59,11 +59,11 @@
 旋转速率不影响磁头移动的寻道开销，因此寻道时间固定不变。旋转速率决定盘片转动快慢，速率越低，等待目标扇区到来的旋转延迟、读取扇区的传输时间都会显著增加，进而拉高总的磁盘访问延迟。在这个测试场景下，旋转延迟成为整体耗时里占比最高的部分。
 
 ## 4
-问题：
+问题：FIFO is not always best, e.g., with the request stream -a 7, 30, 8, what order should the requests be processed in? Run the shortest seek-time first (SSTF) scheduler (-p SSTF) on this workload; how long should it take (seek, rotation, transfer) for each request to be served?
 
-- Prediction / 预测：
+- Prediction / 预测：SSTF 每次挑选距离当前磁头位置最近的请求。初始位置在块 0 所在磁道，所以顺序是先处理 7，再处理相邻的 8，最后处理较远的 30。相比 FIFO 的 7→30→8，SSTF 减少了跨磁道来回移动，总的寻道开销更低；旋转延迟、传输时间仍然由磁盘时序决定，单块传输时间固定。
 
-- Reasoning / 理由：
+- Reasoning / 理由：SSTF（最短寻道优先）的规则：每次服务距离磁头当前位置寻道距离最近的请求。FIFO 严格按提交顺序，可能出现远距离来回跳磁道，寻道开销更高。传输时间只和磁盘旋转有关，不受调度顺序影响。
 
 - Verified result / 验证结果：
 执行命令1：
