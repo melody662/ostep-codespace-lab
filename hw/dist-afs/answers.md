@@ -44,9 +44,13 @@ python afs.py -C 3 -n 2 -s 19 -c -d 3：c0 第一次 putfile 时没有其他客�
 - Analysis / 分析：回调是服务器处理 putfile 的即时动作，并不会延迟到其他客户端后续执行 open 或者 read 的时候才触发。 这里有两个容易混淆的点：第一，文件被更新不等于一定产生回调，如果没有其他客户端缓存该文件，即使提交新版本也没有回调；第二，回调不要求客户端正在打开该文件。只要文件在客户端缓存表中，就算已经 close、引用计数为 0，依旧会收到失效回调。 这个就是 AFS callback 一致性机制：客户端 open 时拉取完整文件到本地缓存，读写操作在本地完成；修改内容在 close 时才提交服务器；服务器主动通知持有旧缓存的客户端作废缓存，保证客户端下一次打开文件时拿到最新版本。
 
 ## 3
-问题：
+问题：Similar to above, run with some different random seeds and see if you can predict the exact cache state at each step. Cache state can be observed by running with -c and -d 7.
 
 - Prediction / 预测：
+缓存状态标记格式：[文件: data (v=valid, d=dirty, r=refcnt)]。
+-C 2 -n 2 -s 12：可以逐事件预测两端客户端缓存状态。初始两端缓存均为空；后续随着 open、read、write、close、putfile、callback 依次发生，缓存的 data、有效位、脏标记、引用计数同步变化。c0 提交更新后 c1 缓存被置为无效；c1 在缓存无效但 fd 仍然打开的情况下继续写本地旧数据；c1 提交新版本后，c0 的缓存又被回调置为无效，c0 后续读取拿到缓存里的旧值，而不是服务器最新值。服务器最终文件值为 2。
+-C 2 -n 3 -s 7：现有输出只保留尾部片段，无法逐行推断全部中间缓存状态；仅能预测末尾结果：c0、c1 缓存均为 a:1 v1 d0 r0，服务器文件值为 1。
+-C 3 -n 2 -s 19：同样只有尾部输出可用。预测回调后 c0 缓存为 a:2 v0 d0 r0，c1 缓存为 a:3 v1 d0 r0；c2 后续 open 拉取服务器最新值 3；最终三个客户端缓存都持有值 3（有效、干净、引用计数为 0），服务器文件值为 3。
 
 
 - Reasoning / 理由：
