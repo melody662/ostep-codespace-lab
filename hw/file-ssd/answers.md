@@ -66,17 +66,20 @@
 - Reasoning / 理由：闪存的特性：页编程前如果块内已有有效数据，直接更新该页就需要擦除整块。direct 模式尽量把逻辑页固定映射到物理位置，改写旧页时触发擦除；log 是顺序追加，旧数据标记为无效，等到 GC 时才集中回收。擦除是开销最大的操作，擦除次数越多，总时间越长。-S 统计两类模式的擦除、编程、读操作数量和总耗时，用来对比验证。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：python ssd.py -T log -s 1 -n 10 -S
+执行命令2：python ssd.py -T direct -s 1 -n 10 -S
+两条命令在相同随机种子、相同逻辑负载下运行，对比 -S 的统计输出，direct 模式的擦除次数、总耗时明显高于 log 模式，实验结果和预期一致。
 
-- Analysis / 分析：
+- Analysis / 分析：相同逻辑读写负载下，direct 原地更新机制会触发更多块擦除操作，擦除是开销最高的操作，因此总时间大幅上升。日志结构采用追加写入，推迟回收，减少擦除次数。本次测试中日志结构方案性能显著优于直接写入方案，二者的性能差距主要来自擦除次数的差异。
 
 ## 6
-问题：
+问题：Let us next explore the behavior of the garbage collector. To do so, we have to set the high (-G) and low (-g) watermarks appropriately. First, let’s observe what happens when you run a larger workload to the log-structured SSD but without any garbage collection. To do this, run with flags -T log -n 1000 (the high watermark default is 10, so the GC won’t run in this configuration). What do you think will happen? Use -C and perhaps -F to see.
 
-- Prediction / 预测：
+- Prediction / 预测：GC 不会启动，SSD 持续追加写入。随着不断写入，空闲块慢慢被耗尽，最后没有空闲块可供继续写入，程序会报错、停止，无法完成全部 1000 次操作。
 
 
-- Reasoning / 理由：
+- Reasoning / 理由：日志结构 SSD 需要空闲块来追加新数据。GC 的作用是回收无效页、释放空闲块。本题默认高水位为 10，不会触发 GC；没有 GC 回收空间，空闲块只会不断减少。当空闲块耗尽之后，没有地方存放新写入的数据，写入就会失败。-C、-F 用来查看状态、打印细节，确认 GC 没有运行以及空间耗尽的过程。
+
 - Verified result / 验证结果：
 执行命令：
 
