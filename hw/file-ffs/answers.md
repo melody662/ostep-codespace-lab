@@ -14,12 +14,12 @@
 - Analysis / 分析：从分配图可以看出，文件的前 4 块连续分配在对应组的数据区；当占用块数量超过阈值 4 之后，继续按模拟器的规则分配后续数据块。这个机制就是题目所说的大文件例外，小于等于阈值的部分走直接分配，兼顾访问速度；超过阈值之后继续分配，用来支持更大的文件。同时可以看到 ffs 优先在同组内分配数据块，尽量保持文件块连续，减少碎片、提升顺序读取性能。
 
 ## 2
-问题：
+问题：Now run with -L 30. What do you expect to see? Once again, turn on -c to see if you were right. You can also use -S to see exactly which blocks were allocated to the file /a.
 
-- Prediction / 预测：
+- Prediction / 预测：-L 30 把大文件例外阈值提高到 30 块。如果这个文件总块数小于等于 30，整个文件全部使用直接分配，不会触发大文件的特殊分配逻辑；ffs 会尽量在同一个块组内连续分配。同时 -S 可以打印出 /a 每一块的块编号。
 
+- Reasoning / 理由：-L 是大文件例外阈值，代表触发特殊分配的临界点。阈值变大，意味着能走直接连续分配的文件上限更高。ffs 的分配策略优先在同一组内连续放置数据块，提升顺序读取性能。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
