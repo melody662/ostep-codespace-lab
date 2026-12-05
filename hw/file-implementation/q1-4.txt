@@ -1,0 +1,84 @@
+ARG seed 20
+ARG numInodes 8
+ARG numData 8
+ARG numRequests 10
+ARG reverse False
+ARG printFinal False
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0) (x,1)][][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:1 r:1][][][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (x,1)][x][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11100000
+inodes       [d a:0 r:2][f a:1 r:1][f a:-1 r:1][][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (x,1) (k,2)][x][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11110000
+inodes       [d a:0 r:2][f a:1 r:1][f a:-1 r:1][f a:-1 r:1][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (x,1) (k,2) (y,3)][x][][][][][][]
+
+Which operation took place?
+
+inode bitmap  10110000
+inodes       [d a:0 r:2][][f a:-1 r:1][f a:-1 r:1][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0) (k,2) (y,3)][][][][][][][]
+
+Which operation took place?
+
+inode bitmap  10100000
+inodes       [d a:0 r:2][][f a:-1 r:1][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0) (k,2)][][][][][][][]
+
+Which operation took place?
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:-1 r:1][][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0) (p,1)][][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:1 r:1][][][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (p,1)][e][][][][][][]
+
+Which operation took place?
+
+inode bitmap  11000000
+inodes       [d a:0 r:2][f a:1 r:2][][][][][][]
+data bitmap   11000000
+data         [(.,0) (..,0) (p,1) (s,1)][e][][][][][][]
+
