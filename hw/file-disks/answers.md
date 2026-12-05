@@ -88,11 +88,12 @@ SSTF 只看磁头到目标磁道的距离；SATF 评估完整访问开销，包�
 SATF 选取总访问时间（寻道 + 旋转延迟 + 传输）最小的请求，而 SSTF 只比较寻道距离。在本次实验中，各请求的总访问时间排序刚好和寻道距离排序一致，因此二者行为重合。SATF 的优势体现在请求之间旋转延迟差异较大的场景：某个请求磁道更远，但扇区刚好即将转到磁头下方，整体访问时间更短，此时 SATF 可以选出更优请求，性能优于 SSTF。
 
 ## 6
-问题：
+问题：Here is a request stream to try: -a 10,11,12,13. What goes poorly when it runs? Try adding track skew to address this problem (-o skew). Given the default seek rate, what should the skew be to maximize performance? What about for different seek rates (e.g., -S 2, -S 4)? In general, could you write a formula to figure out the skew?
 
-- Prediction / 预测：
+- Prediction / 预测：10、11 在同一个磁道，12、13 换到下一个磁道。读完 11 之后，磁头开始寻道移动到新磁道；等寻道完成，目标扇区 12 已经转过去了，需要等待几乎完整一圈，这就是性能短板。
+track skew 的思想：跨磁道时，让下一个磁道上的对应扇区错开一点，刚好在磁头寻道到位时转到磁头下方。最优 skew 大致等于寻道时间对应的扇区个数。寻道越快，需要的 skew 越小；寻道越慢，需要的 skew 越大。
 
-- Reasoning / 理由：
+- Reasoning / 理由：磁盘连续跨磁道读取时，寻道需要消耗时间。如果两个磁道上相同编号扇区对齐，磁头移动到位时扇区已经跑过，就会产生巨大旋转延迟。skew 就是扇区偏移量，用来抵消寻道耗时。最优 skew = 寻道时间 ÷ 单个扇区传输时间。
 
 - Verified result / 验证结果：
 执行命令1：
