@@ -451,3 +451,33 @@ int main(int argc, char *argv[]) {
 程序运行结果和预期一致，读写锁能够正常保护共享变量，同时实现了避免写者饥饿的效果，写操作可以顺利获得锁并修改共享值，没有出现写者长期阻塞无法执行的情况。
 
 - Analysis / 分析：该无饥饿读写锁通过额外的排队信号量保证先来先服务的顺序，读者不会持续抢占锁把写者一直挡住。当写者到达后，后续新来的读者会被拦住，等待当前已经拿到锁的读者完成，之后写者可以成功获取写锁进行修改，从而消除读者优先带来的写者饥饿问题，保证写请求有机会被执行。
+
+## Q6
+问题：Use semaphores to build a no-starve mutex, in which any thread that tries to acquire the mutex will eventually obtain it. See the code in mutex-nostarve.c for more information.
+
+- Prediction / 预测：采用 “排队入场” 的机制（两个信号量：一个队列门、一个临界区锁），线程按照到达的先后顺序排队。先到先服务，不会出现某个线程一直抢不到锁的情况，所有申请锁的线程最终都可以进入临界区。
+
+- Reasoning / 理由：普通信号量 sem_wait 在一些调度下可能出现后到线程反复抢占、先到线程一直得不到唤醒（饥饿）。无饥饿互斥锁增加一个排队信号量作为门票：线程到达先拿门票，拿到门票之后再竞争临界区。保证请求顺序和到达顺序一致，杜绝无限等待。
+
+- Verified result / 验证结果：
+补全后的完整代码:
+
+编译命令：
+执行命令：
+
+- Analysis / 分析：
+
+## Q7
+问题：
+
+- Prediction / 预测：
+
+- Reasoning / 理由：
+
+- Verified result / 验证结果：
+补全后的完整代码:
+
+编译命令：
+执行命令：
+
+- Analysis / 分析：
