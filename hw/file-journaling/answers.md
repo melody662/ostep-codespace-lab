@@ -8,17 +8,21 @@
 - Reasoning / 理由：fsck 的作用是检查文件系统一致性。-D 关闭故障，不会出现非法指针、重复引用、未标记等错误。我们依靠 inode 表、目录块里的记录反向推导目录层次。-s 是随机种子，种子改变，随机生成的文件系统布局就改变；-p 是用来输出正确目录树，作为参考答案。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：python3 fsck.py -D -s 1 -p
+执行命令2：python3 fsck.py -D -s 2 -p
+执行命令3：python3 fsck.py -D -s 3 -p
+程序在无损坏模式下正常输出文件系统元数据与目录汇总信息。先依靠 inode、位图、目录项人工推导目录和文件，再和  -p  输出的汇总结果比对，推导结果和程序给出的汇总一致；三组不同种子生成的文件与目录结构互不相同，和预期一致。
 
-- Analysis / 分析：
+- Analysis / 分析：-D 参数保证文件系统没有损坏，所有 inode、位图、目录条目等元数据都是合法有效的。目录块中存放 .、.. 以及子项名称、对应 inode 编号，fsck 依靠这些关联关系遍历、还原完整目录树。-p 参数输出汇总好的文件与目录清单作为校验依据，-s 随机种子控制随机生成逻辑，种子不同，得到的目录和文件布局就不一样，直观演示了 fsck 依靠元数据恢复文件目录结构的工作方式。
 
 ## 2
-问题：
+问题：Now, let’s introduce a corruption. Run fsck.py -S 1 to start. Can you see what inconsistency is introduced? How would you fix it in a real file system repair tool? Use -c to check if you were right.
 
-- Prediction / 预测：
+- Prediction / 预测：-S 1 会注入某一类特定元数据不一致，例如引用计数、位图、目录项、inode 分配的矛盾。识别出不一致类型之后，fsck 的修复逻辑一般是修正引用计数、清理无效目录项、同步位图，消除矛盾。
 
 
-- Reasoning / 理由：
+- Reasoning / 理由：-S 用来选择要注入的故障类型。文件系统不一致常见包括：inode 引用计数和实际目录链接数量不匹配、块被标记空闲但仍被文件引用、目录项指向无效 inode 等。fsck 扫描全部元数据，找出矛盾点，再按规则修正。
+
 - Verified result / 验证结果：
 执行命令：
 
