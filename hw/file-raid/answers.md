@@ -72,9 +72,15 @@ RAID 映射计算的核心：用逻辑块号除以 chunk 大小，再对磁盘�
 - Reasoning / 理由：小请求很容易只命中单个 chunk，写 RAID4/5 时会产生 “读 - 改 - 写” 开销；请求足够大时，可以一次性覆盖整条条带，不再需要读取原有数据和旧校验，直接生成新校验，降低额外 I/O。顺序负载更容易形成连续条带访问，放大这个优势。
 
 - Verified result / 验证结果：
-执行命令 1：
+执行命令 1：python3 raid.py -L 4 -D 4 -s 10 -r -S 8k -W sequential 
+执行命令 2：python3 raid.py -L 4 -D 4 -s 10 -r -S 12k -W sequential 
+执行命令 3：python3 raid.py -L 4 -D 4 -s 10 -r -S 16k -W sequential 
+执行命令 4：python3 raid.py -L 5 -5 LS -D 4 -s 10 -r -S 8k -W sequential 
+执行命令 5：python3 raid.py -L 5 -5 LS -D 4 -s 10 -r -S 12k -W sequential 
+执行命令 6：python3 raid.py -L 5 -5 LS -D 4 -s 10 -r -S 16k -W sequential
+六条测试命令全部正常执行。在顺序负载、开启反向映射的条件下，随着请求大小从 8k、12k 增加到 16k，单次逻辑请求对应的物理块数量同步增加；RAID4 和 RAID5 的条带分配方式不同，对应的物理磁盘分布也存在区别。观测到的 I/O 分布变化符合理论预期，结果和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：请求大小决定一次逻辑 I/O 会跨越多少个 chunk。请求越大，一次请求需要访问更多物理磁盘，底层 I/O 模式随之改变。顺序负载下，连续访问更容易对齐完整条带；对于 RAID4、RAID5，当请求大小足够覆盖一整个条带时，写操作可以避开开销较高的读 - 改 - 写流程，I/O 效率明显提升。RAID4 的校验块固定在同一块磁盘，RAID5 的校验块循环分布，二者在相同请求大小下的物理 I/O 分布不一样。
 
 ## 5
 问题：
