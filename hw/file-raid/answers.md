@@ -65,11 +65,11 @@ RAID 映射计算的核心：用逻辑块号除以 chunk 大小，再对磁盘�
 - Analysis / 分析：-r 开启反向映射模式，不再由逻辑地址推算物理位置，而是展示该逻辑地址对应的物理磁盘与偏移信息。不同 RAID 级别拥有独立的映射算法，因此输出的物理位置存在区别；RAID5 的 LS、LA 两种校验块排布方式，也会让条带分配到不同磁盘。反向映射可以用来校验 RAID 条带分布、辅助故障磁盘的数据定位与恢复。
 
 ## 4
-问题：
+问题：Now use the reverse flag but increase the size of each request with the -S flag. Try specifying sizes of 8k, 12k, and 16k, while varying the RAID level. What happens to the underlying I/O pattern when the size of the request increases? Make sure to try this with the sequential workload too (-W sequential); for what request sizes are RAID‑4 and RAID‑5 much more I/O efficient?
 
-- Prediction / 预测：
+- Prediction / 预测：随着请求尺寸变大，单个逻辑请求会跨多个 chunk，触发更多物理磁盘访问；顺序负载下大请求可以连续跨条带，更好发挥条带化并行优势。当请求大小大于等于一个完整条带组大小的时候，RAID‑4、RAID‑5 的开销被分摊，相比小请求更加高效。
 
-- Reasoning / 理由：
+- Reasoning / 理由：小请求很容易只命中单个 chunk，写 RAID4/5 时会产生 “读 - 改 - 写” 开销；请求足够大时，可以一次性覆盖整条条带，不再需要读取原有数据和旧校验，直接生成新校验，降低额外 I/O。顺序负载更容易形成连续条带访问，放大这个优势。
 
 - Verified result / 验证结果：
 执行命令 1：
