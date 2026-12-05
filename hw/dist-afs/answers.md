@@ -25,12 +25,16 @@
 第一组种子 10 触发读操作，文件内容全程不变；种子 20 触发写操作，close 时向服务器提交新值，服务器文件更新。第三组双客户端场景中，客户端各自在 open 时拉取文件到本地缓存，读写操作优先在本地缓存执行；客户端写并且 close 之后，新版本推送至服务器，服务器主动发送 invalidate 回调，让其他客户端对应文件缓存失效。AFS 不会在写操作时立刻同步，只有 close 才提交修改，依靠 callback 机制在后续 open 时获取最新版本，这个机制牺牲即时一致性换取更好的分布式文件系统扩展性。
 
 ## 2
-问题：
+问题：Now do the same thing and see if you can predict each callback that the AFS server initiates. Try different random seeds, and make sure to use a high level of detailed feedback (e.g., -d 3) to see when callbacks occur when you have the program compute the answers for you (with -c). Can you guess exactly when each callback occurs? What is the precise condition for one to take place?
 
 - Prediction / 预测：
+只有客户端修改文件后执行 close，向服务器发起 putfile 提交新版本时，才有可能触发回调。服务器会向除本次写者之外、缓存表中存有该文件的所有客户端发送回调，使其缓存失效。 三组测试预期：
+python afs.py -C 2 -n 2 -s 12 -c -d 3：c0 的 putfile 触发发给 c1 的回调；c1 的 putfile 触发发给 c0 的回调，合计 2 次回调。
+python afs.py -C 2 -n 2 -s 7 -c -d 3：c1 的 putfile 触发发给 c0 的回调，合计 1 次回调。
+python afs.py -C 3 -n 2 -s 19 -c -d 3：c0 第一次 putfile 时没有其他客户端缓存该文件，无回调；c0 第二次 putfile 触发发给 c1 的回调；c1 的 putfile 触发发给 c0 的回调，合计 2 次回调。
 
+- Reasoning / 理由：putfile 只会出现在客户端关闭一份被修改过的文件；单纯只读之后关闭不会向服务器提交更新，也就不会产生回调。 服务器收到 putfile 时，检查其余所有客户端：只要该文件存在于客户端缓存表内，无论该文件当前是否被打开（refcnt 的取值）、缓存是否为脏，该客户端都会收到回调，缓存标记失效。如果此时没有其他客户端持有这份文件的缓存，则不发送回调。回调只在 putfile 发生的那一刻检查状态，不会补发给之后才打开该文件的客户端。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
