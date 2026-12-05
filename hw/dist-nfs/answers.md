@@ -38,10 +38,13 @@ wc -l sampleTrace.csv
 ## 3
 问题：Now let’s look at some particular operations in more detail. For example, the GETATTR request returns a lot of information about files, including which user ID the request is being performed for, the size of the file, and so forth. Make a distribution of file sizes accessed within the trace; what is the average file size? Also, how many different users access files in the trace? Do a few users dominate traffic, or is it more spread out? What other interesting information is found within GETATTR replies?
 
-- Prediction / 预测：
-
+- Prediction / 预测：文件大小大概率呈长尾分布，少量大文件会拉高平均值；区分两种统计口径：按每一次 Open READ 访问加权，和按 FID 去重、每个文件只统计一次，两种方式得到的平均文件大小通常不一样。 客户端（HOST）的访问流量存在两种可能性：少数主机承担绝大多数请求，或者请求分散在多个主机上。另外，不能直接拿 Attr READ 里的 SIZE 作为文件大小。
 
 - Reasoning / 理由：
+文件大小统计优先选取 Open READ 中的 SIZE 字段：
+按访问事件统计：对每一次 Open READ 的文件大小求和，除以访问总次数；
+按文件本身统计：用 FID 去重，每个文件只保留一次，再求平均。 Block READ 的 SIZE 是单次数据块的读取长度，不是整个文件大小；部分 Attr 记录里 SIZE 为 0，不能用来代表文件大小。
+
 - Verified result / 验证结果：
 执行命令：
 
