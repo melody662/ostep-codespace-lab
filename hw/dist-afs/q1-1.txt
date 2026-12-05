@@ -1,0 +1,16 @@
+ARG seed 10
+ARG numclients 1
+ARG numsteps 1
+ARG numfiles 1
+ARG readratio 0.5
+ARG actions 
+ARG schedule 
+ARG detail 0
+
+[(1, 'a', 0), (2, 0), (4, 0)]
+      Server                         c0               
+file:a contains:0
+                            open:a [fd:0]
+                            read:0 -> 0
+                            close:0
+file:a contains:0

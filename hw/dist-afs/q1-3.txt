@@ -1,0 +1,58 @@
+ARG seed 10
+ARG numclients 2
+ARG numsteps 3
+ARG numfiles 2
+ARG readratio 0.7
+ARG actions 
+ARG schedule 
+ARG detail 1
+
+[(1, 'b', 0), (2, 0), (4, 0), (1, 'b', 1), (2, 1), (4, 1), (1, 'b', 2), (3, 2), (4, 2)]
+[(1, 'b', 0), (2, 0), (4, 0), (1, 'b', 1), (2, 1), (4, 1), (1, 'a', 2), (3, 2), (4, 2)]
+      Server                         c0                          c1               
+file:a contains:0
+file:b contains:1
+                                                        open:b [fd:0]
+getfile:b c:c1 [1]
+
+                            open:b [fd:0]
+getfile:b c:c0 [1]
+
+                                                        read:0 -> 1
+
+                                                        close:0
+
+                            read:0 -> 1
+
+                            close:0
+
+                                                        open:b [fd:1]
+
+                            open:b [fd:1]
+
+                                                        read:1 -> 1
+
+                                                        close:1
+
+                            read:1 -> 1
+
+                                                        open:a [fd:2]
+getfile:a c:c1 [0]
+
+                                                        write:2 0 -> 2
+
+                                                        close:2
+putfile:a c:c1 [2]
+
+                            close:1
+
+                            open:b [fd:2]
+
+                            write:2 1 -> 3
+
+                            close:2
+putfile:b c:c0 [3]
+                                                        invalidate file:b cache: {'b': {'data': 1, 'dirty': False, 'refcnt': 0, 'valid': True}, 'a': {'data': 2, 'dirty': False, 'refcnt': 0, 'valid': True}}
+
+file:a contains:2
+file:b contains:3
