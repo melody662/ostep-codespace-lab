@@ -31,12 +31,12 @@
 - Analysis / 分析：写操作在日志型 SSD 中追加到空闲页，更新 FTL 映射并标记该页为 live；trim 会取消对应逻辑页的 live 标记，但不会立刻擦除物理页；读操作不会改变 FTL 和 Flash 的状态。该题的核心训练方式就是依据命令流，按照上述规则手动推导每一步状态，再由模拟器输出的中间状态校验对错，不同随机种子提供多组测试案例巩固理解。
 
 ## 3
-问题：
+问题：Let’s make this problem ever so slightly more interesting by adding the -r 20 flag. What differences does this cause in the commands? Use -c again to check your answers.
 
-- Prediction / 预测：
+- Prediction / 预测：-r 用来控制读操作的占比。原来的默认比例里读操作占比固定，加上 -r 20 之后，随机负载里读操作的概率调整为 20%，其余写、trim 的占比相应改变。相比之前，读命令数量变少或者变多，读写混合负载的构成发生变化，可以用 -c 输出核对实际生成的命令。
 
+- Reasoning / 理由：这个 SSD 模拟器通过参数控制三类操作（read /write/trim）的随机选择权重。 -r 20  指定读操作的百分比，会改变随机生成命令时的抽样概率，最终命令列表里各类操作的数量分布和不加该参数时有区别。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
