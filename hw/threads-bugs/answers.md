@@ -68,9 +68,11 @@
 - Analysis / 分析：vector-deadlock.c 在 -d 模式下，两个线程会按相反顺序申请两把锁，满足死锁四个必要条件，线程互相持有对方需要的锁并持续等待。此时程序不会输出计时结果，会一直阻塞。提高循环次数、增加线程数量都会提升死锁触发概率；一旦死锁发生，总耗时不再是正常计算耗时，程序永久停滞。
 
 ## Q6
-- Prediction / 预测：
+问题：What happens if you turn on the parallelism flag (-p)? How much would you expect performance to change when each thread is working on adding different vectors (which is what -p enables) versus working on the same ones?
 
-- Reasoning / 理由：
+- Prediction / 预测：-p 让各个线程操作独立、互不重叠的向量，线程之间不再需要争夺同一组锁，锁竞争大幅减少。相比线程操作相同向量、频繁争抢锁的场景，开启 -p 后开销下降，运行速度更快。如果 CPU 有多核心，还可以真正并行执行向量加法，进一步提升性能。
+
+- Reasoning / 理由：线程操作相同向量时，访问共享数据，必须频繁获取、释放互斥锁，锁竞争、上下文切换开销很高。-p 分配不同向量给不同线程，线程之间没有共享冲突，不需要频繁竞争锁，临界区带来的开销被消除。多核环境下多个线程可以同时在不同核心上运行，充分利用多核算力。
 
 - Verified result / 验证结果：
 
