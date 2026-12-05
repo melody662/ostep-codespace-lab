@@ -61,12 +61,12 @@
 - Analysis / 分析：LFS 采用追加式日志写入，所有修改都只往日志尾部追加新块，不会原地覆盖、擦除旧数据块。本次流程里，tg4、oy3 虽然曾经存在并且有硬链接，但后续执行删除操作，根目录下对应的目录项被移除，不再拥有从根出发的可达路径，因此不再是 live 对象，对应的旧数据块依然留在日志中，属于等待垃圾回收的历史数据。ln7 目录、lt0、af4 以及 ln7 下的两个子文件，目录项保留、可以从根目录顺着目录链遍历到达，所以被判定为 live。
 
 ## 5
-问题：
+问题：Now let’s issue some specific commands. First, let’s create a file and write to it repeatedly. To do so, use the -L flag, which lets you specify specific commands to execute. Let’s create the file "/foo" and write to it four times: -L c,/foo:w,/foo,0,1:w,/foo,1,1:w,/foo,2,1:w,/foo,3,1 -o. See if you can determine the liveness of the final file system state; use -c to check your answers.
 
-- Prediction / 预测：
+- Prediction / 预测：/foo 是根目录下的普通文件，执行流程：创建 /foo，依次在偏移 0、1、2、3 各写入 1 字节。虽然每一次写入都会在 LFS 日志追加新的数据块与更新后的 inode，但 /foo 的目录项一直保留在根目录，始终可以从根目录访问。所以最终 /foo 是活跃文件，没有被删除，根目录本身也保持活跃。旧版本的 inode 和数据块依然留在日志里，属于历史旧版本，不再是当前生效版本。
 
+- Reasoning / 理由：LFS 是日志结构文件系统，所有修改都是追加新块，不会原地覆盖。每次写文件都会生成新的 inode 版本，imap 会更新指向最新的 inode。只要文件的目录项没有被删除，文件就保持可达，判定为 live。本题没有删除、unlink 操作，/foo 一直存在于根目录。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
