@@ -48,9 +48,35 @@ int main(int argc, char *argv[]) {
 - Reasoning / 理由：Fletcher 校验相比单纯 XOR 校验检错能力更强。循环读取文件每一字节，依次更新两个累加值，每次对 255 取模。程序接收一个文件名参数，二进制打开文件，读完后输出两个校验分量，使用自制测试文件核对手动计算结果。
 
 - Verified result / 验证结果：
-执行命令：
+编写完整代码 check-fletcher.c
+#include <stdio.h>
 
-- Analysis / 分析：
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "usage: %s filename\n", argv[0]);
+        return 1;
+    }
+    FILE *fp = fopen(argv[1], "rb");
+    if (!fp) {
+        perror("fopen");
+        return 1;
+    }
+    unsigned int sum1 = 0, sum2 = 0;
+    int ch;
+    while ((ch = fgetc(fp)) != EOF) {
+        sum1 = (sum1 + (unsigned char)ch) % 255;
+        sum2 = (sum2 + sum1) % 255;
+    }
+    fclose(fp);
+    printf("sum1: %u, sum2: %u\n", sum1, sum2);
+    return 0;
+}
+编译命令：gcc check-fletcher.c -o check-fletcher
+执行命令：./check-fletcher test.txt
+执行命令：touch empty.txt && ./check-fletcher empty.txt
+使用多个测试文件运行程序，输出的 Fletcher 两个校验分量和手动推演计算结果吻合，符合预测；空文件输出两个 0，修改文件内容后校验值发生变化。
+
+- Analysis / 分析：Fletcher 校验维护两级累加和，相比单一 XOR 校验，检测数据错误的能力更好。代价是每一个字节需要两次加法、取模运算，计算开销高于简单异或校验。
 
 ## 3
 问题：
