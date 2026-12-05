@@ -59,12 +59,12 @@
 - Analysis / 分析：总耗时由擦除、编程、读这三类物理操作累加得到，trim 不计时间。相同随机种子保证物理操作数量不变，修改擦除、编程、读的单条延迟参数，只会改变时间求和结果，不会改变本次负载生成的操作数量。-S 输出统计信息，用来校验手动估算的总执行时间。
 
 ## 5
-问题：
+问题：Now, compare performance of the log-structured approach and the (very bad) direct approach (-T direct instead of -T log). First, estimate how you think the direct approach will perform, then check your answer with the -S flag. In general, how much better will the log-structured approach perform than the direct one?
 
-- Prediction / 预测：
+- Prediction / 预测：直接模式要原地更新闪存页。闪存不能原地改写，想要更新已有逻辑页，需要先擦除对应的块，再编程写入，单次更新很容易触发一次擦除；擦除耗时很高。所以直接模式总耗时通常高于日志结构模式。日志结构是追加写入，尽量延后擦除，减少擦除次数。
 
+- Reasoning / 理由：闪存的特性：页编程前如果块内已有有效数据，直接更新该页就需要擦除整块。direct 模式尽量把逻辑页固定映射到物理位置，改写旧页时触发擦除；log 是顺序追加，旧数据标记为无效，等到 GC 时才集中回收。擦除是开销最大的操作，擦除次数越多，总时间越长。-S 统计两类模式的擦除、编程、读操作数量和总耗时，用来对比验证。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
