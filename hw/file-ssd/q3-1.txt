@@ -1,0 +1,50 @@
+ARG seed 1
+ARG num_cmds 10
+ARG op_percentages 40/50/10
+ARG skew 
+ARG skew_start 0
+ARG read_fail 20
+ARG cmd_list 
+ARG ssd_type log
+ARG num_logical_pages 50
+ARG num_blocks 7
+ARG pages_per_block 10
+ARG high_water_mark 10
+ARG low_water_mark 8
+ARG erase_time 1000
+ARG program_time 40
+ARG read_time 10
+ARG show_gc False
+ARG show_state False
+ARG show_cmds True
+ARG quiz_cmds False
+ARG show_stats False
+ARG compute False
+
+FTL   (empty)
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data                                                                               
+Live                                                                               
+
+cmd   0:: write(12, u) -> success
+cmd   1:: write(32, M) -> success
+cmd   2:: read(41) -> fail: uninitialized read
+cmd   3:: write(38, 0) -> success
+cmd   4:: write(36, e) -> success
+cmd   5:: trim(36) -> success
+cmd   6:: read(27) -> fail: uninitialized read
+cmd   7:: trim(32) -> success
+cmd   8:: read(12) -> u
+cmd   9:: read(12) -> u
+
+FTL    12:  0  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  + +                                                                          
+
