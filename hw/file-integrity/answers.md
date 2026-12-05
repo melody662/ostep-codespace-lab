@@ -79,12 +79,12 @@ int main(int argc, char *argv[]) {
 - Analysis / 分析：Fletcher 校验维护两级累加和，相比单一 XOR 校验，检测数据错误的能力更好。代价是每一个字节需要两次加法、取模运算，计算开销高于简单异或校验。
 
 ## 3
-问题：
+问题：Now compare the performance of both: is one faster than the other? How does performance change as the size of the input file changes? Use internal calls to gettimeofday to time the programs. Which should you use if you care about performance? About checking ability?
 
-- Prediction / 预测：
+- Prediction / 预测：异或校验（XOR）只做一次按位异或运算，开销更小，速度更快；Fletcher 校验每个字节要做两次加法和取模，运算量更大，速度更慢。两者耗时都会随文件大小增大而线性增加。追求性能选 XOR；追求检错能力选 Fletcher。
 
+- Reasoning / 理由：XOR 每字节仅一次异或操作，运算简单。Fletcher 需要维护两个累加值，两次加法 + 取模，计算开销更高。文件越大，需要处理的字节越多，总耗时线性上升。gettimeofday 获取程序开始、结束的时间，算出运行耗时。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
