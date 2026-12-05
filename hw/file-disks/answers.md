@@ -72,11 +72,13 @@
 - Analysis / 分析：磁头初始位置靠近 7，先服务 7；之后距离最近的是 8，几乎没有额外寻道开销；最后才处理较远的 30。SSTF 优先选择距离当前磁头最近的请求，降低了整体寻道代价。旋转延迟取决于扇区到达时机，传输时间由旋转速率决定，三个请求的传输耗时保持一致。SSTF 可以减少寻道时间，但存在请求饥饿的隐患。
 
 ## 5
-问题：
+问题：Now use the shortest access-time first (SATF) scheduler (-p SATF). Does it make any difference for -a 7, 30, 8 workload? Find a set of requests where SATF outperforms SSTF; more generally, when is SATF better than SSTF?
 
 - Prediction / 预测：
+在 -a 7,30,8 这个例子里，请求都在同一个磁道，寻道距离是主导因素，SATF 的选择顺序和 SSTF 一样，总耗时基本相同。SATF 比较的是完整访问时间（寻道 + 旋转延迟 + 传输），不只是寻道距离。当不同请求的旋转延迟差异很大时，SATF 会优先挑选 “马上就能读到” 的扇区，这时 SATF 就比只看寻道距离的 SSTF 更好。
 
 - Reasoning / 理由：
+SSTF 只看磁头到目标磁道的距离；SATF 评估完整访问开销，包含寻道之后还要等待多久扇区转过来。如果某个请求磁道稍远，但目标扇区刚好即将到达磁头下方，它的总访问时间可能更短，SATF 就会优先选它。
 
 - Verified result / 验证结果：
 执行命令1：
