@@ -124,14 +124,17 @@
 该版本完全没有锁保护。不带 -p 时，多线程并发修改共享向量，发生数据竞争，虽然本次程序没有崩溃，但计算结果正确性无法保证，语义和带锁版本不同。开启 `-p` 后线程操作互不干扰的独立向量，不存在共享数据竞争，不需要同步开销，运行速度明显提升。
 
 ## 10
-问题：
+问题：Now compare its performance to the other versions, both when threads are working on the same two vectors (no -p) and when each thread is working on separate vectors (-p). How does this no-lock version perform?
+
 - Prediction / 预测：
+不带 -p：无锁版本省去了锁获取、释放、阻塞、重试的开销，但存在数据竞争，结果正确性无法保证；和带锁版本对比，它没有锁等待开销，但竞争带来的指令交错也可能带来额外开销。 
+带 -p：线程之间没有共享数据冲突，不需要任何同步操作，没有锁相关开销，理论上是所有版本里速度最快的。
 
 - Reasoning / 理由：
+其余带锁方案（全局顺序、try-wait、一次性拿全部锁等）都要付出锁操作的开销，竞争激烈时还会阻塞或者反复重试。无锁版本去掉了同步原语：在 -p 隔离向量的场景下没有共享访问，天然没有同步开销；不使用 -p 时虽然速度可能不错，但代价是数据竞争，不能保证计算结果正确。
 
 - Verified result / 验证结果：
-
-编译命令：
-执行命令：
+执行命令1：
+执行命令2：
 
 - Analysis / 分析：
