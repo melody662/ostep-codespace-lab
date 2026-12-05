@@ -75,12 +75,12 @@
 - Analysis / 分析：LFS 每次修改都追加新块，不会原地覆盖。创建 /foo 之后，四次写入依次生成多版文件 inode、imap 与数据块。校验器标记活跃对象的规则是从最新检查点的 imap 出发，沿着可达链路遍历。只有最新版本的根目录、文件 inode、imap，以及它直接引用的四块数据被判定为 live；前面每一轮写入产生的旧元数据块，虽然仍然保存在日志中，但不再被当前 imap 引用，属于失效的历史版本，等待后续垃圾回收。这个结果直观体现 LFS 的可达性判断标准：能否从最新检查点遍历到达，而不是看块是否曾经被使用。
 
 ## 6
-问题：
+问题：Now, let’s do the same thing, but with a single write operation instead of four. Run ./lfs.py -o -L c,/foo:w,/foo,0,4 to create file "/foo" and write 4 blocks with a single write operation. Compute the liveness again, and check if you are right with -c. What is the main difference between writing a file all at once (as we do here) versus doing it one block at a time (as above)? What does this tell you about the importance of buffering updates in main memory as the real LFS does?
 
-- Prediction / 预测：
+- Prediction / 预测：- 一次性写入 4 块，只会产生一次文件 inode 更新、一次 imap 更新；对比上一题四次独立写入，会少很多中间版本的 inode 和 imap 日志块。最终活跃的数据块数量一样，但是日志中产生的历史元数据块更少。内存缓存可以把多次小更新合并成一次大写入，减少日志中元数据的版本数量。
 
+- Reasoning / 理由：LFS 每次写都会追加新的元数据。分开四次写，每一次都会生成新的 inode、imap；一次性写入四块，只生成一次新的 inode 和 imap。内存缓冲就是用来聚合多个更新，批量提交，减少日志中大量中间版本。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
