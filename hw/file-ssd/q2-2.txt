@@ -1,0 +1,132 @@
+ARG seed 2
+ARG num_cmds 10
+ARG op_percentages 40/50/10
+ARG skew 
+ARG skew_start 0
+ARG read_fail 0
+ARG cmd_list 
+ARG ssd_type log
+ARG num_logical_pages 50
+ARG num_blocks 7
+ARG pages_per_block 10
+ARG high_water_mark 10
+ARG low_water_mark 8
+ARG erase_time 1000
+ARG program_time 40
+ARG read_time 10
+ARG show_gc False
+ARG show_state True
+ARG show_cmds True
+ARG quiz_cmds False
+ARG show_stats False
+ARG compute False
+
+FTL   (empty)
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data                                                                               
+Live                                                                               
+
+cmd   0:: write(36, F) -> success
+
+FTL    36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vEEEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F                                                                            
+Live  +                                                                            
+
+cmd   1:: write(29, 9) -> success
+
+FTL    29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvEEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9                                                                           
+Live  ++                                                                           
+
+cmd   2:: write(19, I) -> success
+
+FTL    19:  2  29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9I                                                                          
+Live  +++                                                                          
+
+cmd   3:: trim(19) -> success
+
+FTL    29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvEEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9I                                                                          
+Live  ++                                                                           
+
+cmd   4:: write(22, g) -> success
+
+FTL    22:  3  29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9Ig                                                                         
+Live  ++ +                                                                         
+
+cmd   5:: read(29) -> 9
+
+FTL    22:  3  29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9Ig                                                                         
+Live  ++ +                                                                         
+
+cmd   6:: read(22) -> g
+
+FTL    22:  3  29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9Ig                                                                         
+Live  ++ +                                                                         
+
+cmd   7:: write(28, e) -> success
+
+FTL    22:  3  28:  4  29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvvEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9Ige                                                                        
+Live  ++ ++                                                                        
+
+cmd   8:: read(36) -> F
+
+FTL    22:  3  28:  4  29:  1  36:  0 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvvEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9Ige                                                                        
+Live  ++ ++                                                                        
+
+cmd   9:: write(49, F) -> success
+
+FTL    22:  3  28:  4  29:  1  36:  0  49:  5 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvvvEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  F9IgeF                                                                       
+Live  ++ +++                                                                       
+
+
