@@ -48,11 +48,11 @@ RAID 映射计算的核心：用逻辑块号除以 chunk 大小，再对磁盘�
 - Analysis / 分析：chunk 是 RAID 条带分发的基本单元，映射计算依赖 chunk 大小。改变 chunk 会改变逻辑地址跨盘切换的时机：更小的 chunk 会让数据在磁盘之间轮转得更加频繁，更大的 chunk 会让连续的逻辑块落在同一块磁盘上。该修改不会改变 RAID 的容错机制，只改变地址映射关系，进而影响负载分布和读写性能。
 
 ## 3
-问题：
+问题：Do the same as above, but use the  -r  flag to reverse the nature of each problem.
 
-- Prediction / 预测：
+- Prediction / 预测：不加 -r 时模拟器输入逻辑地址，输出对应的物理磁盘位置；开启 -r 反转之后，输入物理磁盘 + 偏移，模拟器反向算出对应的逻辑地址。RAID 各级别的反向映射规则和正向映射一一对应，RAID 5 的两种布局反向计算结果也会不一样。
 
-- Reasoning / 理由：
+- Reasoning / 理由：默认模式：逻辑地址 →（RAID 映射算法）→ 物理磁盘 + 盘内偏移。 -r（reverse）开启反向模式：给定物理磁盘编号和盘内偏移，反向推导出对应的逻辑块地址。映射算法可逆，正向、反向是互逆计算。
 
 - Verified result / 验证结果：
 执行命令 1：
