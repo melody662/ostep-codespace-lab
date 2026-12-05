@@ -127,12 +127,17 @@ python afs.py -C 2 -A oa1:w1:c1,oa1:r1:c1 -S 011100 -c
 其中 -S 100011`容易混淆：虽然 c0 在 c1 read 之前完成了 close、服务器文件已经更新，但是 c1 的 open 发生更早，所以依旧读到旧值。
 
 ## 6
-问题：
+问题：Now run with this workload: -A oa1:w1:c1,oa1:w1:c1, and vary the schedules as above. What happens when you run with -S 011100? What about when you run with -S 010011? What is important in determining the final value of the file?
 
 - Prediction / 预测：
+两个客户端动作序列固定为 open → write → close。
+-S 011100：c0 先打开，随后 c1 打开、写入、关闭，先向服务器提交值 1；之后 c0 在本地旧缓存基础上写入，关闭提交值 2。文件最终值为 2。
+-S 010011：c0 先打开、写入、关闭，先提交值 1；随后 c1 打开、在本地旧缓存基础上写入、关闭，提交值 2。文件最终值同样为 2。 决定文件最终值的关键，不是谁先打开文件或者谁先执行本地 write，而是哪一个客户端最后执行 close 完成 putfile，以及该客户端此时本地缓存里提交的值。
 
+- Reasoning / 理由：调度字符串每一位选定下一步运行的客户端。AFS 语义：open 时拉取服务器版本到本地缓存；write 只修改客户端本地缓存；只有关闭脏文件时，才执行 putfile 更新服务器，并发送回调让其他客户端缓存失效。 回调只会标记缓存 valid=0，不会终止已经打开的文件描述符。客户端只要 fd 还打开，依然可以基于原本缓存里的旧数据继续写，后续关闭时把自己算出的值提交服务器。
+-S 011100（顺序 0,1,1,1,0,0）：c1 先完成一轮提交，服务器变成 1；c0 收到回调但 fd 仍打开，继续在旧值上写，最后提交 2。
+-S 010011（顺序 0,1,0,0,1,1）：c0 先提交，服务器变成 1；c1 收到回调但 fd 仍打开，继续在旧值上写，最后提交 2。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
