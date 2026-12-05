@@ -1,0 +1,54 @@
+ARG seed 21
+ARG numInodes 8
+ARG numData 8
+ARG numRequests 10
+ARG reverse True
+ARG printFinal False
+
+Initial state
+
+inode bitmap  10000000
+inodes       [d a:0 r:2][][][][][][][]
+data bitmap   10000000
+data         [(.,0) (..,0)][][][][][][][]
+
+mkdir("/o");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+creat("/b");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+creat("/o/q");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+fd=open("/b", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+fd=open("/o/q", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+creat("/o/j");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+unlink("/b");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+fd=open("/o/j", O_WRONLY|O_APPEND); write(fd, buf, BLOCKSIZE); close(fd);
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+creat("/o/x");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
+mkdir("/o/t");
+
+  State of file system (inode bitmap, inodes, data bitmap, data)?
+
