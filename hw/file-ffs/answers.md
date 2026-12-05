@@ -55,12 +55,12 @@
 - Analysis / 分析：FFS 遵循目录局部性策略，一个目录和它内部的文件优先分配到同一个块组，相关文件聚集在一起。不同目录会分配到别的块组，不会全部挤在第一个块组。这种布局可以保证关联性高的文件位置靠近，减少磁盘寻道开销，提升文件访问效率。
 
 ## 5
-问题：
+问题：A metric to evaluate FFS is called dirspan. This metric calculates the spread of files within a particular directory, specifically the max distance between the inodes and data blocks of all files in the directory and the inode and data block of the directory itself. Run with in.manyfiles and the -T flag, and calculate the dirspan of the three directories. Run with -c to check. How good of a job does FFS do in minimizing dirspan?
 
-- Prediction / 预测：
+- Prediction / 预测：FFS 会把每个目录和它内部的文件尽量放在同一个块组，因此每个目录的 dirspan 都会比较小；不同目录各自聚集在自己的块组，不会互相拉开很大距离。FFS 的局部性策略就是为了压低 dirspan。
 
+- Reasoning / 理由：dirspan 衡量目录及其下属全部资源的分散程度。FFS 目录局部性策略：新建目录时分配到一个块组，后续在这个目录下创建的文件优先分配在同一个块组。只要块组空间充足，相关 inode 和数据块都会集中在一起，最大距离就会很小。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
