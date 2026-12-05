@@ -31,11 +31,12 @@ RAID 0 条带化，数据分散在多块盘，无冗余；RAID 1 镜像，同一
 - Analysis / 分析：RAID 0 采用条带化分布，数据分散在各个磁盘，以此提升读取性能，没有冗余校验。RAID 1 为镜像模式，数据会存放在对应的镜像磁盘上，牺牲容量换取故障容错能力。RAID 4 将校验统一放在固定磁盘，数据块分布在其余数据盘，容易出现校验盘瓶颈。RAID 5 把校验分散到全部磁盘，均衡负载；左对称、左非对称只是校验块排布规则不同，因此同一逻辑地址映射位置不一样。随机种子控制随机请求的生成，种子改变，待访问的逻辑块随之改变，用来反复验证映射规则是否稳定。
 
 ## 2
-问题：
+问题：Do the same as the first problem, but this time vary the chunk size with `-c`. How does chunk size change the mappings?
 
-- Prediction / 预测：
+- Prediction / 预测：chunk 是 RAID 条带单元。chunk 越大，单个逻辑块占用的条带单元越大，逻辑地址映射到物理磁盘的轮换频率越低；chunk 越小，数据在磁盘之间切换得越频繁，逻辑块更容易被分配到不同磁盘。改变 chunk size 会改变逻辑地址到物理磁盘、盘内偏移的换算结果。
 
 - Reasoning / 理由：
+RAID 映射计算的核心：用逻辑块号除以 chunk 大小，再对磁盘数量取模，决定落到哪一块物理盘。chunk 大小变化，会改变 “什么时候切换到下一块磁盘”，从而改变逻辑地址对应的物理磁盘编号和盘内偏移。
 
 - Verified result / 验证结果：
 执行命令 1：
