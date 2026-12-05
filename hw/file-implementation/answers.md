@@ -18,12 +18,12 @@
 - Analysis / 分析：随机种子决定模拟器生成的操作顺序，因此各个种子的状态流转过程互不相同。状态变化包含多种典型操作：新建目录、新建文件、删除目录项、文件写入、释放 inode、释放数据块等。inode 位图标记 inode 是否被占用，数据位图标记数据块分配情况，目录项的增减对应 link /unlink，文件 inode 分配数据块代表写操作。通过比对前后快照差异，能够建立文件系统操作和磁盘持久状态之间的对应关系，直观理解极简文件系统的分配、回收与目录管理逻辑。
 
 ## 2
-问题：
+问题：Now do the same, using different random seeds (say 21, 22, 23, 24), except run with the  -r  flag, thus making you guess the state change while being shown the operation. What can you conclude about the inode and data-block allocation algorithms, in terms of which blocks they prefer to allocate?
 
-- Prediction / 预测：
+- Prediction / 预测：开启 -r 反向模式后，模拟器先给出文件系统操作，需要推断执行之后的状态。观察多组种子的分配结果可以发现：inode 分配优先选择编号更小、空闲的 inode；数据块分配同样优先选取编号靠前的空闲数据块，是简单的 “先空闲先分配” 策略。
 
 
-- Reasoning / 理由：
+- Reasoning / 理由：vsfs 的空闲位图从低位到高位扫描，寻找第一个标记为空闲的位置进行分配。所以无论分配 inode 还是数据块，都会优先分配编号最小的空闲块。
 
 - Verified result / 验证结果：
 
