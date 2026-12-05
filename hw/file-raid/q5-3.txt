@@ -1,0 +1,119 @@
+ARG blockSize 4096
+ARG seed 10
+ARG numDisks 4
+ARG chunkSize 4k
+ARG numRequests 100
+ARG reqSize 4k
+ARG workload rand
+ARG writeFrac 0
+ARG randRange 10000
+ARG level 4
+ARG raid5 LS
+ARG reverse False
+ARG timing True
+
+5714 1
+5780 1
+8133 1
+6534 1
+5206 1
+2499 1
+9965 1
+8601 1
+3816 1
+6749 1
+6858 1
+1329 1
+9824 1
+6133 1
+40 1
+9410 1
+3661 1
+3143 1
+4360 1
+5845 1
+1564 1
+4128 1
+4966 1
+6578 1
+8551 1
+5672 1
+6013 1
+7755 1
+1663 1
+9476 1
+4140 1
+2747 1
+1784 1
+4557 1
+6487 1
+7775 1
+3475 1
+50 1
+3316 1
+799 1
+5828 1
+8695 1
+2414 1
+9105 1
+6021 1
+4893 1
+4011 1
+5849 1
+4898 1
+4413 1
+4151 1
+28 1
+505 1
+1087 1
+9926 1
+4586 1
+5011 1
+7262 1
+6978 1
+6495 1
+1536 1
+6191 1
+6426 1
+8294 1
+8075 1
+4353 1
+7182 1
+462 1
+7668 1
+9813 1
+6700 1
+5951 1
+1919 1
+797 1
+2077 1
+9996 1
+4637 1
+6952 1
+4234 1
+5555 1
+3643 1
+6271 1
+6097 1
+8713 1
+701 1
+890 1
+2546 1
+7593 1
+2824 1
+5065 1
+2636 1
+3415 1
+4825 1
+4770 1
+6896 1
+8010 1
+7935 1
+9923 1
+654 1
+8364 1
+
+Estimate how long the workload should take to complete.
+- Roughly how many requests should each disk receive?
+- How many requests are random, how many sequential?
+
