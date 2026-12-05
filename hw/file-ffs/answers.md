@@ -41,12 +41,13 @@
 - Analysis / 分析：filespan 代表文件 inode 与数据块、或者任意两个数据块之间的最大距离。当 -L 取值较小，会较早触发大文件例外分配逻辑，数据块分散到多个块组，造成很大的跨度；当 -L 取值变大，允许更多数据块在同一个块组内连续分配，文件布局更加紧凑，filespan 显著降低。FFS 通过该策略减少磁盘寻道距离，提升顺序访问性能。
 
 ## 4
-问题：
+问题：Now let’s look at a new input file, in.manyfiles. How do you think the FFS policy will lay these files out across groups? (you can run with -v to see what files and directories are created, or just cat in.manyfiles). Run the simulator with -c to see if you were right.
 
-- Prediction / 预测：
+- Prediction / 预测：FFS 的策略是：目录和它里面的文件尽量放在同一个块组。多个目录会分散到不同块组，每个目录下的文件跟着目录所在的组分配，不会全部集中在第一个块组。这样控制文件的局部性，缩小 filespan，改善顺序读取性能。
 
 
-- Reasoning / 理由：
+- Reasoning / 理由：FFS 块组的设计思想就是分组局部性。当新建一个目录，会挑选合适的块组；之后在这个目录里新建的文件，优先分配到该目录所在的块组，而不是一直往第一个块组塞。
+
 - Verified result / 验证结果：
 执行命令：
 
