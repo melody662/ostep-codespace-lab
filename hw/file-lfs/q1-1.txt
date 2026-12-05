@@ -1,0 +1,34 @@
+
+INITIAL file system contents:
+[   0 ] live checkpoint: 3 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+[   1 ] live [.,0] [..,0] -- -- -- -- -- -- 
+[   2 ] live type:dir size:1 refs:2 ptrs: 1 -- -- -- -- -- -- -- 
+[   3 ] live chunk(imap): 2 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+
+create file /vq1 
+write file  /vq1 offset=1 size=7 
+link file   /vq1 /pj2 
+
+FINAL file system contents:
+[   0 ] ?    checkpoint: 20 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+[   1 ] ?    [.,0] [..,0] -- -- -- -- -- -- 
+[   2 ] ?    type:dir size:1 refs:2 ptrs: 1 -- -- -- -- -- -- -- 
+[   3 ] ?    chunk(imap): 2 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+[   4 ] ?    [.,0] [..,0] [vq1,1] -- -- -- -- -- 
+[   5 ] ?    type:dir size:1 refs:2 ptrs: 4 -- -- -- -- -- -- -- 
+[   6 ] ?    type:reg size:0 refs:1 ptrs: -- -- -- -- -- -- -- -- 
+[   7 ] ?    chunk(imap): 5 6 -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+[   8 ] ?    r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0
+[   9 ] ?    l1l1l1l1l1l1l1l1l1l1l1l1l1l1l1l1
+[  10 ] ?    r2r2r2r2r2r2r2r2r2r2r2r2r2r2r2r2
+[  11 ] ?    r3r3r3r3r3r3r3r3r3r3r3r3r3r3r3r3
+[  12 ] ?    d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4
+[  13 ] ?    t5t5t5t5t5t5t5t5t5t5t5t5t5t5t5t5
+[  14 ] ?    z6z6z6z6z6z6z6z6z6z6z6z6z6z6z6z6
+[  15 ] ?    type:reg size:8 refs:1 ptrs: -- 8 9 10 11 12 13 14 
+[  16 ] ?    chunk(imap): 5 15 -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+[  17 ] ?    [.,0] [..,0] [vq1,1] [pj2,1] -- -- -- -- 
+[  18 ] ?    type:dir size:1 refs:2 ptrs: 17 -- -- -- -- -- -- -- 
+[  19 ] ?    type:reg size:8 refs:2 ptrs: -- 8 9 10 11 12 13 14 
+[  20 ] ?    chunk(imap): 18 19 -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+
