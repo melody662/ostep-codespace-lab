@@ -1,0 +1,63 @@
+ARG seed 19
+ARG numclients 3
+ARG numsteps 2
+ARG numfiles 1
+ARG readratio 0.5
+ARG actions 
+ARG schedule 
+ARG detail 3
+
+[(1, 'a', 0), (3, 0), (4, 0), (1, 'a', 1), (3, 1), (4, 1)]
+[(1, 'a', 0), (3, 0), (4, 0), (1, 'a', 1), (2, 1), (4, 1)]
+[(1, 'a', 0), (2, 0), (4, 0), (1, 'a', 1), (2, 1), (4, 1)]
+      Server                         c0                          c1                          c2               
+file:a contains:0
+                            open:a [fd:0]
+getfile:a c:c0 [0]
+
+                            write:0 0 -> 1
+
+                            close:0
+putfile:a c:c0 [1]
+
+                                                        open:a [fd:0]
+getfile:a c:c1 [1]
+
+                            open:a [fd:1]
+
+                            write:1 1 -> 2
+
+                            close:1
+putfile:a c:c0 [2]
+callback: c:c1 file:a
+                                                        invalidate file:a cache: {'a': {'data': 1, 'dirty': False, 'refcnt': 1, 'valid': True}}
+                                                        invalidate a
+
+                                                        write:0 1 -> 3
+
+                                                        close:0
+putfile:a c:c1 [3]
+callback: c:c0 file:a
+                            invalidate file:a cache: {'a': {'data': 2, 'dirty': False, 'refcnt': 0, 'valid': True}}
+                            invalidate a
+
+                                                                                    open:a [fd:0]
+getfile:a c:c2 [3]
+
+                                                                                    read:0 -> 3
+
+                                                        open:a [fd:1]
+
+                                                                                    close:0
+
+                                                                                    open:a [fd:1]
+
+                                                        read:1 -> 3
+
+                                                        close:1
+
+                                                                                    read:1 -> 3
+
+                                                                                    close:1
+
+file:a contains:3
