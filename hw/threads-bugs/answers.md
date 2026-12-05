@@ -109,10 +109,11 @@
 - Analysis / 分析：该实现依靠一次性获取全部所需锁，破坏占有且等待条件来防止死锁。代价是锁占用周期更长，共享场景下并发度差、更容易排队，因此不带 -p 时速度更慢。开启 -p 后各个线程操作互不干扰的向量，锁竞争消失，性能得到明显提升。对比其他版本，在共享向量竞争场景下它的开销通常更高。
 
 ## Q9
-问题：
-- Prediction / 预测：
+问题：Finally, let’s look at vector-nolock.c. This version doesn’t use locks at all; does it provide the exact same semantics as the other versions? Why or why not?
 
-- Reasoning / 理由：
+- Prediction / 预测：没有锁保护共享向量，多个线程并发修改共享数据时会出现数据竞争，结果可能出错。所以它不能保证和带锁版本语义相同；只有在 -p、线程访问互不相交向量的场景下，才不会出现竞争，结果正确。
+
+- Reasoning / 理由：其他带锁版本保证向量加法是原子操作，不会发生读写交错。无锁版本没有同步保护，如果多个线程操作同一个向量，指令交错会破坏数据，产生错误结果。当 -p 开启，每个线程操作独立向量，不存在共享访问，就不会产生竞争。
 
 - Verified result / 验证结果：
 
