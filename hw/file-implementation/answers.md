@@ -49,12 +49,11 @@
 数据块一共只有 2 块，初始时根目录已经占用了一块数据块存放目录项，仅剩一块可用数据块。随着 mkdir、write 等不断产生需要分配数据块的操作，空闲数据块很快被耗尽。空文件只占用 inode 可以创建成功，但任何需要分配数据块的操作（目录新增、文件写入）都会失败。这个实验区分了 inode 资源和数据块资源，数据块耗尽是独立的资源瓶颈，即使还有空闲 inode，文件系统也无法继续执行需要数据块的操作。
 
 ## 4
-问题：
+问题：Now do the same, but with inodes. With very few inodes, what types of operations can succeed? Which will usually fail? What is the final state of the file system likely to be?
 
-- Prediction / 预测：
+- Prediction / 预测：不需要分配新 inode 的操作可以成功；需要新建 inode 的操作（creat、mkdir）会在 inode 耗尽后失败。link、unlink、write 这类不新增 inode 的操作仍可以正常执行。最终文件系统会保留已经成功创建的目录和文件，没有空闲 inode 用来新建对象。
 
-
-- Reasoning / 理由：
+- Reasoning / 理由：每个文件、目录都要占用一个独立 inode。creat、mkdir 都需要分配空闲 inode；link 只是增加引用计数，不分配新 inode；write 只占用数据块，不消耗 inode；unlink 可以释放 inode（引用计数降到 0 时）。当 inode 位图全部占满，新建文件、目录的请求就会失败。
 
 - Verified result / 验证结果：
 
