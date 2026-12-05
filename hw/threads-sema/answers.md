@@ -327,11 +327,11 @@ int main(int argc, char *argv[]) {
 采用读者优先的读写锁实现，使用互斥信号量保护读者计数，另一个信号量作为写者独占锁。第一个读者获取写锁，后续读者只增加计数，实现读者并发；只有最后一个读者退出时，才释放写锁给写者。该方案读的效率高，但缺陷是源源不断的读者会持续占用写锁，造成写者饥饿，这也是本题需要展示的问题。
 
 ## Q5
-问题：
+问题：Let’s look at the reader-writer problem again, but this time, worry about starvation. How can you ensure that all readers and writers eventually make progress? See reader-writer-nostarve.c for details.
 
-- Prediction / 预测：
+- Prediction / 预测：使用 “先来先服务” 的排队机制（可以用一个入场信号量作为门闸），不管是读者还是写者，到达时都先获取这个入场信号量。这样不会出现读者持续涌入而一直抢占写锁的情况，先到先排，保证写者不会被无限推迟，读者也不会被持续到来的写者永久阻塞，所有线程最终都可以推进。
 
-- Reasoning / 理由：
+- Reasoning / 理由：原版读者优先方案的饥饿根源：新读者可以在已有读者在读的时候直接加入，持续压制写者。增加一个公共的排队信号量，任何线程（读者、写者）进入流程前都要先  sem_wait ；读者拿到之后，再走原来的读者计数逻辑，完成读之后，如果是第一个读者才释放写锁，最后释放排队信号量；写者拿到排队信号量之后，拿到写锁，写完依次释放。这个方式保证请求按到达顺序排队，消除无限等待。
 
 - Verified result / 验证结果：
 执行命令：
