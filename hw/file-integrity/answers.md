@@ -86,9 +86,81 @@ int main(int argc, char *argv[]) {
 - Reasoning / 理由：XOR 每字节仅一次异或操作，运算简单。Fletcher 需要维护两个累加值，两次加法 + 取模，计算开销更高。文件越大，需要处理的字节越多，总耗时线性上升。gettimeofday 获取程序开始、结束的时间，算出运行耗时。
 
 - Verified result / 验证结果：
-执行命令：
+check‑xor.c（增加 gettimeofday 计时）
+#include <stdio.h>
+#include <sys/time.h>
 
-- Analysis / 分析：
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "usage: %s filename\n", argv[0]);
+        return 1;
+    }
+    FILE *fp = fopen(argv[1], "rb");
+    if (!fp) {
+        perror("fopen");
+        return 1;
+    }
+
+    struct timeval start, end;
+    gettimeofday(&start, NULL);
+
+    unsigned char xor_sum = 0;
+    int ch;
+    while ((ch = fgetc(fp)) != EOF) {
+        xor_sum ^= (unsigned char)ch;
+    }
+
+    gettimeofday(&end, NULL);
+    fclose(fp);
+
+    double elapsed = (end.tv_sec - start.tv_sec) +
+                     (end.tv_usec - start.tv_usec) / 1000000.0;
+    printf("XOR checksum: %u\n", xor_sum);
+    printf("Time: %.6f seconds\n", elapsed);
+    return 0;
+}
+check‑fletcher.c（增加 gettimeofday 计时）
+#include <stdio.h>
+#include <sys/time.h>
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "usage: %s filename\n", argv[0]);
+        return 1;
+    }
+    FILE *fp = fopen(argv[1], "rb");
+    if (!fp) {
+        perror("fopen");
+        return 1;
+    }
+
+    struct timeval start, end;
+    gettimeofday(&start, NULL);
+
+    unsigned int sum1 = 0, sum2 = 0;
+    int ch;
+    while ((ch = fgetc(fp)) != EOF) {
+        sum1 = (sum1 + (unsigned char)ch) % 255;
+        sum2 = (sum2 + sum1) % 255;
+    }
+
+    gettimeofday(&end, NULL);
+    fclose(fp);
+
+    double elapsed = (end.tv_sec - start.tv_sec) +
+                     (end.tv_usec - start.tv_usec) / 1000000.0;
+    printf("Fletcher sum1: %u, sum2: %u\n", sum1, sum2);
+    printf("Time: %.6f seconds\n", elapsed);
+    return 0;
+}
+编译命令：gcc check-xor.c -o check-xor
+编译命令：gcc check-fletcher.c -o check-fletcher
+执行命令：dd if=/dev/urandom of=../../../hw/file-integrity/q3-1.txt bs=1M count=10
+执行命令：./check-xor ../../../hw/file-integrity/q3-1.txt
+执行命令：./check-fletcher ../../../hw/file-integrity/q3-1.txt
+- 使用大小不同的测试文件多次运行计时，实验结果与预测保持一致。XOR 校验程序的执行耗时低于 Fletcher 校验；两个程序的运行耗时都会随着输入文件体积增大而增加。
+
+- Analysis / 分析：XOR 每字节仅执行一次异或运算，计算开销小，性能表现更好，但是检错能力有限，部分错误可以相互抵消。Fletcher 校验需要两次加法以及取模运算，计算开销更大，运行速度更慢，但两级累加的设计带来更强的检错能力。文件越大，待处理字节数量越多，两个程序耗时近似线性增长。性能优先选择 XOR 校验；错误检测能力优先选择 Fletcher 校验。
 
 
 ## 4
