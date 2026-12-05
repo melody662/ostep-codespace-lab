@@ -1,0 +1,56 @@
+ARG seed 1
+ARG num_cmds 10
+ARG op_percentages 40/50/10
+ARG skew 
+ARG skew_start 0
+ARG read_fail 0
+ARG cmd_list 
+ARG ssd_type log
+ARG num_logical_pages 50
+ARG num_blocks 7
+ARG pages_per_block 10
+ARG high_water_mark 10
+ARG low_water_mark 8
+ARG erase_time 1000
+ARG program_time 40
+ARG read_time 10
+ARG show_gc False
+ARG show_state False
+ARG show_cmds False
+ARG quiz_cmds False
+ARG show_stats True
+ARG compute False
+
+FTL   (empty)
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data                                                                               
+Live                                                                               
+
+
+FTL    12:  0  38:  2 
+Block 0          1          2          3          4          5          6          
+Page  0000000000 1111111111 2222222222 3333333333 4444444444 5555555555 6666666666 
+      0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 
+State vvvvEEEEEE iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii iiiiiiiiii 
+Data  uM0e                                                                         
+Live  + +                                                                          
+
+Physical Operations Per Block
+Erases   1          0          0          0          0          0          0          Sum: 1
+Writes   4          0          0          0          0          0          0          Sum: 4
+Reads    4          0          0          0          0          0          0          Sum: 4
+
+Logical Operation Sums
+  Write count 4 (0 failed)
+  Read count  4 (0 failed)
+  Trim count  2 (0 failed)
+
+Times
+  Erase time 1000.00
+  Write time 160.00
+  Read time  40.00
+  Total time 1200.00
+
