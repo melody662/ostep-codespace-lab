@@ -40,12 +40,13 @@ int main(int argc, char *argv[]) {
 - Analysis / 分析：该程序实现简单的 8 位异或校验。异或校验可以检测一部分数据改动，但检错能力弱，特定的字节组合改动有可能抵消，得到相同校验值，不能作为可靠的强校验方案。
 
 ## 2
-问题：
+问题：Now write a short C program (called check-fletcher.c) that computes the Fletcher checksum over an input file. Once again, test your program to see if it works.
 
-- Prediction / 预测：
+- Prediction / 预测：采用 Fletcher-16 版本：两个累加和 sum1、sum2，初始 sum1 = 0，sum2 = 0。逐个读取字节，sum1 = (sum1 + byte) % 255，sum2 = (sum2 + sum1) % 255；最后校验结果一般输出 sum1、sum2。空文件时 sum1、sum2 都为 0；文件内容改动，校验值通常会改变。
 
 
-- Reasoning / 理由：
+- Reasoning / 理由：Fletcher 校验相比单纯 XOR 校验检错能力更强。循环读取文件每一字节，依次更新两个累加值，每次对 255 取模。程序接收一个文件名参数，二进制打开文件，读完后输出两个校验分量，使用自制测试文件核对手动计算结果。
+
 - Verified result / 验证结果：
 执行命令：
 
