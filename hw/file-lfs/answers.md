@@ -105,12 +105,15 @@
 - Analysis / 分析：第一条在偏移 0 写入，文件逻辑长度刚好等于写入的数据范围。第二条在偏移 7 写入，虽然只分配了一块实际数据，但 inode 的 size 字段更新为 8，代表文件的逻辑延伸到第 8 块，中间偏移 1～6 没有对应数据块，形成稀疏文件的空洞。这说明 inode 的 size 记录的是文件的逻辑长度，不是实际分配的数据块数量，二者并不一定相等。
 
 ## 8
-问题：
+问题：Now let’s look explicitly at file creation versus directory creation. Run simulations ./lfs.py -L c,/foo and ./lfs.py -L d,/foo to create a file and then a directory. What is similar about these runs, and what is different?
 
 - Prediction / 预测：
-
+相同点：都会在根目录新增目录项，分配一个新的 inode，追加新的日志块，更新 imap。 
+不同点：inode 的类型标记不一样；目录的 inode 指向目录数据块，里面包含 . 和 .. 这两个固定目录项；普通文件的 inode 没有这一组默认目录项，初始为空。
 
 - Reasoning / 理由：
+文件和目录都是文件系统里的对象，都占用 inode、目录项。目录是特殊对象，它的数据块用来存放目录条目，刚创建时自带 .、..；普通文件的数据块用来存放用户数据，新建时没有内容。
+
 - Verified result / 验证结果：
 执行命令：
 
