@@ -26,12 +26,17 @@ tail -1 sampleTrace.csv
 - Reasoning / 理由：统计规则：取每条记录的第二列作为操作类型，统计每种操作的条目数量，再计算占比，按数量降序排序。 NFS 为实现 close-to-open 一致性，需要频繁校验文件属性，因此 Attr 请求通常很多；大文件读取会被拆分成大量小块请求，因此 Block 也有可能数量很高。 注意区分：第三列的 READ 是访问模式，不是操作类型，不能把 Open READ、Attr READ、Block READ 合并当成同一种操作。Open、Close 一般一次文件访问只触发一次，数量通常低于属性和块操作。
 
 - Verified result / 验证结果：
+#统计各类操作数量、占比，按次数降序
 执行命令：
+awk 'NF>=2 {c[$2]++; n++} END {for (k in c) printf "%d %s %.2f%%\n", c[k], k, 100*c[k]/n}' sampleTrace.csv | sort -k1,1nr
+#查看总记录行数
+wc -l sampleTrace.csv
+统计结果和预测保持一致：总记录一共 1000 条， Attr  数量最多。
 
-- Analysis / 分析：
+- Analysis / 分析：按频率从高到低排序：Attr > Block > Open > Dir > Close。最高频操作是 Attr，占全部操作的 51.20%。 这个结果符合 NFS 的典型特征：NFS 依靠频繁的属性校验维持缓存一致性，元数据相关的 Attr 请求占比很高。同时该轨迹里 Block 排在第二，说明负载中也包含较多文件数据读取。
 
 ## 3
-问题：
+问题：Now let’s look at some particular operations in more detail. For example, the GETATTR request returns a lot of information about files, including which user ID the request is being performed for, the size of the file, and so forth. Make a distribution of file sizes accessed within the trace; what is the average file size? Also, how many different users access files in the trace? Do a few users dominate traffic, or is it more spread out? What other interesting information is found within GETATTR replies?
 
 - Prediction / 预测：
 
