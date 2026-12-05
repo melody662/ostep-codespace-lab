@@ -136,12 +136,11 @@ track skew 的思想：跨磁道时，让下一个磁道上的对应扇区错开
 
 
 ## 9
-问题：
-- Prediction / 预测：
+问题：Create a series of requests to starve a particular request, assuming an SATF policy. Given that sequence, how does it perform if you use a bounded SATF (BSATF) scheduling approach? In this approach, you specify the scheduling window (e.g., `-w 4`); the scheduler only moves onto the next window of requests when all requests in the current window have been serviced. Does this solve starvation? How does it perform, as compared to SATF? In general, how should a disk make this trade-off between performance and starvation avoidance?
 
+- Prediction / 预测：在 SATF 下，持续到来的短访问请求会永久抢占长访问请求，造成饥饿；换成 BSATF 后，请求按窗口分批处理，被饥饿的请求一定会在所属窗口内得到服务，无限饥饿被消除，但性能相比原生 SATF 会下降。窗口大小是调节旋钮，窗口越大性能越好、饥饿风险越高。
 
-- Reasoning / 理由：
-
+- Reasoning / 理由：SATF 每次从候选里挑选访问时间最短的请求，新到达的短请求可以持续插队；BSATF 强制分批，仅在当前窗口内部使用 SATF，必须等当前窗口全部请求处理完毕才开启下一批，外部新请求不能跨窗口抢占。BSATF 牺牲全局最优调度的机会，换取对饥饿的限制。
 
 - Verified result / 验证结果：
 执行命令1：
