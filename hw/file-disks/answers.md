@@ -105,11 +105,11 @@ track skew 的思想：跨磁道时，让下一个磁道上的对应扇区错开
 - Analysis / 分析：在不设置 skew 的情况下，连续读取跨磁道块时，磁头完成寻道移动之后，目标扇区已经转过磁头位置，需要等待接近完整一圈，带来很高的旋转延迟。skewOffset 的作用就是错开不同磁道上块的位置，用偏移量补偿寻道耗时，让磁头到位时刚好遇上目标扇区，从而消除大部分旋转等待。寻道速率越大，寻道耗时越少，抵消它所需的块偏移量就越小。通用的估算思路：最优 skew 等于寻道耗时对应的块数量。
 
 ## 7
-问题：
+问题：Specify a disk with different density per zone, e.g., -z 10,20,30, which specifies the angular difference between blocks on the outer, middle, and inner tracks. Run some random requests (e.g., -a -1 -A 5,-1,0, which specifies that random requests should be used via the -a -1 flag and that five requests ranging from 0 to the max be generated), and compute the seek, rotation, and transfer times. Use different random seeds. What is the bandwidth (in sectors per unit time) on the outer, middle, and inner tracks?
 
-- Prediction / 预测：
+- Prediction / 预测：-z 数值越小，块之间的角度间隔越小，同一个磁道上可以容纳更多扇区，带宽更高。参数 10,20,30 代表外道间隔最小、内道间隔最大；因此外道带宽最高，中道次之，内道最低。更换随机种子只会改变请求序列，不会改变三个区域本身固有的带宽差异。寻道时间只和磁道距离、寻道速率有关，不受分区密度影响。
 
-- Reasoning / 理由：
+- Reasoning / 理由：磁盘以固定角速度旋转。角度间隔越小，同等时间内可以扫过更多扇区，传输带宽更高。zoning 分区记录了每条磁道上块的排布密度，只影响传输开销；寻道是磁头移动，旋转延迟是等待扇区到来，二者的基础逻辑不受这个分区密度比例直接改变。
 
 - Verified result / 验证结果：
 执行命令1：
