@@ -46,12 +46,12 @@
 - Analysis / 分析：种子 100 的操作依次为新建文件、两次写操作，会新增对应 inode、数据块，并且更新 imap 指向最新 inode；种子 200 连续创建三个文件，会在根目录追加目录项，分配多个文件 inode。LFS 全部修改都是追加写入，没有原地覆盖，只要操作序列固定，最终布局就唯一确定。这个练习考察根据纯操作流反向理解日志结构文件系统磁盘更新过程。
 
 ## 4
-问题：
+问题：  Now see if you can determine which files and directories are live after a number of file and directory operations. Run ./lfs.py -n 20 -s 1 and then examine the final file system state. Can you figure out which pathnames are valid? Run ./lfs.py -n 20 -s 1 -c -v to see the results. Run with -o to see if your answers match up given the series of random commands. Use different random seeds to get more problems.
 
-- Prediction / 预测：
+- Prediction / 预测：通过查看最终磁盘快照，我可以找出从根目录能够访问到的文件、目录，这些就是 live 的有效对象；被 unlink、rmdir 移除并且无法从根遍历到的对象不再拥有合法路径。用 -c -v 校验、-o 打印操作序列核对后，我的判断应当和程序给出的有效路径一致。
 
+- Reasoning / 理由：LFS 判断文件是否 live 看从根目录的可达性，不是看磁盘上还有没有这个 inode 的旧日志块。每一次创建、删除、链接、目录操作会修改目录项，改变可达关系。-c -v 输出程序校验得到的合法路径，-o 输出全部操作流水，用来复盘验证
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
