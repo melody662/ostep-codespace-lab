@@ -1,0 +1,23 @@
+ARG seed 3
+ARG seedCorrupt 0
+ARG numInodes 16
+ARG numData 16
+ARG numRequests 15
+ARG printFinal True
+ARG whichCorrupt -1
+ARG dontCorrupt True
+
+Final state of file system:
+
+inode bitmap 1011000000000001
+inodes       [d a:0 r:3] [] [d a:13 r:3] [d a:9 r:2] [] [] [] [] [] [] [] [] [] [] [] [f a:15 r:2] 
+data bitmap  1000000001000101
+data         [(.,0) (..,0) (f,15) (x,15) (r,2)] [] [] [] [] [] [] [] [] [(.,3) (..,2)] [] [] [] [(.,2) (..,0) (s,3)] [] [w] 
+
+Can you figure out which files and directories exist?
+
+
+Summary of files, directories::
+  Files:       ['/f', '/x']
+  Directories: ['/', '/r', '/r/s']
+

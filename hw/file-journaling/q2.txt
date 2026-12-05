@@ -1,0 +1,25 @@
+ARG seed 0
+ARG seedCorrupt 1
+ARG numInodes 16
+ARG numData 16
+ARG numRequests 15
+ARG printFinal False
+ARG whichCorrupt -1
+ARG dontCorrupt False
+
+Initial state of file system:
+
+inode bitmap 1000100010000101
+inodes       [d a:0 r:4] [] [] [] [d a:12 r:2] [] [] [] [d a:6 r:2] [] [] [] [] [f a:-1 r:2] [] [f a:-1 r:1] 
+data bitmap  1000001000001000
+data         [(.,0) (..,0) (g,8) (w,4) (m,13) (z,13)] [] [] [] [] [] [(.,8) (..,0) (s,15)] [] [] [] [] [] [(.,4) (..,0)] [] [] [] 
+
+CORRUPTION::INODE BITMAP corrupt bit 13
+
+Final state of file system:
+
+inode bitmap 1000100010000001
+inodes       [d a:0 r:4] [] [] [] [d a:12 r:2] [] [] [] [d a:6 r:2] [] [] [] [] [f a:-1 r:2] [] [f a:-1 r:1] 
+data bitmap  1000001000001000
+data         [(.,0) (..,0) (g,8) (w,4) (m,13) (z,13)] [] [] [] [] [] [(.,8) (..,0) (s,15)] [] [] [] [] [] [(.,4) (..,0)] [] [] [] 
+
