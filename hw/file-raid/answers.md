@@ -83,11 +83,11 @@ RAID 映射计算的核心：用逻辑块号除以 chunk 大小，再对磁盘�
 - Analysis / 分析：请求大小决定一次逻辑 I/O 会跨越多少个 chunk。请求越大，一次请求需要访问更多物理磁盘，底层 I/O 模式随之改变。顺序负载下，连续访问更容易对齐完整条带；对于 RAID4、RAID5，当请求大小足够覆盖一整个条带时，写操作可以避开开销较高的读 - 改 - 写流程，I/O 效率明显提升。RAID4 的校验块固定在同一块磁盘，RAID5 的校验块循环分布，二者在相同请求大小下的物理 I/O 分布不一样。
 
 ## 5
-问题：
+问题：Use the timing mode of the simulator ( -t ) to estimate the performance of 100 random reads to the RAID, while varying the RAID levels, using 4 disks.
 
-- Prediction / 预测：
+- Prediction / 预测：RAID 0 没有校验冗余，随机读可以并行分发到多块磁盘，随机读性能最好；RAID 1 镜像，读可以从任意副本读取，性能较好；RAID 4 和 RAID 5 的读不需要校验计算，数据分布在多盘，随机读也可以获得并行收益，但性能弱于 RAID 0。
 
-- Reasoning / 理由：
+- Reasoning / 理由：随机读主要开销是磁盘读取数据。RAID0 条带化，数据分散，多盘并行；RAID1 有多份副本，读可以选择其中一块盘；RAID4、RAID5 校验块只在写的时候参与计算，读数据时只读取对应的数据块，不需要读取校验。不同 RAID 的数据分布方式不同，因此随机读吞吐量、延迟会有差异。
 
 - Verified result / 验证结果：
 执行命令 1：
