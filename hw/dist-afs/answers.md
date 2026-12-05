@@ -99,6 +99,27 @@ python afs.py -C 2 -S 000111 -A oa1:w1:c1,oa1:r1:c1 -c -d 7
 
 
 ## 5
+问题：Now let’s construct some specific schedules. When running with the -A oa1:w1:c1,oa1:r1:c1 flag, also run with the following schedules: -S 01, -S 100011, -S 011100, and others of which you can think. What value will client 1 read?
+
+- Prediction / 预测：
+固定动作序列：c0 执行 open → write → close；c1 执行 open → read → close。
+-S 01：c1 读到 0
+-S 100011：c1 读到 0
+-S 011100：c1 读到 0 额外构造两组调度作为理论预判（无实测结果）：
+-S 000111：c0 完整执行完毕之后 c1 才打开文件，预期读到 1
+-S 10：c1 在 c0 提交更新前完成打开读取，预期读到 0
+
+- Reasoning / 理由：
+调度字符串每一位代表下一步调度执行的客户端。AFS 的规则：客户端 open 时从服务器拉取文件副本；write 只修改本地缓存；只有在 close 脏文件时，才通过 putfile 更新服务器并发送回调。read 读取当前文件描述符绑定的本地缓存值。 判断核心：看 c1 的 open 是否发生在 c0 的 close（写回服务器）之后。
+如果 c1 在 c0 写回前 open：拿到旧值 0；就算后续收到回调失效，已经打开的 fd 依旧读取旧本地副本。
+如果 c1 在 c0 写回完成之后 open：拉取服务器最新值 1。
+
+- Verified result / 验证结果：
+执行命令：
+
+- Analysis / 分析：
+
+## 6
 问题：
 
 - Prediction / 预测：
