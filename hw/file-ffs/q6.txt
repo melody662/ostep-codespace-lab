@@ -1,0 +1,61 @@
+
+num_groups:       10
+inodes_per_group: 5
+blocks_per_group: 30
+
+free data blocks: 245 (of 300)
+free inodes:      22 (of 50)
+
+spread inodes?    False
+spread data?      False
+contig alloc:     1
+
+          0000000000 1111111111 2222222222
+     012340123456789 0123456789 0123456789
+
+group inodedata
+    0 /abcd /aabbccdd- ---------- ----------
+    1 efghi eeffgghhii ---------- ----------
+    2 jlmno jlmno----- ---------- ----------
+    3 tuvwx tuuuvvvwww xxx------- ----------
+    4 ypzqA yyypzzzqAA A--------- ----------
+    5 rBC-- rBBBCCC--- ---------- ----------
+    6 ----- ---------- ---------- ----------
+    7 ----- ---------- ---------- ----------
+    8 ----- ---------- ---------- ----------
+    9 ----- ---------- ---------- ----------
+
+span: files
+  file:         /a  filespan:   6
+  file:         /b  filespan:   7
+  file:         /c  filespan:   8
+  file:         /d  filespan:   9
+  file:         /e  filespan:   6
+  file:         /f  filespan:   7
+  file:         /g  filespan:   8
+  file:         /h  filespan:   9
+  file:         /i  filespan:  10
+  file:       /t/u  filespan:   7
+  file:       /j/l  filespan:   5
+  file:       /t/v  filespan:   9
+  file:       /j/m  filespan:   5
+  file:       /t/w  filespan:  11
+  file:       /j/n  filespan:   5
+  file:       /t/x  filespan:  13
+  file:       /j/o  filespan:   5
+  file:       /t/y  filespan:   7
+  file:       /j/p  filespan:   7
+  file:       /t/z  filespan:   9
+  file:       /j/q  filespan:   9
+  file:       /t/A  filespan:  11
+  file:       /j/r  filespan:   5
+  file:       /t/B  filespan:   7
+  file:       /j/C  filespan:   9
+               avg  filespan:   7.76
+
+span: directories
+  dir:           /  dirspan:  49
+  dir:          /j  dirspan: 116
+  dir:          /t  dirspan:  78
+               avg  dirspan:  81.00
+
