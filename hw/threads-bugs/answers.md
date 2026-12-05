@@ -42,10 +42,11 @@
 - Analysis / 分析：只有单个线程时，不存在跨线程锁争夺，无法形成循环等待的死锁条件，因此一定不会死锁。当线程数量大于等于 2，开启 -d 反向加锁逻辑后，存在出现危险交错时序的可能性；线程数量更多会增加竞争场景，改变死锁出现的概率，但不能保证一定不死锁。
 
 ## Q4
-问题：
-- Prediction / 预测：
+问题：Now examine the code in vector-global-order.c. First, make sure you understand what the code is trying to do; do you understand why the code avoids deadlock? Also, why is there a special case in this vector_add() routine when the source and destination vectors are the same?
 
-- Reasoning / 理由：
+- Prediction / 预测：这个程序采用全局固定顺序获取锁，所有线程永远按同一个顺序申请锁，消除循环等待这一个死锁必要条件，从而避免死锁。如果源向量和目的向量是同一个，不需要同时持有两把锁，只需要一把锁保护，因此单独作为特殊情况处理，避免不必要的锁操作。
+
+- Reasoning / 理由：死锁四个必要条件里，vector-deadlock.c 的问题就是线程按相反顺序拿锁，形成循环等待。全局顺序方案规定锁的获取顺序，不管线程要操作哪两个向量，都先编号、按编号从小到大申请锁，不会出现循环等待。如果源、目的是同一个向量，只涉及一把锁，不需要申请第二把锁，单独分支可以简化逻辑、减少锁竞争。
 
 - Verified result / 验证结果：
 
