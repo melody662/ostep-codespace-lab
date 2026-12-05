@@ -24,17 +24,20 @@
 - Reasoning / 理由：只看最终磁盘状态，需要自己对比全部块的差异，工作量大。 -i  开启增量展示，把单条命令造成的块改动单独列出来，每一步的修改范围清晰，更容易对应到 create /write/link /delete/mkdir 这类操作。不同随机种子会生成不同随机操作。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：python3 lfs.py -n 3 -s 10 -i
+执行命令2：python3 lfs.py -n 3 -s 1 -i
+执行命令3：python3 lfs.py -n 3 -s 2 -i
+分别使用 -s 10、-s 1、-s 2 搭配 -n 3 -i 运行，程序会在每一条命令执行之后，单独打印该步更新后的磁盘状态。对比单步前后的变化，能够更容易推断出对应的文件系统操作；更换随机种子之后，生成了完全不一样的操作序列。实验现象和预期保持一致。
 
-- Analysis / 分析：
+- Analysis / 分析：-i 参数开启分步增量展示，把每条命令带来的修改单独隔离出来，不需要手动对比初始状态和最终快照，大幅降低逆向推断的难度。随机种子控制模拟器随机生成的操作，修改种子可以得到多组独立的测试案例，用来反复练习从磁盘块变化反推 create、write、link 等文件系统操作。
 
 ## 3
-问题：
+问题：To further test your ability to figure out what updates are made to disk by each command, run the following: ./lfs.py -o -F -s 100 (and perhaps a few other random seeds). This just shows a set of commands and does NOT show the final state of the file system. Can you reason about what the final state of the file system must be?
 
-- Prediction / 预测：
+- Prediction / 预测：根据给出的操作序列，我们可以依靠 LFS（日志结构文件系统）的规则，手动推导出唯一对应的文件系统最终状态；更换随机种子，只是得到另一组不同操作序列，同样可以正向推演最终状态。
 
+- Reasoning / 理由：LFS 所有修改都以追加方式写入日志，每一条文件操作（create、write、link、unlink 等）对 inode、目录项、引用计数、imap 的修改规则是确定的。只要操作顺序固定，每一步磁盘更新行为就固定，因此最终文件系统状态是确定可推导的。 -F  参数关闭自动打印磁盘快照，只输出操作指令，目的就是训练手动推演。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
