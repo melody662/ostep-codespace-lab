@@ -76,12 +76,12 @@
 - Analysis / 分析：这两类损坏都属于孤立 inode：inode 位图标记该 inode 为占用，但是遍历全部目录后找不到指向这个 inode 的目录条目。二者本质故障类型一致，只是发生在不同的 inode 上。修复工具遇到这种情况，一般会把这个孤立 inode 对应的文件放到  lost+found  目录中，保留文件内容，由用户后续判断这个文件原本属于哪里；如果确认文件无用，也可以选择释放该 inode 和它占用的数据块，回收存储空间。
 
 ## 6
-问题：
+问题：Change the seed to -S 9; which inconsistency do you see? Use -c to check your answer. Which piece of information should a check-and-repair tool trust in this case?
 
-- Prediction / 预测：
+- Prediction / 预测：-S 9 会制造两类元数据互相矛盾的场景，例如 inode 位图、目录引用、数据块标记之间发生冲突。修复工具需要选择可信度更高的元数据作为基准，通常优先信任目录链里的引用信息，或者优先信任位图，取决于该故障的设计。
 
+- Reasoning / 理由：fsck 的核心难点就是多方元数据冲突时的取舍。不同元数据的可靠优先级不一样，没有绝对万能规则，需要看故障类型。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
