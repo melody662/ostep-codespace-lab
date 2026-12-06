@@ -34,12 +34,12 @@ python relocation.py -s 3 -c
 - Analysis / 分析：最终应当设置 -l 930（0x3a2）。判断条件是严格小于 limit：如果设置 -l 929，VA=929 会满足 vaddr >= limit，判定越界；设置 -l 930，929 < 930，这一组全部虚拟地址都合法。
 
 ## 3
-问题：
+问题：Run with these flags: -s 1 -n 10 -l 100. What is the maximum value that base can be set to, such that the address space still fits into physical memory in its entirety?
 
-- Prediction / 预测：
+- Prediction / 预测：base 的最大值为 16284，十六进制为 0x00003f9c。当 base = 16284 时，base + limit = 16284 + 100 = 16384，刚好等于默认物理内存大小 16 KiB（16384 字节）；如果继续增大 base，进程地址空间就会超出物理内存范围。
 
+- Reasoning / 理由：模拟器默认物理内存大小：psize = 16 KiB = 16 × 1024 = 16384。 本题显式指定 -l 100，即界限寄存器 limit = 100。 进程合法虚拟地址范围是 0 ≤ vaddr < limit，对应的物理地址区间为 [base, base + limit)。 想要整个地址空间全部容纳在物理内存内，需要满足约束：base + limit ≤ psize。 由此算出最大基址：base_max = psize − limit = 16384 − 100 = 16284。 对应的物理地址范围是 [16284, 16383]，刚好覆盖物理内存最后一个字节。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
