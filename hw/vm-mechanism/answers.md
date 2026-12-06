@@ -21,12 +21,12 @@ python relocation.py -s 3 -c
 - Analysis / 分析：不同种子会生成不一样的 Base 和 Limit，因此同一个虚拟地址，在不同进程上下文下合法性判断结果可能不同。 统计结果：种子 1 合法地址 1 个、越界 4 个；种子 2 合法地址 2 个、越界 3 个；种子 3 合法地址 2 个、越界 3 个。全部 15 条虚拟地址里一共 5 条合法、10 条越界。 地址判断依靠 VA < Limit，不是和 Base + Limit 对比；越界地址不能叠加基址得到物理地址。本次实验没有出现 VA == Limit 的情况，但按照规范，该情况同样判定为越界。所有合法地址转换得到的物理地址都满足 PA = Base + VA，转换结果正确。
 
 ## 2
-问题：
+问题：Run with these flags: -s 0 -n 10. What value do you have to set -l (the bounds register) to in order to ensure that all the generated virtual addresses are within bounds?
 
-- Prediction / 预测：
+- Prediction / 预测：要让全部虚拟地址都合法， -l  的最小值应为 930（0x3a2）。在默认界限 472 的情况下，会存在多个虚拟地址发生越界。
 
+- Reasoning / 理由：基址界限机制的判断规则：vaddr >= limit 判定越界，vaddr < limit 才合法。想要所有地址都不越界，界限值必须大于这批虚拟地址里的最大值，也就是 limit = 最大虚拟地址 + 1。 本次生成的 10 个虚拟地址中最大值是 929（0x3a1），因此最小界限值为 929 + 1 = 930。默认界限 472 时，大于等于 472 的地址：523、802、488、597、929、516 都会越界。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
