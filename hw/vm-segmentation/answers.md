@@ -35,7 +35,60 @@ VA 大于等于 64：属于段 1（负向增长段）
 
 
 - Verified result / 验证结果：
+执行命令1：python3 segmentation.py -a 128 -p 512 -b 0 -l 20 -B 512 -L 20 -s 0 -c
+执行命令2：python3 segmentation.py -a 128 -p 512 -b 0 -l 20 -B 512 -L 20 -s 1 -c
+执行命令3：python3 segmentation.py -a 128 -p 512 -b 0 -l 20 -B 512 -L 20 -s 2 -c
+根据给出的寄存器参数和虚拟地址推导得到的结果，和预测一致
+
+- Analysis / 分析：
+种子 0：只有 VA=108 落在段 1 的合法区间，映射到物理地址 492；97、65 属于段 1，但低于段 1 有效下界；53、33 属于段 0，超过段 0 的界限，全部越界。
+种子 1：VA=17 在段 0 的合法范围，PA=17；VA=108 在段 1 的合法范围，PA=492。其余地址越界，其中 VA=63 属于段 0，虽然靠近分段中点，但仍然受段 0 的 limit 约束，判定为 SEG0 越界。
+种子 2：VA=122、121 在段 1 合法区间，分别映射到 506、505；VA=7、10 在段 0 合法区间，分别映射到 7、10；VA=106 属于段 1，但小于 108，触发段 1 越界。
+
+## 2
+问题：
+
+- Prediction / 预测：
+
+
+- Reasoning / 理由：
+- Verified result / 验证结果：
 执行命令：
 
 - Analysis / 分析：
 
+## 3
+问题：
+
+- Prediction / 预测：
+
+
+- Reasoning / 理由：
+- Verified result / 验证结果：
+执行命令：
+
+- Analysis / 分析：
+
+## 4
+问题：
+
+- Prediction / 预测：
+
+
+- Reasoning / 理由：
+- Verified result / 验证结果：
+执行命令：
+
+- Analysis / 分析：
+
+## 5
+问题：
+
+- Prediction / 预测：
+
+
+- Reasoning / 理由：
+- Verified result / 验证结果：
+执行命令：
+
+- Analysis / 分析：
