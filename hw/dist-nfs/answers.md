@@ -127,12 +127,12 @@ awk '$2=="Block" && $3=="WRITE"{n++} END{print "Block_WRITE=" n+0}' sampleTrace.
 q4-4.txt 结果为 0，本次轨迹中没有观察到任何 Block WRITE。不能判定这些文件是顺序写或者随机写，仅说明在该观测区间内没有写块操作。
 
 ## 5
-问题：
+问题：Traffic comes from many machines and goes to one server (in this trace). Compute a traffic matrix, which shows how many different clients there are in the trace, and how many requests/replies go to each. Do a few machines dominate, or is it more evenly balanced?
 
-- Prediction / 预测：
+- Prediction / 预测：- 预期 trace 中存在多个不同客户端，并且请求流量大概率分布不均衡：少数客户端会产生大量请求，其余客户端请求数量较少。仅依靠片段无法给出精确的客户端总数和请求计数，最终是少数主机占主导还是均衡分布，需要对完整 trace 统计之后才能确定。
 
+- Reasoning / 理由：以 trace 中 HOST 字段作为客户端标识，先去重得到全部客户端集合，统计客户端总数量；再按客户端编号分组，累加每个客户端对应的记录条数，作为该客户端的请求数量。 在 NFS 模型中，假设每条请求对应一条回复，那么回复数量与请求数量相等；如果 trace 区分独立请求记录和回复记录，则需要单独统计回复。 统计完成后，通过各个客户端的请求占比判断流量特征：如果一个或少数几个客户端的请求占比很高，则流量由少数机器主导；如果各个客户端请求数量接近，则流量分布均衡。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
