@@ -134,17 +134,32 @@ q4-4.txt 结果为 0，本次轨迹中没有观察到任何 Block WRITE。不能
 - Reasoning / 理由：以 trace 中 HOST 字段作为客户端标识，先去重得到全部客户端集合，统计客户端总数量；再按客户端编号分组，累加每个客户端对应的记录条数，作为该客户端的请求数量。 在 NFS 模型中，假设每条请求对应一条回复，那么回复数量与请求数量相等；如果 trace 区分独立请求记录和回复记录，则需要单独统计回复。 统计完成后，通过各个客户端的请求占比判断流量特征：如果一个或少数几个客户端的请求占比很高，则流量由少数机器主导；如果各个客户端请求数量接近，则流量分布均衡。
 
 - Verified result / 验证结果：
-执行命令：
+#统计不同客户端总数
+awk -F'HOST: ' 'NF>1{split($2,a," "); if(a[1]!=""){seen[a[1]]=1; req[a[1]]++}} END{print "clients=" length(seen)}' sampleTrace.csv > ../../../hw/dist-nfs/q5-1.txt
+
+#按请求数降序输出每个客户端的请求数量
+awk -F'HOST: ' 'NF>1{split($2,a," "); if(a[1]!="") req[a[1]]++} END{for(h in req) print h, req[h]}' sampleTrace.csv | sort -k2,2nr >  ../../../hw/dist-nfs/q5-2.txt
+
+#流量矩阵（客户端编号，请求数，回复数，基于一一对应的假设）
+awk -F'HOST: ' 'NF>1{split($2,a," "); if(a[1]!="") req[a[1]]++} END{for(h in req) printf "%s,%d,%d\n", h, req[h], req[h]}' sampleTrace.csv | sort -t, -k2,2nr > ../../../hw/dist-nfs/q5-3.txt
+
+trace 一共包含 52 个不同客户端。请求数量排名靠前的客户端：4152（233 条）、2012（173 条）、2084（93 条），后续客户端请求数量依次下降，末尾多个客户端仅有 1 条请求。在 “请求与回复一一对应” 的假设下，各客户端回复数量等于请求数量。结果和预测一致，流量分布不均衡。
 
 - Analysis / 分析：
+统计依靠 HOST 字段区分不同客户端。本 trace 没有独立的回复标记，因此采用 NFS 请求与回复一一对应的假设，回复数量等价于请求数量；如果题目要求严格区分请求和回复，则当前 trace 字段信息不足，无法单独统计回复。 流量明显集中在少数客户端：客户端 4152、2012 的请求量远高于其他主机，头部少数客户端贡献了大部分流量，属于少数机器主导流量，不是均衡分布。统计时只统计所有带 HOST 的 NFS 记录，Open、Attr、Block 等只是操作类型，不作为区分客户端的依据。
 
 ## 6
-问题：
+问题：The timing information, and the per-request/reply unique ID, should allow you to compute the latency for a given request. Compute the latencies of all request/reply pairs, and plot them as a distribution. What is the average? Maximum? Minimum?
 
-- Prediction / 预测：
-
+- Prediction / 预测：想要计算 NFS 请求延迟，前提是依靠唯一请求 ID 将请求记录和对应的应答记录配对。观察这条 trace 的字段，不存在请求唯一 ID，也没有专门标记 reply 的字段，因此很难完成请求与应答的正确配对，无法可靠计算延迟，也就得不到平均、最大、最小延迟，也无法绘制延迟分布。
 
 - Reasoning / 理由：
+延迟定义为应答时刻减去请求发起时刻： latency = t_reply - t_request
+如果一共有 N 组合法配对，则平均延迟、最大延迟、最小延迟按下面公式计算：
+d_avg = (1/N) * Σ d_i d_max = max(d_i) d_min = min(d_i) 
+该计算的核心前提：存在唯一标识，把一条请求和它对应的应答绑定。 FID 是文件标识，不是请求 ID；同一个文件上可以并发多条独立请求，不能用来配对。 HOST、偏移量也不能作为唯一配对键。
+如果缺少配对标识，强行依靠相邻行、同 FID 的时间差计算，会发生错配，得到虚假无效的延迟。
+
 - Verified result / 验证结果：
 执行命令：
 
