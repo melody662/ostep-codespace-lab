@@ -1,0 +1,22 @@
+
+ARG seed 1
+ARG address space size 64k
+ARG phys mem size 256k
+
+Base-and-Bounds register information:
+
+  Base   : 0x000363c5 (decimal 222149)
+  Limit  : 18585
+
+Virtual Address Trace
+  VA  0: 0x0000c386 (decimal: 50054) --> SEGMENTATION VIOLATION
+  VA  1: 0x0000414c (decimal: 16716) --> VALID: 0x0003a511 (decimal: 238865)
+  VA  2: 0x00007ed4 (decimal: 32468) --> SEGMENTATION VIOLATION
+  VA  3: 0x00007311 (decimal: 29457) --> SEGMENTATION VIOLATION
+  VA  4: 0x0000a6ce (decimal: 42702) --> SEGMENTATION VIOLATION
+  VA  5: 0x0000c9e9 (decimal: 51689) --> SEGMENTATION VIOLATION
+  VA  6: 0x00001807 (decimal: 6151) --> VALID: 0x00037bcc (decimal: 228300)
+  VA  7: 0x00000741 (decimal: 1857) --> VALID: 0x00036b06 (decimal: 224006)
+  VA  8: 0x0000d5f4 (decimal: 54772) --> SEGMENTATION VIOLATION
+  VA  9: 0x00006ec9 (decimal: 28361) --> SEGMENTATION VIOLATION
+

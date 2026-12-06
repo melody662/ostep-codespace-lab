@@ -52,6 +52,7 @@ VA 1～VA 7 同样报段错误。虚拟地址大于等于 100 时判定越界；
 
 - Prediction / 预测：
 默认生成的 limit 落在 16 KiB ～ 32 KiB 区间，虚拟地址在 0 ～ 64 KiB 之间随机生成。因此大部分虚拟地址会满足 VA >= limit 而越界；少数满足 VA < limit 的合法地址，按照 PA = VA + base 完成地址转换。 不带 -c 参数运行时，地址判断规则不变：仍然先和 limit 比较，合法才加上基址；不能仅凭虚拟地址小于 64 KiB 就判定合法。 当固定 -l 100 时，只有 VA < 100 才合法，随机取到该范围的概率很低，预期 10 个随机虚拟地址几乎全部越界。
+
 Reasoning / 理由： 本次设置地址空间大小 asize = 64k = 65536，物理内存大小 psize = 256k = 262144。 默认 limit 的生成逻辑：
 limit = int(asize/4 + (asize/4) * random())       = int(16384 + 16384 * random()) 
 因此默认 limit 范围：16384 ≤ limit ≤ 32767。 虚拟地址生成：vaddr = int(asize * random())，取值范围 0 ≤ vaddr ≤ 65535。
@@ -60,20 +61,47 @@ vaddr >= limit：越界
 vaddr < limit：合法，PA = vaddr + base
 默认情况下 base 随机选择，并且保证 base + limit < psize，合法地址转换后的物理地址不会超出物理内存。使用 -l 100 时，直接把界限改为 100，判定条件变为 vaddr < 100。
 
-
-- Reasoning / 理由：
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python relocation.py -s 1 -n 10 -a 64k -p 256k -c
+执行命令2：
+python relocation.py -s 0 -n 10 -a 64k -p 256k
+执行命令3：
+python relocation.py -s 1 -n 10 -l 100 -a 64k -p 256k -c
+
+第一组：Base=222149，Limit=18585。VA0=50054 越界；VA1=16716 合法，PA=238865；VA2=32468 越界；VA3=29457 越界；VA4=42702 越界；VA5=51689 越界；VA6=6151 合法，PA=228300；VA7=1857 合法，PA=224006；VA8=54772 越界；VA9=28361 越界。
+第二组：Base=198693，Limit=30219，无 -c。VA0=27562 合法，PA=226255；VA1=16968 合法，PA=215661；VA2=33506 越界；VA3=26537 合法，PA=225230；VA4=51367 越界；VA5=19877 合法，PA=218570；VA6=31234 越界；VA7=38232 越界；VA8=59514 越界；VA9=33075 越界。
+第三组：Base=35222，Limit=100。所有生成的虚拟地址均大于等于 100，全部判定越界。
+三组运行结果均和预测一致。
 
 - Analysis / 分析：
+即使虚拟地址落在 64 KiB 的地址空间之内，只要大于等于 limit，依然属于越界。越界判断依据是 vaddr >= limit，而不是判断是否小于地址空间上限。 合法地址的转换就是简单的加法运算，各组合法地址算出的物理地址都符合 PA = base + vaddr。 固定 -l 100 之后，界限值变小，随机地址几乎很难命中合法区间；同时修改 limit 会改变随机数序列，因此同样 seed 生成的虚拟地址序列也会发生变化。
 
 ## 5
-问题：
+问题：What fraction of randomly-generated virtual addresses are valid, as a function of the value of the bounds register? Make a graph from running with different random seeds, with limit values ranging from 0 up to the maximum size of the address space.
 
 - Prediction / 预测：
-
+设地址空间大小为 (A=16\mathrm{K}=16384) 字节，虚拟地址在 [0,A) 内均匀随机生成。
+界限 L	预测有效比例 p(L)	1000 个地址的期望有效数量
+0	0	0
+4096	0.25	250
+8192	0.5	500
+12288	0.75	750
+16384	1	1000
+预测曲线是一条从 (0,0) 到 (16384,1) 的直线；当界限超过地址空间大小后，占比维持在 1。更换不同随机种子时，样本统计得到的有效比例会在这条理论直线附近小幅波动；界限为 0 时全部地址无效，界限等于地址空间大小时全部地址合法。
 
 - Reasoning / 理由：
+虚拟地址生成与有效性判断逻辑如下：
+vaddr = int(asize * random.random()) if vaddr >= limit:     result = "段违例" else:     result = "有效" 
+虚拟地址均匀取自 0,1,....,A-1。判定规则： vaddr >= limit 越界， vaddr < limit  合法。
+当 0 小于等于 A，合法地址为 0,1,。。。,L-1，一共 L 个，因此理论占比：
+p(L)=L分之A
+当 L>A，所有虚拟地址都满足 vaddr < limit，有效比例恒等于 1。
+
+如果单次实验生成 n=1000 个地址，合法地址数量服从二项分布，期望合法数量：
+E[K]=n ✖️ p(L)
+样本比例会存在随机波动，样本量越大，波动幅度越小。
+
 - Verified result / 验证结果：
 执行命令：
 
