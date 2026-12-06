@@ -46,9 +46,51 @@ wc -l sampleTrace.csv
 按文件本身统计：用 FID 去重，每个文件只保留一次，再求平均。 Block READ 的 SIZE 是单次数据块的读取长度，不是整个文件大小；部分 Attr 记录里 SIZE 为 0，不能用来代表文件大小。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+awk '$2=="Open" && $3=="READ" {
+  fid=""; size="";
+  for (i=1; i<=NF; i++) {
+    if ($i=="FID:") fid=$(i+1);
+    if ($i=="SIZE:") size=$(i+1);
+  }
+  if (size!="") {
+    n++; sum+=size;
+    if (fid!="" && !(fid in seen)) { seen[fid]=1; un++; usum+=size }
+  }
+} END {
+  printf("Open READ次数=%d 平均每次访问文件大小=%.2f\n", n, (n?sum/n:0));
+  printf("去重FID数=%d 平均每文件大小=%.2f\n", un, (un?usum/un:0));
+}' sampleTrace.csv 
+
+执行命令2：
+awk '{
+  host="";
+  for (i=1; i<=NF; i++) if ($i=="HOST:") { host=$(i+1); break }
+  if (host!="") { c[host]++; if ($2=="Attr") a[host]++ }
+} END {
+  for (h in c) u++;
+  for (h in a) v++;
+  printf("全部请求的不同HOST数=%d\n", u);
+  printf("Attr请求的不同HOST数=%d\n", v);
+}' sampleTrace.csv
+
+执行命令3：
+awk '{
+  host="";
+  for (i=1; i<=NF; i++) if ($i=="HOST:") { host=$(i+1); break }
+  if (host!="") c[host]++;
+} END { for (h in c) print c[h], h }' sampleTrace.csv | sort -nr | head -20   
+
+执行命令4：
+awk '$2=="Attr" {for(i=1;i<=NF;i++) if($i=="SIZE:") {print $(i+1); break}}' sampleTrace.csv | sort -n | uniq -c 
+文件大小：一共 63 次 Open READ；按访问事件平均：2500895.71；去重后一共 39 个不同文件，单文件平均大小：3718390.56。
+客户端：全部请求来自 52 个不同 HOST；其中 Attr 请求来自 49 个 HOST。
+主机请求排行：4152（233 次）、2012（173 次）排在前两位，请求量显著高于其余主机。
+Attr 中的 SIZE：全部 512 条 Attr 记录的 SIZE 都是 0。
 
 - Analysis / 分析：
+1. 平均文件大小：两个口径结果差异明显。按访问事件平均偏小，因为部分大文件被多次打开，拉高了 “单个文件” 的平均值；同时说明轨迹里存在体积较大的文件。因为 `Attr` 的 SIZE 恒等于 0，不能用它统计文件大小。
+2. 客户端分布：总共有 52 个客户端发起请求，但流量不是均匀分散。前两个主机（4152、2012）请求数量遥遥领先，属于少数主机主导流量的模式。
 
 ## 4
 问题：
