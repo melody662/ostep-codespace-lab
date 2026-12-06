@@ -41,14 +41,24 @@ python relocation.py -s 3 -c
 - Reasoning / 理由：模拟器默认物理内存大小：psize = 16 KiB = 16 × 1024 = 16384。 本题显式指定 -l 100，即界限寄存器 limit = 100。 进程合法虚拟地址范围是 0 ≤ vaddr < limit，对应的物理地址区间为 [base, base + limit)。 想要整个地址空间全部容纳在物理内存内，需要满足约束：base + limit ≤ psize。 由此算出最大基址：base_max = psize − limit = 16384 − 100 = 16284。 对应的物理地址范围是 [16284, 16383]，刚好覆盖物理内存最后一个字节。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python relocation.py -s 1 -n 10 -l 100 -b 16284 -c
 
-- Analysis / 分析：
+VA 1～VA 7 同样报段错误。虚拟地址大于等于 100 时判定越界；VA=96、VA=29 小于 100，地址合法，换算物理地址： 16284 + 96 = 16380，16284 + 29 = 16313，结果与预测一致。
+
+- Analysis / 分析：本题判断条件是 base + limit ≤ 物理内存大小，不要混淆默认地址空间大小。虽然模拟器默认地址空间为 1 KiB，但本题使用 -l 100 显式指定界限，进程有效区间长度由 limit 决定。 合法虚拟地址最大为 99，对应物理地址 16284 + 99 = 16383，正好是 16 KiB 内存的最后一个字节。
 
 ## 4
-问题：
+问题：Run some of the same problems above, but with larger address spaces (-a) and physical memories (-p).
 
 - Prediction / 预测：
+默认生成的 limit 落在 16 KiB ～ 32 KiB 区间，虚拟地址在 0 ～ 64 KiB 之间随机生成。因此大部分虚拟地址会满足 VA >= limit 而越界；少数满足 VA < limit 的合法地址，按照 PA = VA + base 完成地址转换。 不带 -c 参数运行时，地址判断规则不变：仍然先和 limit 比较，合法才加上基址；不能仅凭虚拟地址小于 64 KiB 就判定合法。 当固定 -l 100 时，只有 VA < 100 才合法，随机取到该范围的概率很低，预期 10 个随机虚拟地址几乎全部越界。
+Reasoning / 理由： 本次设置地址空间大小 asize = 64k = 65536，物理内存大小 psize = 256k = 262144。 默认 limit 的生成逻辑：
+limit = int(asize/4 + (asize/4) * random())       = int(16384 + 16384 * random()) 
+因此默认 limit 范围：16384 ≤ limit ≤ 32767。 虚拟地址生成：vaddr = int(asize * random())，取值范围 0 ≤ vaddr ≤ 65535。
+地址转换规则：
+vaddr >= limit：越界
+vaddr < limit：合法，PA = vaddr + base
+默认情况下 base 随机选择，并且保证 base + limit < psize，合法地址转换后的物理地址不会超出物理内存。使用 -l 100 时，直接把界限改为 100，判定条件变为 vaddr < 100。
 
 
 - Reasoning / 理由：
