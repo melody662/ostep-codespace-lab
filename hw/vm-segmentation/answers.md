@@ -46,48 +46,69 @@ VA 大于等于 64：属于段 1（负向增长段）
 种子 2：VA=122、121 在段 1 合法区间，分别映射到 506、505；VA=7、10 在段 0 合法区间，分别映射到 7、10；VA=106 属于段 1，但小于 108，触发段 1 越界。
 
 ## 2
-问题：
+问题：Now, let’s see if we understand this tiny address space we’ve constructed (using the parameters from the question above). What is
+the highest legal virtual address in segment 0? What about the lowest legal virtual address in segment 1? What are the lowest and
+highest illegal addresses in this entire address space? Finally, how
+would you run segmentation.py with the -A flag to test if you
+are right?
 
-- Prediction / 预测：
+- Prediction / 预测：段 0 的最高合法虚拟地址是 3；段 1 的最低合法虚拟地址是 11。整个地址空间中最低非法地址是 4，最高非法地址是 10。 使用 -A 3,11,4,10 -c 测试时，预期：地址 3 在段 0 合法、地址 11 在段 1 合法；地址 4 触发段 0 越界，地址 10 触发段 1 越界。
 
+- Reasoning / 理由：地址空间大小 asize = 16，虚拟地址范围为 0 ~ 15。 段 0 正向增长，合法范围： [0,\ limit_0 - 1] = [0,\ 4-1] = [0,\ 3]因此段 0 最高合法地址为 3。段 0 地址转换公式：PA = base0 + VA。例如 VA = 3，PA = 24 + 3 = 27。
+段 1 负向增长，合法范围从地址空间末尾向前截取： [asize - limit_1,\ asize - 1] = [16 - 5,\ 15] = [11,\ 15] 因此段 1 最低合法地址为 11。段 1 转换公式：PA = base1 + (VA - asize)。例如 VA = 11，PA = 18 + (11 - 16) = 13。
+全部合法地址集合：{0,1,2,3,11,12,13,14,15}。 剩余非法地址集合：{4,5,6,7,8,9,10}。 所以最低非法地址是 4，最高非法地址是 10。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
 - Analysis / 分析：
 
 ## 3
-问题：
+问题：Let’s say we have a tiny 16-byte address space in a 128-byte physical memory. What base and bounds would you set up so as to get the simulator to generate the following translation results for the specified address stream: valid, valid, violation, ..., violation, valid, valid? Assume the following parameters: segmentation.py -a 16 -p 128 -A 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --b0 ? --l0 ? --b1 ? --l1 ?
 
-- Prediction / 预测：
+- Prediction / 预测：选用参数 --b0 0 --l0 2 --b1 6 --l1 2。预期 VA0、VA1 在段 0 合法，分别映射到 PA0、PA1；VA2 至 VA13 全部触发段越界；VA14、VA15 在段 1 合法，分别映射到 PA4、PA5。
 
+- Reasoning / 理由：地址空间大小 asize = 16，以地址中点 8 作为分段分界线：VA < 8 属于段 0，VA ≥ 8 属于段 1。
+段 0 正向增长：合法条件为 VA < l0，物理地址计算公式 PA = VA + b0。设置 l0 = 2、b0 = 0，则 VA0、VA1 合法；VA2～VA7 超出段 0 界限，触发段 0 越界。
+段 1 负向增长：合法地址是地址空间最后的 l1 个虚拟地址，转换公式 PA = b1 + (VA - asize)。设置 l1 = 2、b1 = 6，合法虚拟地址为 14、15：
+VA14：PA = 6 + (14 - 16) = 4
+VA15：PA = 6 + (15 - 16) = 5 段 1 内部物理下界为 b1 - l1 = 4，因此 VA8～VA13 都会判定为段 1 越界。
+物理内存一共 128 字节，段 0 占用 PA0～1，段 1 占用 PA4～5，都在物理内存范围内，满足约束。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
 - Analysis / 分析：
 
 ## 4
-问题：
+问题：Assume we want to generate a problem where roughly 90% of the randomly-generated virtual addresses are valid (not segmentation violations). How should you configure the simulator to do so? Which parameters are important to getting this outcome?
 
-- Prediction / 预测：
+- Prediction / 预测：选用地址空间大小 -a 128，段 0 的界限 -l 58，段 1 的界限 -L 57。两段合法地址总数为 58 + 57 = 115，理论有效率 115/128 约等于 89.8%，接近 90%。 模拟器默认只输出 5 条随机地址，小样本会带来随机波动。例如固定 -s 0 得到的样本有效率可能为 80%，这属于采样偏差，并不会改变配置本身的理论有效概率。
 
+- Reasoning / 理由：地址空间总大小为 2^a。段 0 正向增长，合法地址范围是 [0,l_0)；段 1 负向增长，合法地址是地址空间末尾的 L 个地址，即 [2^a-L,\ 2^a)。总的合法地址数量等于两个段的界限之和：l_0 + L，
+目标是让有效率接近 90%，也就是满足 l_0 + L 约等于 0.9 \times 2^a。
+地址空间被最高位对半划分，段 0、段 1 的界限各自不能超过地址空间的一半，否则多出的部分不会生效。取 2^a = 128，计算得到目标合计约 115.2，因此选择 l_0=58,\ L=57。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
 - Analysis / 分析：
 
 ## 5
-问题：
+问题：Can you run the simulator such that no virtual addresses are valid? How?
 
-- Prediction / 预测：
-
+- Prediction / 预测：可以实现。将段 0 的 limit 和段 1 的 limit 同时设置为 0。在该配置下，地址空间内任意虚拟地址都会触发段越界，不会出现合法有效的地址转换。
 
 - Reasoning / 理由：
+-以地址空间大小A=128、段 0 基址 B_0=0、段 1 基址 B_1=512 为例。
+段 0 正向增长，合法条件：VA < L_0。当 L_0=0 时，不存在满足条件的虚拟地址，段 0 全部地址越界。
+
+段 1 负向增长，地址转换公式：
+paddr = B_1 + (VA - A)
+段 1 合法地址是地址空间末尾的 L_1 个地址。当 L_1=0，段 1 同样没有合法地址；所有属于段 1 的虚拟地址计算得到的物理地址都达不到段 1 的基址，判定为越界。
+
+因此参数  -l 0 -L 0  可以让两个段都没有可访问的虚拟地址。
+
 - Verified result / 验证结果：
 执行命令：
 
