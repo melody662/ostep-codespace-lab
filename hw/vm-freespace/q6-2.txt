@@ -1,0 +1,44 @@
+seed 0
+size 100
+baseAddr 1000
+headerSize 0
+alignment -1
+policy BEST
+listOrder ADDRSORT
+coalesce False
+numOps 10
+range 10
+percentAlloc 99
+allocList 
+compute True
+
+ptr[0] = Alloc(8) returned 1000 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1008 sz:92 ]
+
+ptr[1] = Alloc(3) returned 1008 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1011 sz:89 ]
+
+ptr[2] = Alloc(5) returned 1011 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1016 sz:84 ]
+
+ptr[3] = Alloc(4) returned 1016 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1020 sz:80 ]
+
+ptr[4] = Alloc(6) returned 1020 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1026 sz:74 ]
+
+ptr[5] = Alloc(6) returned 1026 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1032 sz:68 ]
+
+ptr[6] = Alloc(8) returned 1032 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1040 sz:60 ]
+
+ptr[7] = Alloc(3) returned 1040 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1043 sz:57 ]
+
+ptr[8] = Alloc(10) returned 1043 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1053 sz:47 ]
+
+ptr[9] = Alloc(10) returned 1053 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1063 sz:37 ]
+

@@ -1,0 +1,31 @@
+seed 0
+size 100
+baseAddr 1000
+headerSize 4
+alignment 4
+policy BEST
+listOrder SIZESORT+
+coalesce False
+numOps 10
+range 10
+percentAlloc 50
+allocList +10,+5,+20,-0,-1
+compute True
+
+ptr[0] = Alloc(10) returned 1000 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1016 sz:84 ]
+
+ptr[1] = Alloc(5) returned 1016 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1028 sz:72 ]
+
+ptr[2] = Alloc(20) returned 1028 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1052 sz:48 ]
+
+Free(ptr[0])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:16 ][ addr:1052 sz:48 ]
+
+Free(ptr[1])
+returned 0
+Free List [ Size 3 ]: [ addr:1016 sz:12 ][ addr:1000 sz:16 ][ addr:1052 sz:48 ]
+

@@ -1,0 +1,3499 @@
+seed 0
+size 1000
+baseAddr 1000
+headerSize 4
+alignment 4
+policy BEST
+listOrder ADDRSORT
+coalesce True
+numOps 1000
+range 100
+percentAlloc 50
+allocList 
+compute True
+
+ptr[0] = Alloc(26) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1032 sz:968 ]
+
+Free(ptr[0])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[1] = Alloc(48) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1052 sz:948 ]
+
+Free(ptr[1])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[2] = Alloc(76) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1080 sz:920 ]
+
+Free(ptr[2])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[3] = Alloc(73) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1080 sz:920 ]
+
+Free(ptr[3])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[4] = Alloc(11) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1016 sz:984 ]
+
+ptr[5] = Alloc(62) returned 1020 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1084 sz:916 ]
+
+Free(ptr[5])
+returned 0
+Free List [ Size 1 ]: [ addr:1016 sz:984 ]
+
+ptr[6] = Alloc(87) returned 1020 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1108 sz:892 ]
+
+ptr[7] = Alloc(81) returned 1112 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1196 sz:804 ]
+
+Free(ptr[4])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:16 ][ addr:1196 sz:804 ]
+
+Free(ptr[6])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:108 ][ addr:1196 sz:804 ]
+
+Free(ptr[7])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[8] = Alloc(50) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1056 sz:944 ]
+
+Free(ptr[8])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[9] = Alloc(88) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1092 sz:908 ]
+
+ptr[10] = Alloc(57) returned 1096 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1156 sz:844 ]
+
+ptr[11] = Alloc(97) returned 1160 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1260 sz:740 ]
+
+Free(ptr[10])
+returned 0
+Free List [ Size 2 ]: [ addr:1092 sz:64 ][ addr:1260 sz:740 ]
+
+ptr[12] = Alloc(33) returned 1096 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1132 sz:24 ][ addr:1260 sz:740 ]
+
+Free(ptr[12])
+returned 0
+Free List [ Size 2 ]: [ addr:1092 sz:64 ][ addr:1260 sz:740 ]
+
+ptr[13] = Alloc(56) returned 1096 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1152 sz:4 ][ addr:1260 sz:740 ]
+
+Free(ptr[11])
+returned 0
+Free List [ Size 1 ]: [ addr:1152 sz:848 ]
+
+Free(ptr[13])
+returned 0
+Free List [ Size 1 ]: [ addr:1092 sz:908 ]
+
+Free(ptr[9])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[14] = Alloc(60) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1064 sz:936 ]
+
+ptr[15] = Alloc(58) returned 1068 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1128 sz:872 ]
+
+ptr[16] = Alloc(19) returned 1132 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1152 sz:848 ]
+
+ptr[17] = Alloc(62) returned 1156 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1220 sz:780 ]
+
+Free(ptr[15])
+returned 0
+Free List [ Size 2 ]: [ addr:1064 sz:64 ][ addr:1220 sz:780 ]
+
+ptr[18] = Alloc(76) returned 1224 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1064 sz:64 ][ addr:1300 sz:700 ]
+
+Free(ptr[18])
+returned 0
+Free List [ Size 2 ]: [ addr:1064 sz:64 ][ addr:1220 sz:780 ]
+
+Free(ptr[17])
+returned 0
+Free List [ Size 2 ]: [ addr:1064 sz:64 ][ addr:1152 sz:848 ]
+
+Free(ptr[16])
+returned 0
+Free List [ Size 1 ]: [ addr:1064 sz:936 ]
+
+ptr[19] = Alloc(71) returned 1068 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1140 sz:860 ]
+
+ptr[20] = Alloc(82) returned 1144 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1228 sz:772 ]
+
+Free(ptr[20])
+returned 0
+Free List [ Size 1 ]: [ addr:1140 sz:860 ]
+
+Free(ptr[19])
+returned 0
+Free List [ Size 1 ]: [ addr:1064 sz:936 ]
+
+Free(ptr[14])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[21] = Alloc(62) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1068 sz:932 ]
+
+ptr[22] = Alloc(64) returned 1072 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1136 sz:864 ]
+
+Free(ptr[21])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:68 ][ addr:1136 sz:864 ]
+
+Free(ptr[22])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[23] = Alloc(80) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1084 sz:916 ]
+
+ptr[24] = Alloc(82) returned 1088 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1172 sz:828 ]
+
+ptr[25] = Alloc(15) returned 1176 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1192 sz:808 ]
+
+Free(ptr[23])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:84 ][ addr:1192 sz:808 ]
+
+Free(ptr[25])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:84 ][ addr:1172 sz:828 ]
+
+Free(ptr[24])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[26] = Alloc(64) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1068 sz:932 ]
+
+Free(ptr[26])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[27] = Alloc(38) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1044 sz:956 ]
+
+Free(ptr[27])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[28] = Alloc(97) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1104 sz:896 ]
+
+ptr[29] = Alloc(13) returned 1108 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1124 sz:876 ]
+
+ptr[30] = Alloc(81) returned 1128 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1212 sz:788 ]
+
+Free(ptr[28])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:104 ][ addr:1212 sz:788 ]
+
+ptr[31] = Alloc(11) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1016 sz:88 ][ addr:1212 sz:788 ]
+
+ptr[32] = Alloc(23) returned 1020 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1044 sz:60 ][ addr:1212 sz:788 ]
+
+Free(ptr[30])
+returned 0
+Free List [ Size 2 ]: [ addr:1044 sz:60 ][ addr:1124 sz:876 ]
+
+ptr[33] = Alloc(51) returned 1048 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1100 sz:4 ][ addr:1124 sz:876 ]
+
+ptr[34] = Alloc(11) returned 1128 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1100 sz:4 ][ addr:1140 sz:860 ]
+
+Free(ptr[29])
+returned 0
+Free List [ Size 2 ]: [ addr:1100 sz:24 ][ addr:1140 sz:860 ]
+
+ptr[35] = Alloc(74) returned 1144 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1100 sz:24 ][ addr:1220 sz:780 ]
+
+Free(ptr[35])
+returned 0
+Free List [ Size 2 ]: [ addr:1100 sz:24 ][ addr:1140 sz:860 ]
+
+ptr[36] = Alloc(68) returned 1144 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1100 sz:24 ][ addr:1212 sz:788 ]
+
+Free(ptr[31])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1100 sz:24 ][ addr:1212 sz:788 ]
+
+Free(ptr[36])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1100 sz:24 ][ addr:1140 sz:860 ]
+
+ptr[37] = Alloc(26) returned 1144 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1100 sz:24 ][ addr:1172 sz:828 ]
+
+Free(ptr[33])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1044 sz:80 ][ addr:1172 sz:828 ]
+
+ptr[38] = Alloc(48) returned 1048 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1096 sz:28 ][ addr:1172 sz:828 ]
+
+ptr[39] = Alloc(57) returned 1176 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1096 sz:28 ][ addr:1236 sz:764 ]
+
+Free(ptr[34])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1096 sz:44 ][ addr:1236 sz:764 ]
+
+ptr[40] = Alloc(84) returned 1240 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1096 sz:44 ][ addr:1324 sz:676 ]
+
+ptr[41] = Alloc(57) returned 1328 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1096 sz:44 ][ addr:1388 sz:612 ]
+
+ptr[42] = Alloc(75) returned 1392 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:16 ][ addr:1096 sz:44 ][ addr:1468 sz:532 ]
+
+ptr[43] = Alloc(5) returned 1004 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1012 sz:4 ][ addr:1096 sz:44 ][ addr:1468 sz:532 ]
+
+ptr[44] = Alloc(25) returned 1100 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1012 sz:4 ][ addr:1128 sz:12 ][ addr:1468 sz:532 ]
+
+Free(ptr[39])
+returned 0
+Free List [ Size 4 ]: [ addr:1012 sz:4 ][ addr:1128 sz:12 ][ addr:1172 sz:64 ][ addr:1468 sz:532 ]
+
+ptr[45] = Alloc(36) returned 1176 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1012 sz:4 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1468 sz:532 ]
+
+Free(ptr[42])
+returned 0
+Free List [ Size 4 ]: [ addr:1012 sz:4 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1388 sz:612 ]
+
+Free(ptr[43])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:16 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1388 sz:612 ]
+
+ptr[46] = Alloc(42) returned 1392 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:16 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1436 sz:564 ]
+
+Free(ptr[32])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:44 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1436 sz:564 ]
+
+ptr[47] = Alloc(34) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1436 sz:564 ]
+
+ptr[48] = Alloc(64) returned 1440 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1504 sz:496 ]
+
+ptr[49] = Alloc(88) returned 1508 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1128 sz:12 ][ addr:1212 sz:24 ][ addr:1596 sz:404 ]
+
+Free(ptr[44])
+returned 0
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1096 sz:44 ][ addr:1212 sz:24 ][ addr:1596 sz:404 ]
+
+ptr[50] = Alloc(71) returned 1600 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1096 sz:44 ][ addr:1212 sz:24 ][ addr:1672 sz:328 ]
+
+ptr[51] = Alloc(67) returned 1676 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1096 sz:44 ][ addr:1212 sz:24 ][ addr:1744 sz:256 ]
+
+ptr[52] = Alloc(45) returned 1748 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1096 sz:44 ][ addr:1212 sz:24 ][ addr:1796 sz:204 ]
+
+ptr[53] = Alloc(16) returned 1216 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1040 sz:4 ][ addr:1096 sz:44 ][ addr:1232 sz:4 ][ addr:1796 sz:204 ]
+
+Free(ptr[47])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:44 ][ addr:1096 sz:44 ][ addr:1232 sz:4 ][ addr:1796 sz:204 ]
+
+Free(ptr[51])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:44 ][ addr:1096 sz:44 ][ addr:1232 sz:4 ][ addr:1672 sz:72 ][ addr:1796 sz:204 ]
+
+Free(ptr[46])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:44 ][ addr:1096 sz:44 ][ addr:1232 sz:4 ][ addr:1388 sz:48 ][ addr:1672 sz:72 ][ addr:1796 sz:204 ]
+
+ptr[54] = Alloc(47) returned 1676 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:44 ][ addr:1096 sz:44 ][ addr:1232 sz:4 ][ addr:1388 sz:48 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[53])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:44 ][ addr:1096 sz:44 ][ addr:1212 sz:24 ][ addr:1388 sz:48 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[38])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:140 ][ addr:1212 sz:24 ][ addr:1388 sz:48 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[49])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:140 ][ addr:1212 sz:24 ][ addr:1388 sz:48 ][ addr:1504 sz:92 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+ptr[55] = Alloc(73) returned 1508 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:140 ][ addr:1212 sz:24 ][ addr:1388 sz:48 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[45])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:140 ][ addr:1172 sz:64 ][ addr:1388 sz:48 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[41])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:140 ][ addr:1172 sz:64 ][ addr:1324 sz:112 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+ptr[56] = Alloc(72) returned 1328 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:140 ][ addr:1172 sz:64 ][ addr:1400 sz:36 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+ptr[57] = Alloc(83) returned 1004 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1088 sz:52 ][ addr:1172 sz:64 ][ addr:1400 sz:36 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[37])
+returned 0
+Free List [ Size 5 ]: [ addr:1088 sz:148 ][ addr:1400 sz:36 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+ptr[58] = Alloc(65) returned 1092 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1160 sz:76 ][ addr:1400 sz:36 ][ addr:1584 sz:12 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[50])
+returned 0
+Free List [ Size 5 ]: [ addr:1160 sz:76 ][ addr:1400 sz:36 ][ addr:1584 sz:88 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[40])
+returned 0
+Free List [ Size 5 ]: [ addr:1160 sz:164 ][ addr:1400 sz:36 ][ addr:1584 sz:88 ][ addr:1724 sz:20 ][ addr:1796 sz:204 ]
+
+Free(ptr[54])
+returned 0
+Free List [ Size 4 ]: [ addr:1160 sz:164 ][ addr:1400 sz:36 ][ addr:1584 sz:160 ][ addr:1796 sz:204 ]
+
+ptr[59] = Alloc(28) returned 1404 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1160 sz:164 ][ addr:1432 sz:4 ][ addr:1584 sz:160 ][ addr:1796 sz:204 ]
+
+ptr[60] = Alloc(80) returned 1588 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1160 sz:164 ][ addr:1432 sz:4 ][ addr:1668 sz:76 ][ addr:1796 sz:204 ]
+
+Free(ptr[52])
+returned 0
+Free List [ Size 3 ]: [ addr:1160 sz:164 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+Free(ptr[58])
+returned 0
+Free List [ Size 3 ]: [ addr:1088 sz:236 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+ptr[61] = Alloc(88) returned 1092 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1180 sz:144 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+ptr[62] = Alloc(2) returned 1184 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1188 sz:136 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+ptr[63] = Alloc(69) returned 1192 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1264 sz:60 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+Free(ptr[63])
+returned 0
+Free List [ Size 3 ]: [ addr:1188 sz:136 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+Free(ptr[62])
+returned 0
+Free List [ Size 3 ]: [ addr:1180 sz:144 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+ptr[64] = Alloc(75) returned 1184 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1260 sz:64 ][ addr:1432 sz:4 ][ addr:1668 sz:332 ]
+
+Free(ptr[60])
+returned 0
+Free List [ Size 3 ]: [ addr:1260 sz:64 ][ addr:1432 sz:4 ][ addr:1584 sz:416 ]
+
+Free(ptr[64])
+returned 0
+Free List [ Size 3 ]: [ addr:1180 sz:144 ][ addr:1432 sz:4 ][ addr:1584 sz:416 ]
+
+Free(ptr[56])
+returned 0
+Free List [ Size 3 ]: [ addr:1180 sz:220 ][ addr:1432 sz:4 ][ addr:1584 sz:416 ]
+
+Free(ptr[55])
+returned 0
+Free List [ Size 3 ]: [ addr:1180 sz:220 ][ addr:1432 sz:4 ][ addr:1504 sz:496 ]
+
+Free(ptr[48])
+returned 0
+Free List [ Size 2 ]: [ addr:1180 sz:220 ][ addr:1432 sz:568 ]
+
+ptr[65] = Alloc(34) returned 1184 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1220 sz:180 ][ addr:1432 sz:568 ]
+
+Free(ptr[61])
+returned 0
+Free List [ Size 3 ]: [ addr:1088 sz:92 ][ addr:1220 sz:180 ][ addr:1432 sz:568 ]
+
+ptr[66] = Alloc(63) returned 1092 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1156 sz:24 ][ addr:1220 sz:180 ][ addr:1432 sz:568 ]
+
+ptr[67] = Alloc(17) returned 1160 (searched 3 elements)
+Free List [ Size 2 ]: [ addr:1220 sz:180 ][ addr:1432 sz:568 ]
+
+Free(ptr[59])
+returned 0
+Free List [ Size 1 ]: [ addr:1220 sz:780 ]
+
+ptr[68] = Alloc(55) returned 1224 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1280 sz:720 ]
+
+ptr[69] = Alloc(48) returned 1284 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1332 sz:668 ]
+
+ptr[70] = Alloc(5) returned 1336 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1344 sz:656 ]
+
+ptr[71] = Alloc(53) returned 1348 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1404 sz:596 ]
+
+ptr[72] = Alloc(41) returned 1408 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1452 sz:548 ]
+
+ptr[73] = Alloc(42) returned 1456 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1500 sz:500 ]
+
+ptr[74] = Alloc(91) returned 1504 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1596 sz:404 ]
+
+ptr[75] = Alloc(85) returned 1600 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1688 sz:312 ]
+
+Free(ptr[68])
+returned 0
+Free List [ Size 2 ]: [ addr:1220 sz:60 ][ addr:1688 sz:312 ]
+
+ptr[76] = Alloc(70) returned 1692 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1220 sz:60 ][ addr:1764 sz:236 ]
+
+ptr[77] = Alloc(31) returned 1224 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:24 ][ addr:1764 sz:236 ]
+
+Free(ptr[76])
+returned 0
+Free List [ Size 2 ]: [ addr:1256 sz:24 ][ addr:1688 sz:312 ]
+
+Free(ptr[72])
+returned 0
+Free List [ Size 3 ]: [ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1688 sz:312 ]
+
+ptr[78] = Alloc(98) returned 1692 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1792 sz:208 ]
+
+Free(ptr[57])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:88 ][ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1792 sz:208 ]
+
+ptr[79] = Alloc(75) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1080 sz:8 ][ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1792 sz:208 ]
+
+ptr[80] = Alloc(1) returned 1084 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1792 sz:208 ]
+
+ptr[81] = Alloc(52) returned 1796 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1848 sz:152 ]
+
+ptr[82] = Alloc(49) returned 1852 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1904 sz:96 ]
+
+Free(ptr[78])
+returned 0
+Free List [ Size 4 ]: [ addr:1256 sz:24 ][ addr:1404 sz:48 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+ptr[83] = Alloc(37) returned 1408 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1256 sz:24 ][ addr:1448 sz:4 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+Free(ptr[69])
+returned 0
+Free List [ Size 4 ]: [ addr:1256 sz:76 ][ addr:1448 sz:4 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+Free(ptr[74])
+returned 0
+Free List [ Size 5 ]: [ addr:1256 sz:76 ][ addr:1448 sz:4 ][ addr:1500 sz:96 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+ptr[84] = Alloc(7) returned 1260 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1268 sz:64 ][ addr:1448 sz:4 ][ addr:1500 sz:96 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+Free(ptr[80])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:8 ][ addr:1268 sz:64 ][ addr:1448 sz:4 ][ addr:1500 sz:96 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+Free(ptr[73])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:8 ][ addr:1268 sz:64 ][ addr:1448 sz:148 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+Free(ptr[66])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:76 ][ addr:1268 sz:64 ][ addr:1448 sz:148 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+ptr[85] = Alloc(21) returned 1272 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:76 ][ addr:1296 sz:36 ][ addr:1448 sz:148 ][ addr:1688 sz:104 ][ addr:1904 sz:96 ]
+
+ptr[86] = Alloc(95) returned 1692 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:76 ][ addr:1296 sz:36 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+ptr[87] = Alloc(15) returned 1300 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:76 ][ addr:1316 sz:16 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+ptr[88] = Alloc(38) returned 1084 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1124 sz:32 ][ addr:1316 sz:16 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+Free(ptr[70])
+returned 0
+Free List [ Size 5 ]: [ addr:1124 sz:32 ][ addr:1316 sz:28 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+Free(ptr[88])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:76 ][ addr:1316 sz:28 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+ptr[89] = Alloc(41) returned 1084 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1128 sz:28 ][ addr:1316 sz:28 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+Free(ptr[87])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:28 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ][ addr:1904 sz:96 ]
+
+ptr[90] = Alloc(92) returned 1908 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1128 sz:28 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ]
+
+ptr[91] = Alloc(50) returned 1452 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1128 sz:28 ][ addr:1296 sz:48 ][ addr:1504 sz:92 ][ addr:1788 sz:4 ]
+
+ptr[92] = Alloc(68) returned 1508 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1128 sz:28 ][ addr:1296 sz:48 ][ addr:1576 sz:20 ][ addr:1788 sz:4 ]
+
+ptr[93] = Alloc(61) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1128 sz:28 ][ addr:1296 sz:48 ][ addr:1576 sz:20 ][ addr:1788 sz:4 ]
+
+ptr[94] = Alloc(35) returned 1300 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1128 sz:28 ][ addr:1336 sz:8 ][ addr:1576 sz:20 ][ addr:1788 sz:4 ]
+
+Free(ptr[92])
+returned 0
+Free List [ Size 4 ]: [ addr:1128 sz:28 ][ addr:1336 sz:8 ][ addr:1504 sz:92 ][ addr:1788 sz:4 ]
+
+Free(ptr[65])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:28 ][ addr:1180 sz:40 ][ addr:1336 sz:8 ][ addr:1504 sz:92 ][ addr:1788 sz:4 ]
+
+ptr[95] = Alloc(26) returned 1184 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1128 sz:28 ][ addr:1212 sz:8 ][ addr:1336 sz:8 ][ addr:1504 sz:92 ][ addr:1788 sz:4 ]
+
+Free(ptr[91])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:28 ][ addr:1212 sz:8 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1788 sz:4 ]
+
+Free(ptr[86])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:28 ][ addr:1212 sz:8 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1688 sz:104 ]
+
+Free(ptr[67])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:52 ][ addr:1212 sz:8 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1688 sz:104 ]
+
+ptr[96] = Alloc(87) returned 1692 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1128 sz:52 ][ addr:1212 sz:8 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ]
+
+ptr[97] = Alloc(23) returned 1132 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1156 sz:24 ][ addr:1212 sz:8 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ]
+
+ptr[98] = Alloc(2) returned 1216 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1156 sz:24 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ]
+
+Free(ptr[82])
+returned 0
+Free List [ Size 5 ]: [ addr:1156 sz:24 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+ptr[99] = Alloc(15) returned 1160 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1176 sz:4 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[99])
+returned 0
+Free List [ Size 5 ]: [ addr:1156 sz:24 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[97])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:52 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[89])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:100 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[95])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:132 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[98])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:140 ][ addr:1336 sz:8 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[94])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:140 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+ptr[100] = Alloc(54) returned 1084 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1140 sz:80 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1780 sz:12 ][ addr:1848 sz:56 ]
+
+Free(ptr[96])
+returned 0
+Free List [ Size 5 ]: [ addr:1140 sz:80 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1688 sz:104 ][ addr:1848 sz:56 ]
+
+ptr[101] = Alloc(80) returned 1692 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1140 sz:80 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ][ addr:1848 sz:56 ]
+
+ptr[102] = Alloc(59) returned 1144 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1204 sz:16 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ][ addr:1848 sz:56 ]
+
+Free(ptr[100])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:60 ][ addr:1204 sz:16 ][ addr:1296 sz:48 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ][ addr:1848 sz:56 ]
+
+Free(ptr[71])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:60 ][ addr:1204 sz:16 ][ addr:1296 sz:108 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ][ addr:1848 sz:56 ]
+
+ptr[103] = Alloc(51) returned 1852 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:60 ][ addr:1204 sz:16 ][ addr:1296 sz:108 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ]
+
+ptr[104] = Alloc(7) returned 1208 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:60 ][ addr:1216 sz:4 ][ addr:1296 sz:108 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ]
+
+Free(ptr[104])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:60 ][ addr:1204 sz:16 ][ addr:1296 sz:108 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ]
+
+ptr[105] = Alloc(41) returned 1084 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1128 sz:12 ][ addr:1204 sz:16 ][ addr:1296 sz:108 ][ addr:1448 sz:148 ][ addr:1772 sz:20 ]
+
+Free(ptr[75])
+returned 0
+Free List [ Size 5 ]: [ addr:1128 sz:12 ][ addr:1204 sz:16 ][ addr:1296 sz:108 ][ addr:1448 sz:240 ][ addr:1772 sz:20 ]
+
+Free(ptr[79])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:80 ][ addr:1128 sz:12 ][ addr:1204 sz:16 ][ addr:1296 sz:108 ][ addr:1448 sz:240 ][ addr:1772 sz:20 ]
+
+ptr[106] = Alloc(83) returned 1300 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:80 ][ addr:1128 sz:12 ][ addr:1204 sz:16 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:20 ]
+
+ptr[107] = Alloc(4) returned 1132 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:80 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:20 ]
+
+ptr[108] = Alloc(50) returned 1004 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1056 sz:24 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:20 ]
+
+Free(ptr[105])
+returned 0
+Free List [ Size 6 ]: [ addr:1056 sz:72 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:20 ]
+
+Free(ptr[81])
+returned 0
+Free List [ Size 6 ]: [ addr:1056 sz:72 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:76 ]
+
+Free(ptr[90])
+returned 0
+Free List [ Size 7 ]: [ addr:1056 sz:72 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:76 ][ addr:1904 sz:96 ]
+
+Free(ptr[85])
+returned 0
+Free List [ Size 8 ]: [ addr:1056 sz:72 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:28 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:76 ][ addr:1904 sz:96 ]
+
+ptr[109] = Alloc(48) returned 1060 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:28 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:76 ][ addr:1904 sz:96 ]
+
+ptr[110] = Alloc(4) returned 1208 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:28 ][ addr:1384 sz:20 ][ addr:1448 sz:240 ][ addr:1772 sz:76 ][ addr:1904 sz:96 ]
+
+Free(ptr[106])
+returned 0
+Free List [ Size 7 ]: [ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1772 sz:76 ][ addr:1904 sz:96 ]
+
+ptr[111] = Alloc(55) returned 1776 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1832 sz:16 ][ addr:1904 sz:96 ]
+
+ptr[112] = Alloc(39) returned 1908 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1832 sz:16 ][ addr:1948 sz:52 ]
+
+Free(ptr[103])
+returned 0
+Free List [ Size 7 ]: [ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1832 sz:72 ][ addr:1948 sz:52 ]
+
+Free(ptr[108])
+returned 0
+Free List [ Size 8 ]: [ addr:1000 sz:56 ][ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1832 sz:72 ][ addr:1948 sz:52 ]
+
+ptr[113] = Alloc(64) returned 1836 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1000 sz:56 ][ addr:1108 sz:20 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1900 sz:4 ][ addr:1948 sz:52 ]
+
+ptr[114] = Alloc(13) returned 1112 (searched 8 elements)
+Free List [ Size 7 ]: [ addr:1000 sz:56 ][ addr:1136 sz:4 ][ addr:1212 sz:8 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1900 sz:4 ][ addr:1948 sz:52 ]
+
+Free(ptr[110])
+returned 0
+Free List [ Size 7 ]: [ addr:1000 sz:56 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:136 ][ addr:1448 sz:240 ][ addr:1900 sz:4 ][ addr:1948 sz:52 ]
+
+Free(ptr[83])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:56 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1900 sz:4 ][ addr:1948 sz:52 ]
+
+Free(ptr[112])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:56 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1900 sz:100 ]
+
+Free(ptr[113])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:56 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1832 sz:168 ]
+
+Free(ptr[111])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:56 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1772 sz:228 ]
+
+Free(ptr[109])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:108 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1772 sz:228 ]
+
+ptr[115] = Alloc(79) returned 1004 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1084 sz:24 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1772 sz:228 ]
+
+ptr[116] = Alloc(76) returned 1776 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1084 sz:24 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1852 sz:148 ]
+
+ptr[117] = Alloc(79) returned 1856 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1084 sz:24 ][ addr:1136 sz:4 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+ptr[118] = Alloc(5) returned 1208 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1084 sz:24 ][ addr:1136 sz:4 ][ addr:1216 sz:4 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+Free(ptr[107])
+returned 0
+Free List [ Size 5 ]: [ addr:1084 sz:24 ][ addr:1128 sz:12 ][ addr:1216 sz:4 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+Free(ptr[118])
+returned 0
+Free List [ Size 5 ]: [ addr:1084 sz:24 ][ addr:1128 sz:12 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+Free(ptr[114])
+returned 0
+Free List [ Size 4 ]: [ addr:1084 sz:56 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+ptr[119] = Alloc(10) returned 1208 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1084 sz:56 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+Free(ptr[119])
+returned 0
+Free List [ Size 4 ]: [ addr:1084 sz:56 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+Free(ptr[115])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1936 sz:64 ]
+
+ptr[120] = Alloc(31) returned 1940 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1972 sz:28 ]
+
+ptr[121] = Alloc(43) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1048 sz:92 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1972 sz:28 ]
+
+Free(ptr[121])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:16 ][ addr:1268 sz:420 ][ addr:1972 sz:28 ]
+
+Free(ptr[101])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:16 ][ addr:1268 sz:504 ][ addr:1972 sz:28 ]
+
+ptr[122] = Alloc(78) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1084 sz:56 ][ addr:1204 sz:16 ][ addr:1268 sz:504 ][ addr:1972 sz:28 ]
+
+Free(ptr[77])
+returned 0
+Free List [ Size 4 ]: [ addr:1084 sz:56 ][ addr:1204 sz:52 ][ addr:1268 sz:504 ][ addr:1972 sz:28 ]
+
+ptr[123] = Alloc(69) returned 1272 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1084 sz:56 ][ addr:1204 sz:52 ][ addr:1344 sz:428 ][ addr:1972 sz:28 ]
+
+ptr[124] = Alloc(92) returned 1348 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1084 sz:56 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1972 sz:28 ]
+
+Free(ptr[122])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1972 sz:28 ]
+
+ptr[125] = Alloc(8) returned 1976 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:16 ]
+
+ptr[126] = Alloc(3) returned 1988 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1992 sz:8 ]
+
+ptr[127] = Alloc(1) returned 1996 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:140 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ]
+
+Free(ptr[126])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:140 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:8 ]
+
+ptr[128] = Alloc(90) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1096 sz:44 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:8 ]
+
+ptr[129] = Alloc(21) returned 1100 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1124 sz:16 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:8 ]
+
+Free(ptr[129])
+returned 0
+Free List [ Size 4 ]: [ addr:1096 sz:44 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:8 ]
+
+ptr[130] = Alloc(1) returned 1988 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1096 sz:44 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ]
+
+ptr[131] = Alloc(3) returned 1100 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1104 sz:36 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ]
+
+Free(ptr[130])
+returned 0
+Free List [ Size 4 ]: [ addr:1104 sz:36 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:8 ]
+
+ptr[132] = Alloc(12) returned 1108 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1120 sz:20 ][ addr:1204 sz:52 ][ addr:1440 sz:332 ][ addr:1984 sz:8 ]
+
+ptr[133] = Alloc(96) returned 1444 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1120 sz:20 ][ addr:1204 sz:52 ][ addr:1540 sz:232 ][ addr:1984 sz:8 ]
+
+ptr[134] = Alloc(97) returned 1544 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1120 sz:20 ][ addr:1204 sz:52 ][ addr:1644 sz:128 ][ addr:1984 sz:8 ]
+
+ptr[135] = Alloc(48) returned 1208 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1120 sz:20 ][ addr:1644 sz:128 ][ addr:1984 sz:8 ]
+
+ptr[136] = Alloc(94) returned 1648 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1120 sz:20 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+Free(ptr[131])
+returned 0
+Free List [ Size 4 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+ptr[137] = Alloc(100) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+ptr[138] = Alloc(59) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+ptr[139] = Alloc(90) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+Free(ptr[134])
+returned 0
+Free List [ Size 5 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1540 sz:104 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+ptr[140] = Alloc(25) returned 1544 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1572 sz:72 ][ addr:1744 sz:28 ][ addr:1984 sz:8 ]
+
+Free(ptr[120])
+returned 0
+Free List [ Size 6 ]: [ addr:1096 sz:8 ][ addr:1120 sz:20 ][ addr:1572 sz:72 ][ addr:1744 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[141] = Alloc(5) returned 1124 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1096 sz:8 ][ addr:1132 sz:8 ][ addr:1572 sz:72 ][ addr:1744 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[142] = Alloc(3) returned 1100 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1572 sz:72 ][ addr:1744 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[143] = Alloc(8) returned 1748 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1572 sz:72 ][ addr:1756 sz:16 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[144] = Alloc(56) returned 1576 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1756 sz:16 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+Free(ptr[116])
+returned 0
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1756 sz:96 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[145] = Alloc(64) returned 1760 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1824 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[146] = Alloc(45) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1824 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[147] = Alloc(95) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1824 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[148] = Alloc(41) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1824 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[149] = Alloc(73) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1824 sz:28 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[150] = Alloc(21) returned 1828 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[151] = Alloc(48) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+Free(ptr[143])
+returned 0
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[152] = Alloc(56) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+Free(ptr[142])
+returned 0
+Free List [ Size 6 ]: [ addr:1096 sz:8 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[153] = Alloc(40) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1096 sz:8 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+Free(ptr[128])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:104 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+ptr[154] = Alloc(46) returned 1004 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1052 sz:52 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:36 ][ addr:1984 sz:8 ]
+
+Free(ptr[117])
+returned 0
+Free List [ Size 6 ]: [ addr:1052 sz:52 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1852 sz:120 ][ addr:1984 sz:8 ]
+
+ptr[155] = Alloc(64) returned 1856 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1052 sz:52 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+ptr[156] = Alloc(21) returned 1056 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+ptr[157] = Alloc(70) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+Free(ptr[84])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+ptr[158] = Alloc(77) returned 3 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+Free(ptr[140])
+returned 0
+Free List [ Size 8 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+ptr[159] = Alloc(71) returned 3 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+ptr[160] = Alloc(68) returned 3 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:52 ][ addr:1984 sz:8 ]
+
+Free(ptr[125])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:24 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[132])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:40 ][ addr:1132 sz:8 ][ addr:1256 sz:12 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[123])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:40 ][ addr:1132 sz:8 ][ addr:1256 sz:88 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[102])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:40 ][ addr:1132 sz:72 ][ addr:1256 sz:88 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+ptr[161] = Alloc(53) returned 1136 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1080 sz:40 ][ addr:1192 sz:12 ][ addr:1256 sz:88 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[141])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:52 ][ addr:1192 sz:12 ][ addr:1256 sz:88 ][ addr:1540 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+ptr[162] = Alloc(26) returned 1544 (searched 7 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:52 ][ addr:1192 sz:12 ][ addr:1256 sz:88 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+ptr[163] = Alloc(76) returned 1260 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:52 ][ addr:1192 sz:12 ][ addr:1336 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[154])
+returned 0
+Free List [ Size 7 ]: [ addr:1000 sz:52 ][ addr:1080 sz:52 ][ addr:1192 sz:12 ][ addr:1336 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+ptr[164] = Alloc(80) returned 3 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1000 sz:52 ][ addr:1080 sz:52 ][ addr:1192 sz:12 ][ addr:1336 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+ptr[165] = Alloc(34) returned 1004 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1040 sz:12 ][ addr:1080 sz:52 ][ addr:1192 sz:12 ][ addr:1336 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[135])
+returned 0
+Free List [ Size 7 ]: [ addr:1040 sz:12 ][ addr:1080 sz:52 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[133])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:12 ][ addr:1080 sz:52 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1440 sz:100 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+ptr[166] = Alloc(29) returned 1084 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:12 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1440 sz:100 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[156])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1440 sz:100 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1920 sz:72 ]
+
+Free(ptr[155])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1440 sz:100 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1852 sz:140 ]
+
+ptr[167] = Alloc(64) returned 1444 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1852 sz:140 ]
+
+ptr[168] = Alloc(78) returned 1856 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1632 sz:12 ][ addr:1744 sz:12 ][ addr:1936 sz:56 ]
+
+Free(ptr[144])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1572 sz:72 ][ addr:1744 sz:12 ][ addr:1936 sz:56 ]
+
+ptr[169] = Alloc(63) returned 1576 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1936 sz:56 ]
+
+ptr[170] = Alloc(70) returned 3 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1936 sz:56 ]
+
+ptr[171] = Alloc(60) returned 1196 (searched 8 elements)
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1936 sz:56 ]
+
+ptr[172] = Alloc(67) returned 3 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1936 sz:56 ]
+
+ptr[173] = Alloc(48) returned 1940 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1988 sz:4 ]
+
+ptr[174] = Alloc(48) returned 3 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1988 sz:4 ]
+
+Free(ptr[150])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1336 sz:8 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1824 sz:28 ][ addr:1988 sz:4 ]
+
+Free(ptr[124])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1336 sz:104 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1824 sz:28 ][ addr:1988 sz:4 ]
+
+ptr[175] = Alloc(75) returned 1340 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1824 sz:28 ][ addr:1988 sz:4 ]
+
+ptr[176] = Alloc(63) returned 3 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1824 sz:28 ][ addr:1988 sz:4 ]
+
+ptr[177] = Alloc(48) returned 3 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1824 sz:28 ][ addr:1988 sz:4 ]
+
+Free(ptr[127])
+returned 0
+Free List [ Size 8 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1640 sz:4 ][ addr:1744 sz:12 ][ addr:1824 sz:28 ][ addr:1988 sz:12 ]
+
+Free(ptr[136])
+returned 0
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1640 sz:116 ][ addr:1824 sz:28 ][ addr:1988 sz:12 ]
+
+Free(ptr[169])
+returned 0
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1572 sz:184 ][ addr:1824 sz:28 ][ addr:1988 sz:12 ]
+
+Free(ptr[168])
+returned 0
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1572 sz:184 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+ptr[178] = Alloc(5) returned 1992 (searched 7 elements)
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1572 sz:184 ][ addr:1824 sz:112 ]
+
+Free(ptr[178])
+returned 0
+Free List [ Size 7 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:24 ][ addr:1508 sz:32 ][ addr:1572 sz:184 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+Free(ptr[167])
+returned 0
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:124 ][ addr:1572 sz:184 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+Free(ptr[162])
+returned 0
+Free List [ Size 5 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1416 sz:340 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+Free(ptr[163])
+returned 0
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1256 sz:80 ][ addr:1416 sz:340 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+ptr[179] = Alloc(47) returned 1260 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1308 sz:28 ][ addr:1416 sz:340 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+ptr[180] = Alloc(17) returned 1312 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1416 sz:340 ][ addr:1824 sz:112 ][ addr:1988 sz:12 ]
+
+ptr[181] = Alloc(90) returned 1828 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1416 sz:340 ][ addr:1920 sz:16 ][ addr:1988 sz:12 ]
+
+ptr[182] = Alloc(45) returned 1420 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1468 sz:288 ][ addr:1920 sz:16 ][ addr:1988 sz:12 ]
+
+Free(ptr[173])
+returned 0
+Free List [ Size 5 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1468 sz:288 ][ addr:1920 sz:80 ]
+
+ptr[183] = Alloc(92) returned 1472 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1564 sz:192 ][ addr:1920 sz:80 ]
+
+ptr[184] = Alloc(79) returned 1568 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1648 sz:108 ][ addr:1920 sz:80 ]
+
+ptr[185] = Alloc(81) returned 1652 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1040 sz:40 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1736 sz:20 ][ addr:1920 sz:80 ]
+
+ptr[186] = Alloc(23) returned 1044 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1736 sz:20 ][ addr:1920 sz:80 ]
+
+ptr[187] = Alloc(95) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1736 sz:20 ][ addr:1920 sz:80 ]
+
+Free(ptr[145])
+returned 0
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1736 sz:88 ][ addr:1920 sz:80 ]
+
+ptr[188] = Alloc(24) returned 1924 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1736 sz:88 ][ addr:1948 sz:52 ]
+
+ptr[189] = Alloc(19) returned 1952 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1736 sz:88 ][ addr:1972 sz:28 ]
+
+ptr[190] = Alloc(64) returned 1740 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+ptr[191] = Alloc(62) returned 3 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+Free(ptr[185])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:4 ][ addr:1648 sz:88 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+Free(ptr[175])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1332 sz:84 ][ addr:1648 sz:88 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+Free(ptr[179])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1256 sz:52 ][ addr:1332 sz:84 ][ addr:1648 sz:88 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+ptr[192] = Alloc(64) returned 1336 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1256 sz:52 ][ addr:1400 sz:16 ][ addr:1648 sz:88 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+Free(ptr[192])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1256 sz:52 ][ addr:1332 sz:84 ][ addr:1648 sz:88 ][ addr:1804 sz:20 ][ addr:1972 sz:28 ]
+
+Free(ptr[190])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1256 sz:52 ][ addr:1332 sz:84 ][ addr:1648 sz:176 ][ addr:1972 sz:28 ]
+
+Free(ptr[182])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1256 sz:52 ][ addr:1332 sz:136 ][ addr:1648 sz:176 ][ addr:1972 sz:28 ]
+
+ptr[193] = Alloc(71) returned 1336 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1256 sz:52 ][ addr:1408 sz:60 ][ addr:1648 sz:176 ][ addr:1972 sz:28 ]
+
+ptr[194] = Alloc(27) returned 1260 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1408 sz:60 ][ addr:1648 sz:176 ][ addr:1972 sz:28 ]
+
+ptr[195] = Alloc(17) returned 1976 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1408 sz:60 ][ addr:1648 sz:176 ][ addr:1996 sz:4 ]
+
+ptr[196] = Alloc(66) returned 1652 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1408 sz:60 ][ addr:1720 sz:104 ][ addr:1996 sz:4 ]
+
+ptr[197] = Alloc(79) returned 1724 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1408 sz:60 ][ addr:1804 sz:20 ][ addr:1996 sz:4 ]
+
+Free(ptr[197])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1408 sz:60 ][ addr:1720 sz:104 ][ addr:1996 sz:4 ]
+
+ptr[198] = Alloc(93) returned 1724 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1408 sz:60 ][ addr:1820 sz:4 ][ addr:1996 sz:4 ]
+
+ptr[199] = Alloc(34) returned 1412 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1820 sz:4 ][ addr:1996 sz:4 ]
+
+ptr[200] = Alloc(89) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1820 sz:4 ][ addr:1996 sz:4 ]
+
+Free(ptr[181])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1820 sz:100 ][ addr:1996 sz:4 ]
+
+ptr[201] = Alloc(33) returned 1824 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1860 sz:60 ][ addr:1996 sz:4 ]
+
+ptr[202] = Alloc(5) returned 1072 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1860 sz:60 ][ addr:1996 sz:4 ]
+
+ptr[203] = Alloc(21) returned 1864 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1116 sz:16 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[171])
+returned 0
+Free List [ Size 6 ]: [ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[204] = Alloc(68) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[184])
+returned 0
+Free List [ Size 7 ]: [ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1288 sz:20 ][ addr:1448 sz:20 ][ addr:1564 sz:84 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[183])
+returned 0
+Free List [ Size 6 ]: [ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1288 sz:20 ][ addr:1448 sz:200 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[205] = Alloc(72) returned 1452 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1288 sz:20 ][ addr:1524 sz:124 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[206] = Alloc(94) returned 1528 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1116 sz:16 ][ addr:1192 sz:64 ][ addr:1288 sz:20 ][ addr:1624 sz:24 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[207] = Alloc(47) returned 1196 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1116 sz:16 ][ addr:1244 sz:12 ][ addr:1288 sz:20 ][ addr:1624 sz:24 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[161])
+returned 0
+Free List [ Size 6 ]: [ addr:1116 sz:76 ][ addr:1244 sz:12 ][ addr:1288 sz:20 ][ addr:1624 sz:24 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[207])
+returned 0
+Free List [ Size 5 ]: [ addr:1116 sz:140 ][ addr:1288 sz:20 ][ addr:1624 sz:24 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[208] = Alloc(12) returned 1292 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1116 sz:140 ][ addr:1304 sz:4 ][ addr:1624 sz:24 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[209] = Alloc(10) returned 1628 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1116 sz:140 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[194])
+returned 0
+Free List [ Size 5 ]: [ addr:1116 sz:172 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[195])
+returned 0
+Free List [ Size 5 ]: [ addr:1116 sz:172 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1888 sz:32 ][ addr:1972 sz:28 ]
+
+ptr[210] = Alloc(43) returned 1120 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1888 sz:32 ][ addr:1972 sz:28 ]
+
+Free(ptr[206])
+returned 0
+Free List [ Size 6 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1524 sz:100 ][ addr:1640 sz:8 ][ addr:1888 sz:32 ][ addr:1972 sz:28 ]
+
+ptr[211] = Alloc(19) returned 1976 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1524 sz:100 ][ addr:1640 sz:8 ][ addr:1888 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[212] = Alloc(13) returned 1892 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1524 sz:100 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1996 sz:4 ]
+
+Free(ptr[211])
+returned 0
+Free List [ Size 6 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1524 sz:100 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1972 sz:28 ]
+
+ptr[213] = Alloc(44) returned 1528 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1572 sz:52 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1972 sz:28 ]
+
+Free(ptr[189])
+returned 0
+Free List [ Size 6 ]: [ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1572 sz:52 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+Free(ptr[186])
+returned 0
+Free List [ Size 7 ]: [ addr:1040 sz:28 ][ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1572 sz:52 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+ptr[214] = Alloc(45) returned 1576 (searched 7 elements)
+Free List [ Size 6 ]: [ addr:1040 sz:28 ][ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+Free(ptr[202])
+returned 0
+Free List [ Size 6 ]: [ addr:1040 sz:40 ][ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+ptr[215] = Alloc(24) returned 1044 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1164 sz:124 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+ptr[216] = Alloc(79) returned 1168 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1248 sz:40 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+ptr[217] = Alloc(74) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1248 sz:40 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+ptr[218] = Alloc(29) returned 1252 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:12 ][ addr:1284 sz:4 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+Free(ptr[210])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+Free(ptr[203])
+returned 0
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:4 ][ addr:1640 sz:8 ][ addr:1860 sz:28 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+Free(ptr[180])
+returned 0
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1640 sz:8 ][ addr:1860 sz:28 ][ addr:1908 sz:12 ][ addr:1948 sz:52 ]
+
+Free(ptr[188])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1640 sz:8 ][ addr:1860 sz:28 ][ addr:1908 sz:92 ]
+
+Free(ptr[199])
+returned 0
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1640 sz:8 ][ addr:1860 sz:28 ][ addr:1908 sz:92 ]
+
+Free(ptr[213])
+returned 0
+Free List [ Size 9 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:48 ][ addr:1640 sz:8 ][ addr:1860 sz:28 ][ addr:1908 sz:92 ]
+
+Free(ptr[196])
+returned 0
+Free List [ Size 9 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:48 ][ addr:1640 sz:80 ][ addr:1860 sz:28 ][ addr:1908 sz:92 ]
+
+Free(ptr[198])
+returned 0
+Free List [ Size 9 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:48 ][ addr:1640 sz:180 ][ addr:1860 sz:28 ][ addr:1908 sz:92 ]
+
+Free(ptr[214])
+returned 0
+Free List [ Size 9 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1640 sz:180 ][ addr:1860 sz:28 ][ addr:1908 sz:92 ]
+
+ptr[219] = Alloc(63) returned 1912 (searched 9 elements)
+Free List [ Size 9 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1640 sz:180 ][ addr:1860 sz:28 ][ addr:1976 sz:24 ]
+
+ptr[220] = Alloc(18) returned 1980 (searched 9 elements)
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1640 sz:180 ][ addr:1860 sz:28 ]
+
+Free(ptr[212])
+returned 0
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1640 sz:180 ][ addr:1860 sz:48 ]
+
+ptr[221] = Alloc(59) returned 1528 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1304 sz:28 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1640 sz:180 ][ addr:1860 sz:48 ]
+
+ptr[222] = Alloc(13) returned 1308 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1640 sz:180 ][ addr:1860 sz:48 ]
+
+ptr[223] = Alloc(98) returned 1644 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1068 sz:12 ][ addr:1116 sz:48 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1744 sz:76 ][ addr:1860 sz:48 ]
+
+Free(ptr[166])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:96 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1744 sz:76 ][ addr:1860 sz:48 ]
+
+Free(ptr[220])
+returned 0
+Free List [ Size 8 ]: [ addr:1068 sz:96 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1744 sz:76 ][ addr:1860 sz:48 ][ addr:1976 sz:24 ]
+
+Free(ptr[216])
+returned 0
+Free List [ Size 8 ]: [ addr:1068 sz:180 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1744 sz:76 ][ addr:1860 sz:48 ][ addr:1976 sz:24 ]
+
+Free(ptr[201])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:180 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1588 sz:36 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+Free(ptr[221])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:180 ][ addr:1284 sz:4 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+Free(ptr[208])
+returned 0
+Free List [ Size 7 ]: [ addr:1068 sz:180 ][ addr:1284 sz:20 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+Free(ptr[218])
+returned 0
+Free List [ Size 6 ]: [ addr:1068 sz:236 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+Free(ptr[165])
+returned 0
+Free List [ Size 7 ]: [ addr:1000 sz:40 ][ addr:1068 sz:236 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+Free(ptr[215])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1524 sz:100 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+ptr[224] = Alloc(46) returned 1528 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1576 sz:48 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+ptr[225] = Alloc(23) returned 1412 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1436 sz:12 ][ addr:1576 sz:48 ][ addr:1744 sz:164 ][ addr:1976 sz:24 ]
+
+Free(ptr[223])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1436 sz:12 ][ addr:1576 sz:48 ][ addr:1640 sz:268 ][ addr:1976 sz:24 ]
+
+ptr[226] = Alloc(96) returned 1644 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1436 sz:12 ][ addr:1576 sz:48 ][ addr:1740 sz:168 ][ addr:1976 sz:24 ]
+
+ptr[227] = Alloc(32) returned 1580 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1436 sz:12 ][ addr:1612 sz:12 ][ addr:1740 sz:168 ][ addr:1976 sz:24 ]
+
+Free(ptr[209])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1436 sz:12 ][ addr:1612 sz:28 ][ addr:1740 sz:168 ][ addr:1976 sz:24 ]
+
+Free(ptr[225])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1612 sz:28 ][ addr:1740 sz:168 ][ addr:1976 sz:24 ]
+
+Free(ptr[226])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1612 sz:296 ][ addr:1976 sz:24 ]
+
+ptr[228] = Alloc(6) returned 1980 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1612 sz:296 ][ addr:1988 sz:12 ]
+
+ptr[229] = Alloc(73) returned 1616 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1692 sz:216 ][ addr:1988 sz:12 ]
+
+Free(ptr[219])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1692 sz:284 ][ addr:1988 sz:12 ]
+
+ptr[230] = Alloc(73) returned 1696 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:304 ][ addr:1324 sz:8 ][ addr:1408 sz:40 ][ addr:1772 sz:204 ][ addr:1988 sz:12 ]
+
+Free(ptr[222])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1408 sz:40 ][ addr:1772 sz:204 ][ addr:1988 sz:12 ]
+
+Free(ptr[224])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1408 sz:40 ][ addr:1524 sz:52 ][ addr:1772 sz:204 ][ addr:1988 sz:12 ]
+
+ptr[231] = Alloc(54) returned 1776 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1408 sz:40 ][ addr:1524 sz:52 ][ addr:1832 sz:144 ][ addr:1988 sz:12 ]
+
+Free(ptr[205])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1408 sz:168 ][ addr:1832 sz:144 ][ addr:1988 sz:12 ]
+
+ptr[232] = Alloc(63) returned 1836 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1408 sz:168 ][ addr:1900 sz:76 ][ addr:1988 sz:12 ]
+
+ptr[233] = Alloc(5) returned 1992 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1408 sz:168 ][ addr:1900 sz:76 ]
+
+ptr[234] = Alloc(66) returned 1904 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1408 sz:168 ][ addr:1972 sz:4 ]
+
+ptr[235] = Alloc(7) returned 1412 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1420 sz:156 ][ addr:1972 sz:4 ]
+
+Free(ptr[230])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1420 sz:156 ][ addr:1692 sz:80 ][ addr:1972 sz:4 ]
+
+Free(ptr[227])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1420 sz:192 ][ addr:1692 sz:80 ][ addr:1972 sz:4 ]
+
+ptr[236] = Alloc(36) returned 1696 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1420 sz:192 ][ addr:1732 sz:40 ][ addr:1972 sz:4 ]
+
+ptr[237] = Alloc(33) returned 1736 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1420 sz:192 ][ addr:1972 sz:4 ]
+
+Free(ptr[235])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1408 sz:204 ][ addr:1972 sz:4 ]
+
+ptr[238] = Alloc(41) returned 1412 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1456 sz:156 ][ addr:1972 sz:4 ]
+
+ptr[239] = Alloc(54) returned 1460 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:332 ][ addr:1516 sz:96 ][ addr:1972 sz:4 ]
+
+Free(ptr[236])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1516 sz:96 ][ addr:1692 sz:40 ][ addr:1972 sz:4 ]
+
+ptr[240] = Alloc(5) returned 1696 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1516 sz:96 ][ addr:1704 sz:28 ][ addr:1972 sz:4 ]
+
+Free(ptr[232])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1516 sz:96 ][ addr:1704 sz:28 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+ptr[241] = Alloc(1) returned 1708 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1516 sz:96 ][ addr:1712 sz:20 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+ptr[242] = Alloc(87) returned 1520 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1608 sz:4 ][ addr:1712 sz:20 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+Free(ptr[239])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:332 ][ addr:1456 sz:60 ][ addr:1608 sz:4 ][ addr:1712 sz:20 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+ptr[243] = Alloc(34) returned 1460 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:332 ][ addr:1496 sz:20 ][ addr:1608 sz:4 ][ addr:1712 sz:20 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+Free(ptr[241])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:332 ][ addr:1496 sz:20 ][ addr:1608 sz:4 ][ addr:1704 sz:28 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+ptr[244] = Alloc(3) returned 1500 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1000 sz:332 ][ addr:1504 sz:12 ][ addr:1608 sz:4 ][ addr:1704 sz:28 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+Free(ptr[229])
+returned 0
+Free List [ Size 6 ]: [ addr:1000 sz:332 ][ addr:1504 sz:12 ][ addr:1608 sz:84 ][ addr:1704 sz:28 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+Free(ptr[240])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1504 sz:12 ][ addr:1608 sz:124 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+ptr[245] = Alloc(8) returned 1508 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1608 sz:124 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+Free(ptr[238])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:332 ][ addr:1408 sz:48 ][ addr:1608 sz:124 ][ addr:1832 sz:68 ][ addr:1972 sz:4 ]
+
+Free(ptr[234])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1408 sz:48 ][ addr:1608 sz:124 ][ addr:1832 sz:144 ]
+
+ptr[246] = Alloc(61) returned 1612 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1408 sz:48 ][ addr:1676 sz:56 ][ addr:1832 sz:144 ]
+
+ptr[247] = Alloc(81) returned 1836 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1000 sz:332 ][ addr:1408 sz:48 ][ addr:1676 sz:56 ][ addr:1920 sz:56 ]
+
+Free(ptr[193])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:456 ][ addr:1676 sz:56 ][ addr:1920 sz:56 ]
+
+Free(ptr[228])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:456 ][ addr:1676 sz:56 ][ addr:1920 sz:68 ]
+
+ptr[248] = Alloc(30) returned 1680 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:456 ][ addr:1712 sz:20 ][ addr:1920 sz:68 ]
+
+ptr[249] = Alloc(24) returned 1924 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:456 ][ addr:1712 sz:20 ][ addr:1948 sz:40 ]
+
+ptr[250] = Alloc(74) returned 1004 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1080 sz:376 ][ addr:1712 sz:20 ][ addr:1948 sz:40 ]
+
+ptr[251] = Alloc(27) returned 1952 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1080 sz:376 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[252] = Alloc(40) returned 1084 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1124 sz:332 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[253] = Alloc(91) returned 1128 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1220 sz:236 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[253])
+returned 0
+Free List [ Size 3 ]: [ addr:1124 sz:332 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[246])
+returned 0
+Free List [ Size 4 ]: [ addr:1124 sz:332 ][ addr:1608 sz:68 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[254] = Alloc(69) returned 1128 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1200 sz:256 ][ addr:1608 sz:68 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[255] = Alloc(73) returned 1204 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1280 sz:176 ][ addr:1608 sz:68 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[256] = Alloc(50) returned 1612 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1280 sz:176 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[257] = Alloc(74) returned 1284 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1360 sz:96 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[258] = Alloc(69) returned 1364 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1436 sz:20 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[254])
+returned 0
+Free List [ Size 5 ]: [ addr:1124 sz:76 ][ addr:1436 sz:20 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[259] = Alloc(69) returned 1128 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1436 sz:20 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[260] = Alloc(53) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1436 sz:20 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[261] = Alloc(98) returned 3 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1436 sz:20 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[242])
+returned 0
+Free List [ Size 5 ]: [ addr:1436 sz:20 ][ addr:1516 sz:92 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[245])
+returned 0
+Free List [ Size 5 ]: [ addr:1436 sz:20 ][ addr:1504 sz:104 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[258])
+returned 0
+Free List [ Size 5 ]: [ addr:1360 sz:96 ][ addr:1504 sz:104 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[252])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1360 sz:96 ][ addr:1504 sz:104 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[244])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1360 sz:96 ][ addr:1496 sz:112 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[257])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1280 sz:176 ][ addr:1496 sz:112 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[262] = Alloc(75) returned 1500 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1280 sz:176 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[263] = Alloc(82) returned 1284 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1368 sz:88 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[263])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1280 sz:176 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[264] = Alloc(63) returned 1284 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1348 sz:108 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[265] = Alloc(79) returned 1352 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1432 sz:24 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+Free(ptr[265])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1348 sz:108 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1712 sz:20 ][ addr:1980 sz:8 ]
+
+ptr[266] = Alloc(15) returned 1716 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:44 ][ addr:1348 sz:108 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1980 sz:8 ]
+
+ptr[267] = Alloc(13) returned 1580 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:44 ][ addr:1348 sz:108 ][ addr:1596 sz:12 ][ addr:1664 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[267])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:44 ][ addr:1348 sz:108 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1980 sz:8 ]
+
+ptr[268] = Alloc(95) returned 1352 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:44 ][ addr:1448 sz:8 ][ addr:1576 sz:32 ][ addr:1664 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[262])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:44 ][ addr:1448 sz:8 ][ addr:1496 sz:112 ][ addr:1664 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[237])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1448 sz:8 ][ addr:1496 sz:112 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1980 sz:8 ]
+
+Free(ptr[249])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1448 sz:8 ][ addr:1496 sz:112 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1920 sz:28 ][ addr:1980 sz:8 ]
+
+Free(ptr[243])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1448 sz:160 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1920 sz:28 ][ addr:1980 sz:8 ]
+
+ptr[269] = Alloc(66) returned 1452 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1920 sz:28 ][ addr:1980 sz:8 ]
+
+ptr[270] = Alloc(12) returned 1924 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[268])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1348 sz:100 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[264])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1280 sz:168 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1732 sz:40 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+ptr[271] = Alloc(29) returned 1736 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1280 sz:168 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1768 sz:4 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+ptr[272] = Alloc(100) returned 1284 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1384 sz:64 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1768 sz:4 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[272])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1280 sz:168 ][ addr:1520 sz:88 ][ addr:1664 sz:12 ][ addr:1768 sz:4 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[256])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1280 sz:168 ][ addr:1520 sz:156 ][ addr:1768 sz:4 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[247])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1280 sz:168 ][ addr:1520 sz:156 ][ addr:1768 sz:4 ][ addr:1832 sz:88 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[269])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1280 sz:396 ][ addr:1768 sz:4 ][ addr:1832 sz:88 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[266])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1280 sz:396 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1832 sz:88 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+ptr[273] = Alloc(67) returned 1836 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1280 sz:396 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1904 sz:16 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[255])
+returned 0
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1200 sz:476 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1904 sz:16 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+ptr[274] = Alloc(95) returned 1204 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1080 sz:44 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1904 sz:16 ][ addr:1936 sz:12 ][ addr:1980 sz:8 ]
+
+Free(ptr[251])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1904 sz:16 ][ addr:1936 sz:52 ]
+
+Free(ptr[273])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1832 sz:88 ][ addr:1936 sz:52 ]
+
+ptr[275] = Alloc(2) returned 1716 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1300 sz:376 ][ addr:1720 sz:12 ][ addr:1768 sz:4 ][ addr:1832 sz:88 ][ addr:1936 sz:52 ]
+
+Free(ptr[275])
+returned 0
+Free List [ Size 6 ]: [ addr:1080 sz:44 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1832 sz:88 ][ addr:1936 sz:52 ]
+
+Free(ptr[270])
+returned 0
+Free List [ Size 5 ]: [ addr:1080 sz:44 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1832 sz:156 ]
+
+Free(ptr[250])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:124 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1832 sz:156 ]
+
+Free(ptr[233])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:124 ][ addr:1300 sz:376 ][ addr:1712 sz:20 ][ addr:1768 sz:4 ][ addr:1832 sz:168 ]
+
+Free(ptr[248])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:124 ][ addr:1300 sz:432 ][ addr:1768 sz:4 ][ addr:1832 sz:168 ]
+
+Free(ptr[274])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:124 ][ addr:1200 sz:532 ][ addr:1768 sz:4 ][ addr:1832 sz:168 ]
+
+ptr[276] = Alloc(45) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1052 sz:72 ][ addr:1200 sz:532 ][ addr:1768 sz:4 ][ addr:1832 sz:168 ]
+
+Free(ptr[259])
+returned 0
+Free List [ Size 3 ]: [ addr:1052 sz:680 ][ addr:1768 sz:4 ][ addr:1832 sz:168 ]
+
+Free(ptr[276])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:732 ][ addr:1768 sz:4 ][ addr:1832 sz:168 ]
+
+Free(ptr[271])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:772 ][ addr:1832 sz:168 ]
+
+ptr[277] = Alloc(93) returned 1836 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:772 ][ addr:1932 sz:68 ]
+
+Free(ptr[277])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:772 ][ addr:1832 sz:168 ]
+
+Free(ptr[231])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[278] = Alloc(4) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1008 sz:992 ]
+
+ptr[279] = Alloc(26) returned 1012 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1040 sz:960 ]
+
+Free(ptr[278])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:8 ][ addr:1040 sz:960 ]
+
+Free(ptr[279])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[280] = Alloc(89) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1096 sz:904 ]
+
+ptr[281] = Alloc(47) returned 1100 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1148 sz:852 ]
+
+Free(ptr[280])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:96 ][ addr:1148 sz:852 ]
+
+Free(ptr[281])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[282] = Alloc(48) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1052 sz:948 ]
+
+Free(ptr[282])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[283] = Alloc(1) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1008 sz:992 ]
+
+ptr[284] = Alloc(12) returned 1012 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1024 sz:976 ]
+
+Free(ptr[283])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:8 ][ addr:1024 sz:976 ]
+
+Free(ptr[284])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[285] = Alloc(91) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1096 sz:904 ]
+
+Free(ptr[285])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[286] = Alloc(68) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1072 sz:928 ]
+
+Free(ptr[286])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[287] = Alloc(6) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1012 sz:988 ]
+
+ptr[288] = Alloc(14) returned 1016 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1032 sz:968 ]
+
+ptr[289] = Alloc(65) returned 1036 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1104 sz:896 ]
+
+Free(ptr[287])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:12 ][ addr:1104 sz:896 ]
+
+Free(ptr[288])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:32 ][ addr:1104 sz:896 ]
+
+Free(ptr[289])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[290] = Alloc(59) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1064 sz:936 ]
+
+ptr[291] = Alloc(56) returned 1068 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1124 sz:876 ]
+
+Free(ptr[290])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:64 ][ addr:1124 sz:876 ]
+
+ptr[292] = Alloc(71) returned 1128 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:64 ][ addr:1200 sz:800 ]
+
+ptr[293] = Alloc(26) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1032 sz:32 ][ addr:1200 sz:800 ]
+
+Free(ptr[293])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:64 ][ addr:1200 sz:800 ]
+
+ptr[294] = Alloc(91) returned 1204 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:64 ][ addr:1296 sz:704 ]
+
+Free(ptr[291])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:124 ][ addr:1296 sz:704 ]
+
+Free(ptr[294])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:124 ][ addr:1200 sz:800 ]
+
+ptr[295] = Alloc(76) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1080 sz:44 ][ addr:1200 sz:800 ]
+
+Free(ptr[292])
+returned 0
+Free List [ Size 1 ]: [ addr:1080 sz:920 ]
+
+Free(ptr[295])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[296] = Alloc(46) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1052 sz:948 ]
+
+ptr[297] = Alloc(34) returned 1056 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1092 sz:908 ]
+
+Free(ptr[296])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:52 ][ addr:1092 sz:908 ]
+
+Free(ptr[297])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[298] = Alloc(82) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1088 sz:912 ]
+
+ptr[299] = Alloc(43) returned 1092 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1136 sz:864 ]
+
+ptr[300] = Alloc(46) returned 1140 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1188 sz:812 ]
+
+Free(ptr[299])
+returned 0
+Free List [ Size 2 ]: [ addr:1088 sz:48 ][ addr:1188 sz:812 ]
+
+Free(ptr[300])
+returned 0
+Free List [ Size 1 ]: [ addr:1088 sz:912 ]
+
+ptr[301] = Alloc(32) returned 1092 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1124 sz:876 ]
+
+ptr[302] = Alloc(74) returned 1128 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1204 sz:796 ]
+
+ptr[303] = Alloc(89) returned 1208 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1300 sz:700 ]
+
+ptr[304] = Alloc(42) returned 1304 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1348 sz:652 ]
+
+ptr[305] = Alloc(32) returned 1352 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1384 sz:616 ]
+
+ptr[306] = Alloc(6) returned 1388 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1396 sz:604 ]
+
+Free(ptr[304])
+returned 0
+Free List [ Size 2 ]: [ addr:1300 sz:48 ][ addr:1396 sz:604 ]
+
+ptr[307] = Alloc(84) returned 1400 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1300 sz:48 ][ addr:1484 sz:516 ]
+
+ptr[308] = Alloc(6) returned 1304 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1312 sz:36 ][ addr:1484 sz:516 ]
+
+ptr[309] = Alloc(91) returned 1488 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1312 sz:36 ][ addr:1580 sz:420 ]
+
+Free(ptr[307])
+returned 0
+Free List [ Size 3 ]: [ addr:1312 sz:36 ][ addr:1396 sz:88 ][ addr:1580 sz:420 ]
+
+Free(ptr[308])
+returned 0
+Free List [ Size 3 ]: [ addr:1300 sz:48 ][ addr:1396 sz:88 ][ addr:1580 sz:420 ]
+
+ptr[310] = Alloc(4) returned 1304 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1308 sz:40 ][ addr:1396 sz:88 ][ addr:1580 sz:420 ]
+
+Free(ptr[301])
+returned 0
+Free List [ Size 4 ]: [ addr:1088 sz:36 ][ addr:1308 sz:40 ][ addr:1396 sz:88 ][ addr:1580 sz:420 ]
+
+ptr[311] = Alloc(36) returned 1312 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1088 sz:36 ][ addr:1396 sz:88 ][ addr:1580 sz:420 ]
+
+ptr[312] = Alloc(36) returned 1400 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1088 sz:36 ][ addr:1436 sz:48 ][ addr:1580 sz:420 ]
+
+ptr[313] = Alloc(62) returned 1584 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1088 sz:36 ][ addr:1436 sz:48 ][ addr:1648 sz:352 ]
+
+Free(ptr[298])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:124 ][ addr:1436 sz:48 ][ addr:1648 sz:352 ]
+
+ptr[314] = Alloc(56) returned 1004 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1060 sz:64 ][ addr:1436 sz:48 ][ addr:1648 sz:352 ]
+
+Free(ptr[309])
+returned 0
+Free List [ Size 3 ]: [ addr:1060 sz:64 ][ addr:1436 sz:144 ][ addr:1648 sz:352 ]
+
+ptr[315] = Alloc(6) returned 1064 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1072 sz:52 ][ addr:1436 sz:144 ][ addr:1648 sz:352 ]
+
+Free(ptr[313])
+returned 0
+Free List [ Size 2 ]: [ addr:1072 sz:52 ][ addr:1436 sz:564 ]
+
+Free(ptr[305])
+returned 0
+Free List [ Size 3 ]: [ addr:1072 sz:52 ][ addr:1348 sz:36 ][ addr:1436 sz:564 ]
+
+Free(ptr[302])
+returned 0
+Free List [ Size 3 ]: [ addr:1072 sz:132 ][ addr:1348 sz:36 ][ addr:1436 sz:564 ]
+
+Free(ptr[310])
+returned 0
+Free List [ Size 4 ]: [ addr:1072 sz:132 ][ addr:1300 sz:8 ][ addr:1348 sz:36 ][ addr:1436 sz:564 ]
+
+Free(ptr[311])
+returned 0
+Free List [ Size 3 ]: [ addr:1072 sz:132 ][ addr:1300 sz:84 ][ addr:1436 sz:564 ]
+
+ptr[316] = Alloc(91) returned 1076 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1168 sz:36 ][ addr:1300 sz:84 ][ addr:1436 sz:564 ]
+
+Free(ptr[306])
+returned 0
+Free List [ Size 3 ]: [ addr:1168 sz:36 ][ addr:1300 sz:96 ][ addr:1436 sz:564 ]
+
+ptr[317] = Alloc(38) returned 1304 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1168 sz:36 ][ addr:1344 sz:52 ][ addr:1436 sz:564 ]
+
+ptr[318] = Alloc(55) returned 1440 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1168 sz:36 ][ addr:1344 sz:52 ][ addr:1496 sz:504 ]
+
+ptr[319] = Alloc(18) returned 1172 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1192 sz:12 ][ addr:1344 sz:52 ][ addr:1496 sz:504 ]
+
+Free(ptr[317])
+returned 0
+Free List [ Size 3 ]: [ addr:1192 sz:12 ][ addr:1300 sz:96 ][ addr:1496 sz:504 ]
+
+ptr[320] = Alloc(88) returned 1304 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1192 sz:12 ][ addr:1392 sz:4 ][ addr:1496 sz:504 ]
+
+Free(ptr[320])
+returned 0
+Free List [ Size 3 ]: [ addr:1192 sz:12 ][ addr:1300 sz:96 ][ addr:1496 sz:504 ]
+
+ptr[321] = Alloc(89) returned 1304 (searched 3 elements)
+Free List [ Size 2 ]: [ addr:1192 sz:12 ][ addr:1496 sz:504 ]
+
+Free(ptr[303])
+returned 0
+Free List [ Size 2 ]: [ addr:1192 sz:108 ][ addr:1496 sz:504 ]
+
+ptr[322] = Alloc(29) returned 1196 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1228 sz:72 ][ addr:1496 sz:504 ]
+
+ptr[323] = Alloc(24) returned 1232 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1496 sz:504 ]
+
+ptr[324] = Alloc(88) returned 1500 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1588 sz:412 ]
+
+ptr[325] = Alloc(88) returned 1592 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1680 sz:320 ]
+
+ptr[326] = Alloc(57) returned 1684 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1744 sz:256 ]
+
+ptr[327] = Alloc(94) returned 1748 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1844 sz:156 ]
+
+ptr[328] = Alloc(39) returned 1260 (searched 2 elements)
+Free List [ Size 1 ]: [ addr:1844 sz:156 ]
+
+Free(ptr[328])
+returned 0
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1844 sz:156 ]
+
+ptr[329] = Alloc(83) returned 1848 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1256 sz:44 ][ addr:1932 sz:68 ]
+
+Free(ptr[312])
+returned 0
+Free List [ Size 3 ]: [ addr:1256 sz:44 ][ addr:1396 sz:40 ][ addr:1932 sz:68 ]
+
+Free(ptr[315])
+returned 0
+Free List [ Size 4 ]: [ addr:1060 sz:12 ][ addr:1256 sz:44 ][ addr:1396 sz:40 ][ addr:1932 sz:68 ]
+
+Free(ptr[326])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:12 ][ addr:1256 sz:44 ][ addr:1396 sz:40 ][ addr:1680 sz:64 ][ addr:1932 sz:68 ]
+
+Free(ptr[321])
+returned 0
+Free List [ Size 4 ]: [ addr:1060 sz:12 ][ addr:1256 sz:180 ][ addr:1680 sz:64 ][ addr:1932 sz:68 ]
+
+ptr[330] = Alloc(44) returned 1684 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:12 ][ addr:1256 sz:180 ][ addr:1728 sz:16 ][ addr:1932 sz:68 ]
+
+Free(ptr[319])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:12 ][ addr:1168 sz:24 ][ addr:1256 sz:180 ][ addr:1728 sz:16 ][ addr:1932 sz:68 ]
+
+ptr[331] = Alloc(14) returned 1172 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1256 sz:180 ][ addr:1728 sz:16 ][ addr:1932 sz:68 ]
+
+Free(ptr[324])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1256 sz:180 ][ addr:1496 sz:92 ][ addr:1728 sz:16 ][ addr:1932 sz:68 ]
+
+ptr[332] = Alloc(41) returned 1936 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1256 sz:180 ][ addr:1496 sz:92 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+Free(ptr[332])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1256 sz:180 ][ addr:1496 sz:92 ][ addr:1728 sz:16 ][ addr:1932 sz:68 ]
+
+ptr[333] = Alloc(44) returned 1936 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1256 sz:180 ][ addr:1496 sz:92 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[334] = Alloc(23) returned 1500 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1256 sz:180 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[335] = Alloc(65) returned 1260 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1328 sz:108 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[336] = Alloc(59) returned 1528 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1328 sz:108 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+Free(ptr[336])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1328 sz:108 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+Free(ptr[323])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1328 sz:108 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[337] = Alloc(62) returned 1332 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1396 sz:40 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[338] = Alloc(24) returned 1232 (searched 7 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[339] = Alloc(33) returned 1400 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+Free(ptr[339])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[340] = Alloc(88) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[341] = Alloc(72) returned 3 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1524 sz:64 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+ptr[342] = Alloc(43) returned 1528 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1572 sz:16 ][ addr:1728 sz:16 ][ addr:1980 sz:20 ]
+
+Free(ptr[327])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1572 sz:16 ][ addr:1728 sz:116 ][ addr:1980 sz:20 ]
+
+Free(ptr[334])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:40 ][ addr:1496 sz:28 ][ addr:1572 sz:16 ][ addr:1728 sz:116 ][ addr:1980 sz:20 ]
+
+Free(ptr[318])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:128 ][ addr:1572 sz:16 ][ addr:1728 sz:116 ][ addr:1980 sz:20 ]
+
+ptr[343] = Alloc(42) returned 1732 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:128 ][ addr:1572 sz:16 ][ addr:1776 sz:68 ][ addr:1980 sz:20 ]
+
+Free(ptr[343])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:128 ][ addr:1572 sz:16 ][ addr:1728 sz:116 ][ addr:1980 sz:20 ]
+
+ptr[344] = Alloc(51) returned 1732 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:128 ][ addr:1572 sz:16 ][ addr:1784 sz:60 ][ addr:1980 sz:20 ]
+
+Free(ptr[329])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1396 sz:128 ][ addr:1572 sz:16 ][ addr:1784 sz:148 ][ addr:1980 sz:20 ]
+
+Free(ptr[338])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1396 sz:128 ][ addr:1572 sz:16 ][ addr:1784 sz:148 ][ addr:1980 sz:20 ]
+
+Free(ptr[337])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1328 sz:196 ][ addr:1572 sz:16 ][ addr:1784 sz:148 ][ addr:1980 sz:20 ]
+
+ptr[345] = Alloc(96) returned 1788 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1328 sz:196 ][ addr:1572 sz:16 ][ addr:1884 sz:48 ][ addr:1980 sz:20 ]
+
+ptr[346] = Alloc(59) returned 1332 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1392 sz:132 ][ addr:1572 sz:16 ][ addr:1884 sz:48 ][ addr:1980 sz:20 ]
+
+ptr[347] = Alloc(64) returned 1396 (searched 7 elements)
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1460 sz:64 ][ addr:1572 sz:16 ][ addr:1884 sz:48 ][ addr:1980 sz:20 ]
+
+ptr[348] = Alloc(44) returned 1888 (searched 7 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1460 sz:64 ][ addr:1572 sz:16 ][ addr:1980 sz:20 ]
+
+Free(ptr[325])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1188 sz:4 ][ addr:1228 sz:28 ][ addr:1460 sz:64 ][ addr:1572 sz:108 ][ addr:1980 sz:20 ]
+
+Free(ptr[331])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1168 sz:24 ][ addr:1228 sz:28 ][ addr:1460 sz:64 ][ addr:1572 sz:108 ][ addr:1980 sz:20 ]
+
+ptr[349] = Alloc(62) returned 1576 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1168 sz:24 ][ addr:1228 sz:28 ][ addr:1460 sz:64 ][ addr:1640 sz:40 ][ addr:1980 sz:20 ]
+
+ptr[350] = Alloc(44) returned 1464 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1168 sz:24 ][ addr:1228 sz:28 ][ addr:1508 sz:16 ][ addr:1640 sz:40 ][ addr:1980 sz:20 ]
+
+ptr[351] = Alloc(8) returned 1064 (searched 6 elements)
+Free List [ Size 5 ]: [ addr:1168 sz:24 ][ addr:1228 sz:28 ][ addr:1508 sz:16 ][ addr:1640 sz:40 ][ addr:1980 sz:20 ]
+
+Free(ptr[347])
+returned 0
+Free List [ Size 6 ]: [ addr:1168 sz:24 ][ addr:1228 sz:28 ][ addr:1392 sz:68 ][ addr:1508 sz:16 ][ addr:1640 sz:40 ][ addr:1980 sz:20 ]
+
+Free(ptr[344])
+returned 0
+Free List [ Size 7 ]: [ addr:1168 sz:24 ][ addr:1228 sz:28 ][ addr:1392 sz:68 ][ addr:1508 sz:16 ][ addr:1640 sz:40 ][ addr:1728 sz:56 ][ addr:1980 sz:20 ]
+
+Free(ptr[322])
+returned 0
+Free List [ Size 6 ]: [ addr:1168 sz:88 ][ addr:1392 sz:68 ][ addr:1508 sz:16 ][ addr:1640 sz:40 ][ addr:1728 sz:56 ][ addr:1980 sz:20 ]
+
+ptr[352] = Alloc(23) returned 1644 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1168 sz:88 ][ addr:1392 sz:68 ][ addr:1508 sz:16 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1980 sz:20 ]
+
+Free(ptr[350])
+returned 0
+Free List [ Size 5 ]: [ addr:1168 sz:88 ][ addr:1392 sz:132 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1980 sz:20 ]
+
+ptr[353] = Alloc(89) returned 1396 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1168 sz:88 ][ addr:1488 sz:36 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1980 sz:20 ]
+
+Free(ptr[349])
+returned 0
+Free List [ Size 6 ]: [ addr:1168 sz:88 ][ addr:1488 sz:36 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1980 sz:20 ]
+
+ptr[354] = Alloc(12) returned 1984 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1168 sz:88 ][ addr:1488 sz:36 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1996 sz:4 ]
+
+Free(ptr[353])
+returned 0
+Free List [ Size 6 ]: [ addr:1168 sz:88 ][ addr:1392 sz:132 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1996 sz:4 ]
+
+ptr[355] = Alloc(87) returned 1396 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1168 sz:88 ][ addr:1484 sz:40 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1996 sz:4 ]
+
+Free(ptr[335])
+returned 0
+Free List [ Size 6 ]: [ addr:1168 sz:160 ][ addr:1484 sz:40 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1996 sz:4 ]
+
+Free(ptr[333])
+returned 0
+Free List [ Size 7 ]: [ addr:1168 sz:160 ][ addr:1484 sz:40 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+Free(ptr[355])
+returned 0
+Free List [ Size 7 ]: [ addr:1168 sz:160 ][ addr:1392 sz:132 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+Free(ptr[351])
+returned 0
+Free List [ Size 8 ]: [ addr:1060 sz:12 ][ addr:1168 sz:160 ][ addr:1392 sz:132 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+ptr[356] = Alloc(89) returned 1396 (searched 8 elements)
+Free List [ Size 8 ]: [ addr:1060 sz:12 ][ addr:1168 sz:160 ][ addr:1488 sz:36 ][ addr:1572 sz:68 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+Free(ptr[342])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1168 sz:160 ][ addr:1488 sz:152 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+Free(ptr[346])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:12 ][ addr:1168 sz:224 ][ addr:1488 sz:152 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+Free(ptr[356])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1168 sz:472 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1932 sz:48 ][ addr:1996 sz:4 ]
+
+Free(ptr[348])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:12 ][ addr:1168 sz:472 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1884 sz:96 ][ addr:1996 sz:4 ]
+
+ptr[357] = Alloc(1) returned 1064 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1068 sz:4 ][ addr:1168 sz:472 ][ addr:1668 sz:12 ][ addr:1728 sz:56 ][ addr:1884 sz:96 ][ addr:1996 sz:4 ]
+
+Free(ptr[352])
+returned 0
+Free List [ Size 5 ]: [ addr:1068 sz:4 ][ addr:1168 sz:512 ][ addr:1728 sz:56 ][ addr:1884 sz:96 ][ addr:1996 sz:4 ]
+
+Free(ptr[345])
+returned 0
+Free List [ Size 4 ]: [ addr:1068 sz:4 ][ addr:1168 sz:512 ][ addr:1728 sz:252 ][ addr:1996 sz:4 ]
+
+Free(ptr[354])
+returned 0
+Free List [ Size 3 ]: [ addr:1068 sz:4 ][ addr:1168 sz:512 ][ addr:1728 sz:272 ]
+
+ptr[358] = Alloc(65) returned 1732 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1068 sz:4 ][ addr:1168 sz:512 ][ addr:1800 sz:200 ]
+
+Free(ptr[314])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:60 ][ addr:1068 sz:4 ][ addr:1168 sz:512 ][ addr:1800 sz:200 ]
+
+Free(ptr[357])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:72 ][ addr:1168 sz:512 ][ addr:1800 sz:200 ]
+
+ptr[359] = Alloc(80) returned 1804 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:72 ][ addr:1168 sz:512 ][ addr:1884 sz:116 ]
+
+ptr[360] = Alloc(90) returned 1888 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:72 ][ addr:1168 sz:512 ][ addr:1980 sz:20 ]
+
+Free(ptr[358])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:72 ][ addr:1168 sz:512 ][ addr:1728 sz:72 ][ addr:1980 sz:20 ]
+
+ptr[361] = Alloc(46) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1052 sz:20 ][ addr:1168 sz:512 ][ addr:1728 sz:72 ][ addr:1980 sz:20 ]
+
+Free(ptr[330])
+returned 0
+Free List [ Size 3 ]: [ addr:1052 sz:20 ][ addr:1168 sz:632 ][ addr:1980 sz:20 ]
+
+ptr[362] = Alloc(78) returned 1172 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1052 sz:20 ][ addr:1252 sz:548 ][ addr:1980 sz:20 ]
+
+Free(ptr[360])
+returned 0
+Free List [ Size 3 ]: [ addr:1052 sz:20 ][ addr:1252 sz:548 ][ addr:1884 sz:116 ]
+
+Free(ptr[316])
+returned 0
+Free List [ Size 3 ]: [ addr:1052 sz:116 ][ addr:1252 sz:548 ][ addr:1884 sz:116 ]
+
+Free(ptr[362])
+returned 0
+Free List [ Size 2 ]: [ addr:1052 sz:748 ][ addr:1884 sz:116 ]
+
+ptr[363] = Alloc(83) returned 1888 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1052 sz:748 ][ addr:1972 sz:28 ]
+
+Free(ptr[363])
+returned 0
+Free List [ Size 2 ]: [ addr:1052 sz:748 ][ addr:1884 sz:116 ]
+
+Free(ptr[361])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:800 ][ addr:1884 sz:116 ]
+
+ptr[364] = Alloc(71) returned 1888 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:800 ][ addr:1960 sz:40 ]
+
+ptr[365] = Alloc(3) returned 1964 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:800 ][ addr:1968 sz:32 ]
+
+ptr[366] = Alloc(39) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1044 sz:756 ][ addr:1968 sz:32 ]
+
+Free(ptr[365])
+returned 0
+Free List [ Size 2 ]: [ addr:1044 sz:756 ][ addr:1960 sz:40 ]
+
+Free(ptr[366])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:800 ][ addr:1960 sz:40 ]
+
+ptr[367] = Alloc(59) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1064 sz:736 ][ addr:1960 sz:40 ]
+
+ptr[368] = Alloc(51) returned 1068 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1120 sz:680 ][ addr:1960 sz:40 ]
+
+ptr[369] = Alloc(48) returned 1124 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1172 sz:628 ][ addr:1960 sz:40 ]
+
+ptr[370] = Alloc(84) returned 1176 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1260 sz:540 ][ addr:1960 sz:40 ]
+
+ptr[371] = Alloc(65) returned 1264 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1332 sz:468 ][ addr:1960 sz:40 ]
+
+ptr[372] = Alloc(19) returned 1964 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1332 sz:468 ][ addr:1984 sz:16 ]
+
+Free(ptr[364])
+returned 0
+Free List [ Size 3 ]: [ addr:1332 sz:468 ][ addr:1884 sz:76 ][ addr:1984 sz:16 ]
+
+Free(ptr[371])
+returned 0
+Free List [ Size 3 ]: [ addr:1260 sz:540 ][ addr:1884 sz:76 ][ addr:1984 sz:16 ]
+
+ptr[373] = Alloc(7) returned 1988 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1260 sz:540 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+ptr[374] = Alloc(40) returned 1888 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1260 sz:540 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[370])
+returned 0
+Free List [ Size 3 ]: [ addr:1172 sz:628 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[375] = Alloc(23) returned 1932 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1172 sz:628 ][ addr:1956 sz:4 ][ addr:1996 sz:4 ]
+
+ptr[376] = Alloc(15) returned 1176 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1192 sz:608 ][ addr:1956 sz:4 ][ addr:1996 sz:4 ]
+
+Free(ptr[367])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:64 ][ addr:1192 sz:608 ][ addr:1956 sz:4 ][ addr:1996 sz:4 ]
+
+Free(ptr[375])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:64 ][ addr:1192 sz:608 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[377] = Alloc(56) returned 1004 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1192 sz:608 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[378] = Alloc(87) returned 1196 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1284 sz:516 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[376])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1172 sz:20 ][ addr:1284 sz:516 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+ptr[379] = Alloc(70) returned 1288 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1172 sz:20 ][ addr:1360 sz:440 ][ addr:1928 sz:32 ][ addr:1996 sz:4 ]
+
+Free(ptr[374])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1172 sz:20 ][ addr:1360 sz:440 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+Free(ptr[369])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:72 ][ addr:1360 sz:440 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+ptr[380] = Alloc(1) returned 1124 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1128 sz:64 ][ addr:1360 sz:440 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+ptr[381] = Alloc(84) returned 1364 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1128 sz:64 ][ addr:1448 sz:352 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+ptr[382] = Alloc(23) returned 1132 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1448 sz:352 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+ptr[383] = Alloc(95) returned 1452 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1548 sz:252 ][ addr:1884 sz:76 ][ addr:1996 sz:4 ]
+
+Free(ptr[373])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1548 sz:252 ][ addr:1884 sz:76 ][ addr:1984 sz:16 ]
+
+ptr[384] = Alloc(58) returned 1888 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1548 sz:252 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+ptr[385] = Alloc(37) returned 1552 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1592 sz:208 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+ptr[386] = Alloc(76) returned 1596 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1672 sz:128 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+ptr[387] = Alloc(94) returned 1676 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1156 sz:36 ][ addr:1772 sz:28 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[380])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:4 ][ addr:1120 sz:8 ][ addr:1156 sz:36 ][ addr:1772 sz:28 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[378])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:4 ][ addr:1120 sz:8 ][ addr:1156 sz:128 ][ addr:1772 sz:28 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+ptr[388] = Alloc(13) returned 1776 (searched 6 elements)
+Free List [ Size 6 ]: [ addr:1060 sz:4 ][ addr:1120 sz:8 ][ addr:1156 sz:128 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[381])
+returned 0
+Free List [ Size 7 ]: [ addr:1060 sz:4 ][ addr:1120 sz:8 ][ addr:1156 sz:128 ][ addr:1360 sz:88 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[382])
+returned 0
+Free List [ Size 6 ]: [ addr:1060 sz:4 ][ addr:1120 sz:164 ][ addr:1360 sz:88 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[379])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:328 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[383])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:428 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+ptr[389] = Alloc(41) returned 1124 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1168 sz:380 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[389])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:428 ][ addr:1792 sz:8 ][ addr:1948 sz:12 ][ addr:1984 sz:16 ]
+
+Free(ptr[384])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:428 ][ addr:1792 sz:8 ][ addr:1884 sz:76 ][ addr:1984 sz:16 ]
+
+ptr[390] = Alloc(45) returned 1888 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:428 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ][ addr:1984 sz:16 ]
+
+ptr[391] = Alloc(25) returned 1124 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1152 sz:396 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ][ addr:1984 sz:16 ]
+
+ptr[392] = Alloc(96) returned 1156 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:296 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ][ addr:1984 sz:16 ]
+
+ptr[393] = Alloc(11) returned 1988 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:296 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ]
+
+ptr[394] = Alloc(39) returned 1256 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1296 sz:252 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ]
+
+Free(ptr[394])
+returned 0
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:296 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ]
+
+Free(ptr[387])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:296 ][ addr:1672 sz:100 ][ addr:1792 sz:8 ][ addr:1936 sz:24 ]
+
+Free(ptr[390])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:296 ][ addr:1672 sz:100 ][ addr:1792 sz:8 ][ addr:1884 sz:76 ]
+
+Free(ptr[385])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:100 ][ addr:1792 sz:8 ][ addr:1884 sz:76 ]
+
+ptr[395] = Alloc(69) returned 1888 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:100 ][ addr:1792 sz:8 ]
+
+ptr[396] = Alloc(32) returned 1676 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1708 sz:64 ][ addr:1792 sz:8 ]
+
+Free(ptr[372])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1708 sz:64 ][ addr:1792 sz:8 ][ addr:1960 sz:24 ]
+
+Free(ptr[396])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:100 ][ addr:1792 sz:8 ][ addr:1960 sz:24 ]
+
+Free(ptr[359])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:100 ][ addr:1792 sz:92 ][ addr:1960 sz:24 ]
+
+ptr[397] = Alloc(21) returned 1796 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:100 ][ addr:1820 sz:64 ][ addr:1960 sz:24 ]
+
+ptr[398] = Alloc(12) returned 1964 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:100 ][ addr:1820 sz:64 ][ addr:1976 sz:8 ]
+
+Free(ptr[388])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:120 ][ addr:1820 sz:64 ][ addr:1976 sz:8 ]
+
+ptr[399] = Alloc(5) returned 1824 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:120 ][ addr:1832 sz:52 ][ addr:1976 sz:8 ]
+
+ptr[400] = Alloc(1) returned 1980 (searched 5 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1672 sz:120 ][ addr:1832 sz:52 ]
+
+ptr[401] = Alloc(61) returned 1676 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:340 ][ addr:1740 sz:52 ][ addr:1832 sz:52 ]
+
+Free(ptr[386])
+returned 0
+Free List [ Size 4 ]: [ addr:1060 sz:4 ][ addr:1252 sz:420 ][ addr:1740 sz:52 ][ addr:1832 sz:52 ]
+
+Free(ptr[391])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:32 ][ addr:1252 sz:420 ][ addr:1740 sz:52 ][ addr:1832 sz:52 ]
+
+ptr[402] = Alloc(90) returned 1256 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1060 sz:4 ][ addr:1120 sz:32 ][ addr:1348 sz:324 ][ addr:1740 sz:52 ][ addr:1832 sz:52 ]
+
+Free(ptr[368])
+returned 0
+Free List [ Size 4 ]: [ addr:1060 sz:92 ][ addr:1348 sz:324 ][ addr:1740 sz:52 ][ addr:1832 sz:52 ]
+
+ptr[403] = Alloc(24) returned 1744 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1060 sz:92 ][ addr:1348 sz:324 ][ addr:1768 sz:24 ][ addr:1832 sz:52 ]
+
+Free(ptr[397])
+returned 0
+Free List [ Size 4 ]: [ addr:1060 sz:92 ][ addr:1348 sz:324 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ]
+
+Free(ptr[398])
+returned 0
+Free List [ Size 5 ]: [ addr:1060 sz:92 ][ addr:1348 sz:324 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:16 ]
+
+ptr[404] = Alloc(77) returned 1064 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1144 sz:8 ][ addr:1348 sz:324 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:16 ]
+
+Free(ptr[393])
+returned 0
+Free List [ Size 6 ]: [ addr:1144 sz:8 ][ addr:1348 sz:324 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:16 ][ addr:1984 sz:16 ]
+
+Free(ptr[402])
+returned 0
+Free List [ Size 6 ]: [ addr:1144 sz:8 ][ addr:1252 sz:420 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:16 ][ addr:1984 sz:16 ]
+
+Free(ptr[401])
+returned 0
+Free List [ Size 6 ]: [ addr:1144 sz:8 ][ addr:1252 sz:488 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:16 ][ addr:1984 sz:16 ]
+
+Free(ptr[400])
+returned 0
+Free List [ Size 5 ]: [ addr:1144 sz:8 ][ addr:1252 sz:488 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:40 ]
+
+ptr[405] = Alloc(95) returned 1256 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1144 sz:8 ][ addr:1352 sz:388 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:40 ]
+
+Free(ptr[392])
+returned 0
+Free List [ Size 5 ]: [ addr:1144 sz:108 ][ addr:1352 sz:388 ][ addr:1768 sz:52 ][ addr:1832 sz:52 ][ addr:1960 sz:40 ]
+
+Free(ptr[403])
+returned 0
+Free List [ Size 4 ]: [ addr:1144 sz:108 ][ addr:1352 sz:468 ][ addr:1832 sz:52 ][ addr:1960 sz:40 ]
+
+Free(ptr[395])
+returned 0
+Free List [ Size 3 ]: [ addr:1144 sz:108 ][ addr:1352 sz:468 ][ addr:1832 sz:168 ]
+
+Free(ptr[404])
+returned 0
+Free List [ Size 3 ]: [ addr:1060 sz:192 ][ addr:1352 sz:468 ][ addr:1832 sz:168 ]
+
+ptr[406] = Alloc(51) returned 1836 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1060 sz:192 ][ addr:1352 sz:468 ][ addr:1888 sz:112 ]
+
+ptr[407] = Alloc(11) returned 1892 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1060 sz:192 ][ addr:1352 sz:468 ][ addr:1904 sz:96 ]
+
+Free(ptr[377])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:252 ][ addr:1352 sz:468 ][ addr:1904 sz:96 ]
+
+Free(ptr[405])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:820 ][ addr:1904 sz:96 ]
+
+ptr[408] = Alloc(34) returned 1908 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:820 ][ addr:1944 sz:56 ]
+
+ptr[409] = Alloc(38) returned 1948 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:820 ][ addr:1988 sz:12 ]
+
+Free(ptr[406])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:820 ][ addr:1832 sz:56 ][ addr:1988 sz:12 ]
+
+Free(ptr[399])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:888 ][ addr:1988 sz:12 ]
+
+ptr[410] = Alloc(49) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1056 sz:832 ][ addr:1988 sz:12 ]
+
+Free(ptr[407])
+returned 0
+Free List [ Size 2 ]: [ addr:1056 sz:848 ][ addr:1988 sz:12 ]
+
+Free(ptr[408])
+returned 0
+Free List [ Size 2 ]: [ addr:1056 sz:888 ][ addr:1988 sz:12 ]
+
+ptr[411] = Alloc(77) returned 1060 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1140 sz:804 ][ addr:1988 sz:12 ]
+
+ptr[412] = Alloc(43) returned 1144 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1188 sz:756 ][ addr:1988 sz:12 ]
+
+ptr[413] = Alloc(48) returned 1192 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1240 sz:704 ][ addr:1988 sz:12 ]
+
+ptr[414] = Alloc(29) returned 1244 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1276 sz:668 ][ addr:1988 sz:12 ]
+
+Free(ptr[412])
+returned 0
+Free List [ Size 3 ]: [ addr:1140 sz:48 ][ addr:1276 sz:668 ][ addr:1988 sz:12 ]
+
+Free(ptr[414])
+returned 0
+Free List [ Size 3 ]: [ addr:1140 sz:48 ][ addr:1240 sz:704 ][ addr:1988 sz:12 ]
+
+Free(ptr[409])
+returned 0
+Free List [ Size 2 ]: [ addr:1140 sz:48 ][ addr:1240 sz:760 ]
+
+ptr[415] = Alloc(52) returned 1244 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1140 sz:48 ][ addr:1296 sz:704 ]
+
+Free(ptr[415])
+returned 0
+Free List [ Size 2 ]: [ addr:1140 sz:48 ][ addr:1240 sz:760 ]
+
+ptr[416] = Alloc(4) returned 1144 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1148 sz:40 ][ addr:1240 sz:760 ]
+
+Free(ptr[416])
+returned 0
+Free List [ Size 2 ]: [ addr:1140 sz:48 ][ addr:1240 sz:760 ]
+
+Free(ptr[411])
+returned 0
+Free List [ Size 2 ]: [ addr:1056 sz:132 ][ addr:1240 sz:760 ]
+
+Free(ptr[410])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:188 ][ addr:1240 sz:760 ]
+
+ptr[417] = Alloc(40) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1044 sz:144 ][ addr:1240 sz:760 ]
+
+Free(ptr[417])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:188 ][ addr:1240 sz:760 ]
+
+Free(ptr[413])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[418] = Alloc(93) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1100 sz:900 ]
+
+Free(ptr[418])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[419] = Alloc(64) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1068 sz:932 ]
+
+Free(ptr[419])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[420] = Alloc(45) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1052 sz:948 ]
+
+ptr[421] = Alloc(91) returned 1056 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1148 sz:852 ]
+
+Free(ptr[421])
+returned 0
+Free List [ Size 1 ]: [ addr:1052 sz:948 ]
+
+ptr[422] = Alloc(5) returned 1056 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1064 sz:936 ]
+
+ptr[423] = Alloc(45) returned 1068 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1116 sz:884 ]
+
+Free(ptr[420])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:52 ][ addr:1116 sz:884 ]
+
+Free(ptr[423])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:52 ][ addr:1064 sz:936 ]
+
+Free(ptr[422])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[424] = Alloc(69) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1076 sz:924 ]
+
+ptr[425] = Alloc(56) returned 1080 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1136 sz:864 ]
+
+ptr[426] = Alloc(44) returned 1140 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1184 sz:816 ]
+
+ptr[427] = Alloc(67) returned 1188 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1256 sz:744 ]
+
+Free(ptr[425])
+returned 0
+Free List [ Size 2 ]: [ addr:1076 sz:60 ][ addr:1256 sz:744 ]
+
+ptr[428] = Alloc(76) returned 1260 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1076 sz:60 ][ addr:1336 sz:664 ]
+
+Free(ptr[428])
+returned 0
+Free List [ Size 2 ]: [ addr:1076 sz:60 ][ addr:1256 sz:744 ]
+
+ptr[429] = Alloc(47) returned 1080 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1128 sz:8 ][ addr:1256 sz:744 ]
+
+Free(ptr[429])
+returned 0
+Free List [ Size 2 ]: [ addr:1076 sz:60 ][ addr:1256 sz:744 ]
+
+Free(ptr[424])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:136 ][ addr:1256 sz:744 ]
+
+ptr[430] = Alloc(86) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1092 sz:44 ][ addr:1256 sz:744 ]
+
+Free(ptr[430])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:136 ][ addr:1256 sz:744 ]
+
+ptr[431] = Alloc(22) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1028 sz:108 ][ addr:1256 sz:744 ]
+
+ptr[432] = Alloc(100) returned 1032 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1132 sz:4 ][ addr:1256 sz:744 ]
+
+ptr[433] = Alloc(65) returned 1260 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1132 sz:4 ][ addr:1328 sz:672 ]
+
+ptr[434] = Alloc(39) returned 1332 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1132 sz:4 ][ addr:1372 sz:628 ]
+
+Free(ptr[426])
+returned 0
+Free List [ Size 2 ]: [ addr:1132 sz:52 ][ addr:1372 sz:628 ]
+
+Free(ptr[432])
+returned 0
+Free List [ Size 2 ]: [ addr:1028 sz:156 ][ addr:1372 sz:628 ]
+
+ptr[435] = Alloc(42) returned 1032 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1076 sz:108 ][ addr:1372 sz:628 ]
+
+Free(ptr[431])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:28 ][ addr:1076 sz:108 ][ addr:1372 sz:628 ]
+
+Free(ptr[435])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:184 ][ addr:1372 sz:628 ]
+
+ptr[436] = Alloc(97) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1104 sz:80 ][ addr:1372 sz:628 ]
+
+ptr[437] = Alloc(87) returned 1376 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1104 sz:80 ][ addr:1464 sz:536 ]
+
+Free(ptr[427])
+returned 0
+Free List [ Size 2 ]: [ addr:1104 sz:152 ][ addr:1464 sz:536 ]
+
+ptr[438] = Alloc(60) returned 1108 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1168 sz:88 ][ addr:1464 sz:536 ]
+
+ptr[439] = Alloc(84) returned 1172 (searched 2 elements)
+Free List [ Size 1 ]: [ addr:1464 sz:536 ]
+
+ptr[440] = Alloc(39) returned 1468 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1508 sz:492 ]
+
+Free(ptr[436])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:104 ][ addr:1508 sz:492 ]
+
+Free(ptr[434])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:104 ][ addr:1328 sz:44 ][ addr:1508 sz:492 ]
+
+ptr[441] = Alloc(16) returned 1332 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:104 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+Free(ptr[439])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:104 ][ addr:1168 sz:88 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+ptr[442] = Alloc(100) returned 1004 (searched 4 elements)
+Free List [ Size 3 ]: [ addr:1168 sz:88 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+ptr[443] = Alloc(32) returned 1172 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1204 sz:52 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+Free(ptr[433])
+returned 0
+Free List [ Size 3 ]: [ addr:1204 sz:124 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+ptr[444] = Alloc(67) returned 1208 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1276 sz:52 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+Free(ptr[443])
+returned 0
+Free List [ Size 4 ]: [ addr:1168 sz:36 ][ addr:1276 sz:52 ][ addr:1348 sz:24 ][ addr:1508 sz:492 ]
+
+Free(ptr[437])
+returned 0
+Free List [ Size 4 ]: [ addr:1168 sz:36 ][ addr:1276 sz:52 ][ addr:1348 sz:116 ][ addr:1508 sz:492 ]
+
+ptr[445] = Alloc(4) returned 1172 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1176 sz:28 ][ addr:1276 sz:52 ][ addr:1348 sz:116 ][ addr:1508 sz:492 ]
+
+ptr[446] = Alloc(39) returned 1280 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1176 sz:28 ][ addr:1320 sz:8 ][ addr:1348 sz:116 ][ addr:1508 sz:492 ]
+
+ptr[447] = Alloc(38) returned 1352 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1176 sz:28 ][ addr:1320 sz:8 ][ addr:1392 sz:72 ][ addr:1508 sz:492 ]
+
+Free(ptr[440])
+returned 0
+Free List [ Size 3 ]: [ addr:1176 sz:28 ][ addr:1320 sz:8 ][ addr:1392 sz:608 ]
+
+Free(ptr[444])
+returned 0
+Free List [ Size 3 ]: [ addr:1176 sz:100 ][ addr:1320 sz:8 ][ addr:1392 sz:608 ]
+
+ptr[448] = Alloc(56) returned 1180 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1236 sz:40 ][ addr:1320 sz:8 ][ addr:1392 sz:608 ]
+
+ptr[449] = Alloc(50) returned 1396 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1236 sz:40 ][ addr:1320 sz:8 ][ addr:1448 sz:552 ]
+
+ptr[450] = Alloc(87) returned 1452 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1236 sz:40 ][ addr:1320 sz:8 ][ addr:1540 sz:460 ]
+
+ptr[451] = Alloc(35) returned 1240 (searched 3 elements)
+Free List [ Size 2 ]: [ addr:1320 sz:8 ][ addr:1540 sz:460 ]
+
+Free(ptr[448])
+returned 0
+Free List [ Size 3 ]: [ addr:1176 sz:60 ][ addr:1320 sz:8 ][ addr:1540 sz:460 ]
+
+ptr[452] = Alloc(80) returned 1544 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1176 sz:60 ][ addr:1320 sz:8 ][ addr:1624 sz:376 ]
+
+ptr[453] = Alloc(58) returned 1628 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1176 sz:60 ][ addr:1320 sz:8 ][ addr:1688 sz:312 ]
+
+Free(ptr[452])
+returned 0
+Free List [ Size 4 ]: [ addr:1176 sz:60 ][ addr:1320 sz:8 ][ addr:1540 sz:84 ][ addr:1688 sz:312 ]
+
+Free(ptr[446])
+returned 0
+Free List [ Size 4 ]: [ addr:1176 sz:60 ][ addr:1276 sz:52 ][ addr:1540 sz:84 ][ addr:1688 sz:312 ]
+
+Free(ptr[451])
+returned 0
+Free List [ Size 3 ]: [ addr:1176 sz:152 ][ addr:1540 sz:84 ][ addr:1688 sz:312 ]
+
+ptr[454] = Alloc(56) returned 1544 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1176 sz:152 ][ addr:1600 sz:24 ][ addr:1688 sz:312 ]
+
+Free(ptr[454])
+returned 0
+Free List [ Size 3 ]: [ addr:1176 sz:152 ][ addr:1540 sz:84 ][ addr:1688 sz:312 ]
+
+Free(ptr[453])
+returned 0
+Free List [ Size 2 ]: [ addr:1176 sz:152 ][ addr:1540 sz:460 ]
+
+ptr[455] = Alloc(61) returned 1180 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1244 sz:84 ][ addr:1540 sz:460 ]
+
+Free(ptr[442])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:104 ][ addr:1244 sz:84 ][ addr:1540 sz:460 ]
+
+ptr[456] = Alloc(98) returned 1004 (searched 3 elements)
+Free List [ Size 2 ]: [ addr:1244 sz:84 ][ addr:1540 sz:460 ]
+
+ptr[457] = Alloc(100) returned 1544 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1244 sz:84 ][ addr:1644 sz:356 ]
+
+Free(ptr[441])
+returned 0
+Free List [ Size 2 ]: [ addr:1244 sz:104 ][ addr:1644 sz:356 ]
+
+Free(ptr[457])
+returned 0
+Free List [ Size 2 ]: [ addr:1244 sz:104 ][ addr:1540 sz:460 ]
+
+ptr[458] = Alloc(67) returned 1248 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1316 sz:32 ][ addr:1540 sz:460 ]
+
+Free(ptr[438])
+returned 0
+Free List [ Size 3 ]: [ addr:1104 sz:64 ][ addr:1316 sz:32 ][ addr:1540 sz:460 ]
+
+Free(ptr[449])
+returned 0
+Free List [ Size 4 ]: [ addr:1104 sz:64 ][ addr:1316 sz:32 ][ addr:1392 sz:56 ][ addr:1540 sz:460 ]
+
+Free(ptr[458])
+returned 0
+Free List [ Size 4 ]: [ addr:1104 sz:64 ][ addr:1244 sz:104 ][ addr:1392 sz:56 ][ addr:1540 sz:460 ]
+
+ptr[459] = Alloc(62) returned 1248 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1104 sz:64 ][ addr:1312 sz:36 ][ addr:1392 sz:56 ][ addr:1540 sz:460 ]
+
+ptr[460] = Alloc(12) returned 1316 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1104 sz:64 ][ addr:1328 sz:20 ][ addr:1392 sz:56 ][ addr:1540 sz:460 ]
+
+Free(ptr[460])
+returned 0
+Free List [ Size 4 ]: [ addr:1104 sz:64 ][ addr:1312 sz:36 ][ addr:1392 sz:56 ][ addr:1540 sz:460 ]
+
+Free(ptr[450])
+returned 0
+Free List [ Size 3 ]: [ addr:1104 sz:64 ][ addr:1312 sz:36 ][ addr:1392 sz:608 ]
+
+ptr[461] = Alloc(42) returned 1108 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1152 sz:16 ][ addr:1312 sz:36 ][ addr:1392 sz:608 ]
+
+Free(ptr[455])
+returned 0
+Free List [ Size 4 ]: [ addr:1152 sz:16 ][ addr:1176 sz:68 ][ addr:1312 sz:36 ][ addr:1392 sz:608 ]
+
+ptr[462] = Alloc(98) returned 1396 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1152 sz:16 ][ addr:1176 sz:68 ][ addr:1312 sz:36 ][ addr:1496 sz:504 ]
+
+Free(ptr[447])
+returned 0
+Free List [ Size 4 ]: [ addr:1152 sz:16 ][ addr:1176 sz:68 ][ addr:1312 sz:80 ][ addr:1496 sz:504 ]
+
+ptr[463] = Alloc(44) returned 1180 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1152 sz:16 ][ addr:1224 sz:20 ][ addr:1312 sz:80 ][ addr:1496 sz:504 ]
+
+Free(ptr[445])
+returned 0
+Free List [ Size 4 ]: [ addr:1152 sz:24 ][ addr:1224 sz:20 ][ addr:1312 sz:80 ][ addr:1496 sz:504 ]
+
+Free(ptr[462])
+returned 0
+Free List [ Size 3 ]: [ addr:1152 sz:24 ][ addr:1224 sz:20 ][ addr:1312 sz:688 ]
+
+ptr[464] = Alloc(88) returned 1316 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1152 sz:24 ][ addr:1224 sz:20 ][ addr:1404 sz:596 ]
+
+Free(ptr[459])
+returned 0
+Free List [ Size 3 ]: [ addr:1152 sz:24 ][ addr:1224 sz:88 ][ addr:1404 sz:596 ]
+
+Free(ptr[464])
+returned 0
+Free List [ Size 2 ]: [ addr:1152 sz:24 ][ addr:1224 sz:776 ]
+
+ptr[465] = Alloc(71) returned 1228 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1152 sz:24 ][ addr:1300 sz:700 ]
+
+Free(ptr[463])
+returned 0
+Free List [ Size 2 ]: [ addr:1152 sz:72 ][ addr:1300 sz:700 ]
+
+ptr[466] = Alloc(60) returned 1156 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1216 sz:8 ][ addr:1300 sz:700 ]
+
+Free(ptr[461])
+returned 0
+Free List [ Size 3 ]: [ addr:1104 sz:48 ][ addr:1216 sz:8 ][ addr:1300 sz:700 ]
+
+Free(ptr[456])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:152 ][ addr:1216 sz:8 ][ addr:1300 sz:700 ]
+
+ptr[467] = Alloc(81) returned 1004 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1088 sz:64 ][ addr:1216 sz:8 ][ addr:1300 sz:700 ]
+
+ptr[468] = Alloc(45) returned 1092 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1140 sz:12 ][ addr:1216 sz:8 ][ addr:1300 sz:700 ]
+
+ptr[469] = Alloc(38) returned 1304 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1140 sz:12 ][ addr:1216 sz:8 ][ addr:1344 sz:656 ]
+
+Free(ptr[466])
+returned 0
+Free List [ Size 2 ]: [ addr:1140 sz:84 ][ addr:1344 sz:656 ]
+
+Free(ptr[467])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:88 ][ addr:1140 sz:84 ][ addr:1344 sz:656 ]
+
+ptr[470] = Alloc(31) returned 1144 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:88 ][ addr:1176 sz:48 ][ addr:1344 sz:656 ]
+
+Free(ptr[470])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:88 ][ addr:1140 sz:84 ][ addr:1344 sz:656 ]
+
+Free(ptr[465])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:88 ][ addr:1140 sz:160 ][ addr:1344 sz:656 ]
+
+Free(ptr[469])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:88 ][ addr:1140 sz:860 ]
+
+ptr[471] = Alloc(25) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1032 sz:56 ][ addr:1140 sz:860 ]
+
+ptr[472] = Alloc(41) returned 1036 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1080 sz:8 ][ addr:1140 sz:860 ]
+
+ptr[473] = Alloc(94) returned 1144 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1080 sz:8 ][ addr:1240 sz:760 ]
+
+ptr[474] = Alloc(71) returned 1244 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1080 sz:8 ][ addr:1316 sz:684 ]
+
+Free(ptr[471])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:32 ][ addr:1080 sz:8 ][ addr:1316 sz:684 ]
+
+ptr[475] = Alloc(23) returned 1004 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1028 sz:4 ][ addr:1080 sz:8 ][ addr:1316 sz:684 ]
+
+ptr[476] = Alloc(15) returned 1320 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1028 sz:4 ][ addr:1080 sz:8 ][ addr:1336 sz:664 ]
+
+Free(ptr[472])
+returned 0
+Free List [ Size 2 ]: [ addr:1028 sz:60 ][ addr:1336 sz:664 ]
+
+ptr[477] = Alloc(24) returned 1032 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1056 sz:32 ][ addr:1336 sz:664 ]
+
+Free(ptr[474])
+returned 0
+Free List [ Size 3 ]: [ addr:1056 sz:32 ][ addr:1240 sz:76 ][ addr:1336 sz:664 ]
+
+Free(ptr[477])
+returned 0
+Free List [ Size 3 ]: [ addr:1028 sz:60 ][ addr:1240 sz:76 ][ addr:1336 sz:664 ]
+
+ptr[478] = Alloc(56) returned 1032 (searched 3 elements)
+Free List [ Size 2 ]: [ addr:1240 sz:76 ][ addr:1336 sz:664 ]
+
+Free(ptr[475])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:28 ][ addr:1240 sz:76 ][ addr:1336 sz:664 ]
+
+ptr[479] = Alloc(25) returned 1244 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1000 sz:28 ][ addr:1272 sz:44 ][ addr:1336 sz:664 ]
+
+Free(ptr[473])
+returned 0
+Free List [ Size 4 ]: [ addr:1000 sz:28 ][ addr:1140 sz:100 ][ addr:1272 sz:44 ][ addr:1336 sz:664 ]
+
+Free(ptr[479])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:28 ][ addr:1140 sz:176 ][ addr:1336 sz:664 ]
+
+Free(ptr[478])
+returned 0
+Free List [ Size 3 ]: [ addr:1000 sz:88 ][ addr:1140 sz:176 ][ addr:1336 sz:664 ]
+
+Free(ptr[476])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:88 ][ addr:1140 sz:860 ]
+
+ptr[480] = Alloc(17) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1024 sz:64 ][ addr:1140 sz:860 ]
+
+Free(ptr[468])
+returned 0
+Free List [ Size 1 ]: [ addr:1024 sz:976 ]
+
+Free(ptr[480])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[481] = Alloc(9) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1016 sz:984 ]
+
+ptr[482] = Alloc(83) returned 1020 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1104 sz:896 ]
+
+ptr[483] = Alloc(97) returned 1108 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1208 sz:792 ]
+
+Free(ptr[483])
+returned 0
+Free List [ Size 1 ]: [ addr:1104 sz:896 ]
+
+ptr[484] = Alloc(28) returned 1108 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1136 sz:864 ]
+
+ptr[485] = Alloc(35) returned 1140 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1176 sz:824 ]
+
+ptr[486] = Alloc(73) returned 1180 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1256 sz:744 ]
+
+Free(ptr[481])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:16 ][ addr:1256 sz:744 ]
+
+ptr[487] = Alloc(21) returned 1260 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:16 ][ addr:1284 sz:716 ]
+
+ptr[488] = Alloc(86) returned 1288 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1000 sz:16 ][ addr:1376 sz:624 ]
+
+Free(ptr[482])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:104 ][ addr:1376 sz:624 ]
+
+ptr[489] = Alloc(46) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1052 sz:52 ][ addr:1376 sz:624 ]
+
+Free(ptr[488])
+returned 0
+Free List [ Size 2 ]: [ addr:1052 sz:52 ][ addr:1284 sz:716 ]
+
+ptr[490] = Alloc(63) returned 1288 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1052 sz:52 ][ addr:1352 sz:648 ]
+
+Free(ptr[484])
+returned 0
+Free List [ Size 2 ]: [ addr:1052 sz:84 ][ addr:1352 sz:648 ]
+
+ptr[491] = Alloc(67) returned 1056 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1352 sz:648 ]
+
+ptr[492] = Alloc(97) returned 1356 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1456 sz:544 ]
+
+Free(ptr[490])
+returned 0
+Free List [ Size 3 ]: [ addr:1124 sz:12 ][ addr:1284 sz:68 ][ addr:1456 sz:544 ]
+
+ptr[493] = Alloc(48) returned 1288 (searched 3 elements)
+Free List [ Size 3 ]: [ addr:1124 sz:12 ][ addr:1336 sz:16 ][ addr:1456 sz:544 ]
+
+Free(ptr[492])
+returned 0
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1336 sz:664 ]
+
+ptr[494] = Alloc(40) returned 1340 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1380 sz:620 ]
+
+ptr[495] = Alloc(45) returned 1384 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1432 sz:568 ]
+
+ptr[496] = Alloc(30) returned 1436 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1468 sz:532 ]
+
+Free(ptr[496])
+returned 0
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1432 sz:568 ]
+
+ptr[497] = Alloc(64) returned 1436 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1500 sz:500 ]
+
+ptr[498] = Alloc(58) returned 1504 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1124 sz:12 ][ addr:1564 sz:436 ]
+
+Free(ptr[493])
+returned 0
+Free List [ Size 3 ]: [ addr:1124 sz:12 ][ addr:1284 sz:52 ][ addr:1564 sz:436 ]
+
+Free(ptr[495])
+returned 0
+Free List [ Size 4 ]: [ addr:1124 sz:12 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1564 sz:436 ]
+
+Free(ptr[486])
+returned 0
+Free List [ Size 5 ]: [ addr:1124 sz:12 ][ addr:1176 sz:80 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1564 sz:436 ]
+
+ptr[499] = Alloc(52) returned 1180 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1124 sz:12 ][ addr:1232 sz:24 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1564 sz:436 ]
+
+Free(ptr[498])
+returned 0
+Free List [ Size 5 ]: [ addr:1124 sz:12 ][ addr:1232 sz:24 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+Free(ptr[499])
+returned 0
+Free List [ Size 5 ]: [ addr:1124 sz:12 ][ addr:1176 sz:80 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+Free(ptr[491])
+returned 0
+Free List [ Size 5 ]: [ addr:1052 sz:84 ][ addr:1176 sz:80 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+Free(ptr[489])
+returned 0
+Free List [ Size 5 ]: [ addr:1000 sz:136 ][ addr:1176 sz:80 ][ addr:1284 sz:52 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+ptr[500] = Alloc(44) returned 1288 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:136 ][ addr:1176 sz:80 ][ addr:1332 sz:4 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+ptr[501] = Alloc(66) returned 1180 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1000 sz:136 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+ptr[502] = Alloc(73) returned 1004 (searched 5 elements)
+Free List [ Size 5 ]: [ addr:1080 sz:56 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1380 sz:52 ][ addr:1500 sz:500 ]
+
+Free(ptr[497])
+returned 0
+Free List [ Size 4 ]: [ addr:1080 sz:56 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1380 sz:620 ]
+
+ptr[503] = Alloc(21) returned 1084 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1108 sz:28 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1380 sz:620 ]
+
+ptr[504] = Alloc(26) returned 1384 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1108 sz:28 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1412 sz:588 ]
+
+Free(ptr[485])
+returned 0
+Free List [ Size 4 ]: [ addr:1108 sz:68 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1412 sz:588 ]
+
+Free(ptr[504])
+returned 0
+Free List [ Size 4 ]: [ addr:1108 sz:68 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1380 sz:620 ]
+
+ptr[505] = Alloc(18) returned 1112 (searched 4 elements)
+Free List [ Size 4 ]: [ addr:1132 sz:44 ][ addr:1248 sz:8 ][ addr:1332 sz:4 ][ addr:1380 sz:620 ]
+
+Free(ptr[500])
+returned 0
+Free List [ Size 4 ]: [ addr:1132 sz:44 ][ addr:1248 sz:8 ][ addr:1284 sz:52 ][ addr:1380 sz:620 ]
+
+Free(ptr[487])
+returned 0
+Free List [ Size 3 ]: [ addr:1132 sz:44 ][ addr:1248 sz:88 ][ addr:1380 sz:620 ]
+
+Free(ptr[494])
+returned 0
+Free List [ Size 2 ]: [ addr:1132 sz:44 ][ addr:1248 sz:752 ]
+
+Free(ptr[505])
+returned 0
+Free List [ Size 2 ]: [ addr:1108 sz:68 ][ addr:1248 sz:752 ]
+
+Free(ptr[501])
+returned 0
+Free List [ Size 1 ]: [ addr:1108 sz:892 ]
+
+Free(ptr[502])
+returned 0
+Free List [ Size 2 ]: [ addr:1000 sz:80 ][ addr:1108 sz:892 ]
+
+ptr[506] = Alloc(37) returned 1004 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1044 sz:36 ][ addr:1108 sz:892 ]
+
+ptr[507] = Alloc(59) returned 1112 (searched 2 elements)
+Free List [ Size 2 ]: [ addr:1044 sz:36 ][ addr:1172 sz:828 ]
+
+Free(ptr[507])
+returned 0
+Free List [ Size 2 ]: [ addr:1044 sz:36 ][ addr:1108 sz:892 ]
+
+Free(ptr[503])
+returned 0
+Free List [ Size 1 ]: [ addr:1044 sz:956 ]
+
+Free(ptr[506])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[508] = Alloc(93) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1100 sz:900 ]
+
+ptr[509] = Alloc(19) returned 1104 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1124 sz:876 ]
+
+ptr[510] = Alloc(66) returned 1128 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1196 sz:804 ]
+
+Free(ptr[509])
+returned 0
+Free List [ Size 2 ]: [ addr:1100 sz:24 ][ addr:1196 sz:804 ]
+
+Free(ptr[510])
+returned 0
+Free List [ Size 1 ]: [ addr:1100 sz:900 ]
+
+Free(ptr[508])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[511] = Alloc(90) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1096 sz:904 ]
+
+ptr[512] = Alloc(65) returned 1100 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1168 sz:832 ]
+
+Free(ptr[512])
+returned 0
+Free List [ Size 1 ]: [ addr:1096 sz:904 ]
+
+ptr[513] = Alloc(34) returned 1100 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1136 sz:864 ]
+
+Free(ptr[513])
+returned 0
+Free List [ Size 1 ]: [ addr:1096 sz:904 ]
+
+Free(ptr[511])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+
+ptr[514] = Alloc(14) returned 1004 (searched 1 elements)
+Free List [ Size 1 ]: [ addr:1020 sz:980 ]
+
+Free(ptr[514])
+returned 0
+Free List [ Size 1 ]: [ addr:1000 sz:1000 ]
+

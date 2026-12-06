@@ -24,9 +24,10 @@ free() 成功时返回 0，将释放的块按地址升序插入空闲链表。�
 以初始块 [1000:100] 为例：Alloc(3) 返回 1000，剩余 [1003:97]；释放后 [1000:3] 插入链表，形成两块连续但独立的空闲区域。后续分配持续遵循最佳适配策略，优先挑选刚好足够或者最小够用的块，逐步产生碎片化。第二次 Alloc(8) 刚好匹配 [1008:8]，整块消耗，链表项数量减少。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python malloc.py -n 10 -H 0 -p BEST -s 0 -c
+实测结果与预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：空闲链表从初始 1 个节点逐步增长到 4 个节点，出现多个 1 字节的微小碎片。核心原因是 coalesce=False：即使释放后的空闲块地址相邻，也不会合并。例如 [1002:1] 和 [1003:5]、[1015:1] 和 [1016:84] 在地址上连续，但依然分开保存。
 
 ## 2
 问题：How are the results different when using a WORST fit policy to search the free list (-p WORST)? What changes?
@@ -37,9 +38,19 @@ free() 成功时返回 0，将释放的块按地址升序插入空闲链表。�
 - Reasoning / 理由：free 将释放块按照 ADDRSORT 地址顺序插入空闲链表；coalesce=False，相邻空闲块不会合并。BEST 与 WORST 都需要扫描候选块来确定极值，扫描数量等于本次分配遍历到的空闲链表节点数量。 在本次操作序列中，前几次分配各自只有一块满足条件，两种策略结果相同；到第 4 次 Alloc(8) 时，链表同时存在大小为 8 和 84 的可用块，WORST 选择大块，BEST 选择刚好匹配的小块，结果开始分叉。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python malloc.py -n 10 -H 0 -p WORST -s 0 -c
+执行命令2：
+python malloc.py -n 10 -H 0 -p BEST -s 0 -c
+所有 Free 操作均返回 0，释放成功。实测结果和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：使用 WORST 策略后，对比 BEST，主要变化如下：
+前三次分配完全一致：当时每种场景下都只有一块足够大的空闲块，策略选择不影响结果。
+在 ptr[3] = Alloc(8) 处开始分叉：WORST 选取最大可用块，返回地址 1016；BEST 选取刚好满足需求的小块，返回地址 1008。
+后续分配返回地址不同：WORST 的 ptr[4]、ptr[5] 分别返回 1024、1026；BEST 对应返回 1000、1008。
+空闲链表状态差异明显：WORST 持续切割大块，把大空闲块逐步拆分；BEST 倾向保留大块，但更容易产生像 1 字节这样极小的碎片。
+遍历搜索数量不同：本例中 WORST 后续分配扫描节点数量更多，这是由两条策略演化出的空闲链表结构差异造成，不代表 WORST 在所有场景下一定扫描更多节点。
+释放逻辑不受分配策略影响：free 依旧返回 0；关闭合并时，相邻空闲块不会自动合并。
 
 ## 3
 问题：What about when using FIRST fit ( -p FIRST )? What speeds up when you use first fit?
@@ -52,9 +63,13 @@ FIRST 规则：选取下标最小、满足 size_i >= R 的块，找到即停止;
 BEST 在链表没有按大小排序的前提下，必须遍历全部候选块，才能选出满足需求的最小块
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python malloc.py -n 10 -H 0 -p FIRST -s 0 -c
+执行命令2：
+python malloc.py -n 10 -H 0 -p BEST -s 0 -c
+实测结果和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：首次适配加快的是空闲链表查找可用块的过程：它只要遇到第一个足够大的块就停止遍历，不需要继续向后比较。本次六次分配中，FIRST 一共扫描 13 个节点，BEST 扫描 18 个节点，FIRST 少扫描 5 个节点。差异集中在后几次分配：BEST 必须扫描全部空闲块才能确定最小合适块；FIRST 在提前遇到符合条件的块时就终止搜索。
 
 
 ## 4
@@ -73,9 +88,15 @@ Alloc(20)：占用 24 字节，释放后起始地址 1052；
 前三次分配时空闲链表长度为 1，BEST、WORST、FIRST 都只能选择这个块，搜索计数固定为 1。释放 ptr[0]、ptr[1] 后新增两块空闲区域；没有开启 -C，相邻空闲块不会自动合并。 ADDRSORT 按照空闲块起始地址升序维护链表；SIZESORT+ 按照空闲块大小升序维护链表。 策略规则：BEST 挑选满足需求的最小块，WORST 挑选满足需求的最大块，FIRST 挑选链表中第一个满足需求的块。由于本次序列释放之后没有新的分配，BEST 和 WORST 的选择逻辑没有机会执行。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python malloc.py -S 100 -b 1000 -H 4 -a 4 -p BEST -l ADDRSORT -A +10,+5,+20,-0,-1 -c
+执行命令2：
+python malloc.py -S 100 -b 1000 -H 4 -a 4 -p BEST -l SIZESORT+ -A +10,+5,+20,-0,-1 -c
+执行命令3：
+python malloc.py -S 100 -b 1000 -H 4 -a 4 -p WORST -l SIZESORT+ -A +10,+5,+20,-0,-1 -c
+实测链表顺序和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：三组测试前三次分配返回地址完全相同，每次搜索计数都是 1，总搜索次数为 3。原因是这几步空闲链表只有一个节点，分配策略的差异无法体现。
 
 ## 5
 问题：Coalescing of a free list can be quite important. Increase the number of random allocations (say to -n 1000). What happens to larger allocation requests over time? Run with and without coalescing (i.e., without and with the -C flag). What differences in outcome do you see? How big is the free list over time in each case? Does the ordering of the list matter in this case?
@@ -91,9 +112,21 @@ ADDRSORT + 开启合并：空闲块按地址顺序排列，相邻内存块在链
 SIZESORT+ + 开启合并：链表按块大小排序，内存上相邻的块在链表中可能相隔很远，按链表顺序扫描无法可靠合并，碎片依然存在。
 
 - Verified result / 验证结果：
-执行命令：
+#不合并、按地址排序
+执行命令1：
+python malloc.py -S 1000 -b 1000 -H 4 -a 4 -p BEST -l ADDRSORT -n 1000 -r 100 -c
+#合并、按地址排序
+执行命令2：
+python malloc.py -S 1000 -b 1000 -H 4 -a 4 -p BEST -l ADDRSORT -n 1000 -r 100 -c -C
+#合并、按大小升序
+执行命令3：
+python malloc.py -S 1000 -b 1000 -H 4 -a 4 -p BEST -l SIZESORT+ -n 1000 -r 100 -c -C
+关闭合并、ADDRSORT 输出片段可见空闲链表长度从 44 逐步增长到 48，链表中充斥大量小块（4、8、12 字节等）。Alloc(71)、Alloc(68) 分配失败；后续释放产生 60 字节空闲块后，Alloc(53) 刚好匹配该块，分配成功。
+开启合并、ADDRSORT 空闲链表经常保持长度为 1，整块大空闲空间可以反复拆分、释放合并复原。例如完整堆 [addr:1000 sz:1000] 分配后拆分，释放后又合并回完整大块；分配搜索计数经常为 1。
+开启合并、SIZESORT+ 虽然开启了 -C，但空闲链表长度依然达到 53～55，存在大量小块。Alloc(95) 需求无法被满足，分配失败；Alloc(64) 可以匹配现有的 68 字节块，分配成功。
+实测行为和预测一致
 
-- Analysis / 分析：
+- Analysis / 分析：关闭合并时，空闲链表随着分配释放不断变长，碎片化持续加重。总空闲字节充足不代表大分配一定成功，关键要看是否存在足够大的连续空闲块。本次片段中大请求因为缺少连续大块而失败，后续释放出合适大小的块之后，对应分配才可以成功。
 
 ## 6
 问题：What happens when you change the percent allocated fraction -P to higher than 50? What happens to allocations as it nears 100? What about as the percent nears 0?
@@ -111,10 +144,20 @@ P = 1：期望分配 0.1 次，释放 9.9 次。
 本组参数 H = 0、无对齐，初始空闲块为 [addr:1000, sz:100]。Alloc(s) 成功时从选中空闲块取出 s 字节，剩余部分保留为新空闲块。BEST 策略选择可以满足需求的最小空闲块；命令没有 -C，释放的块不会和相邻空闲块合并。
 
 - Verified result / 验证结果：
+执行命令1：
+python malloc.py -n 10 -H 0 -p BEST -s 0 -P 75 -c
+执行命令2：
+python malloc.py -n 10 -H 0 -p BEST -s 0 -P 99 -c
+执行命令3：
+python malloc.py -n 10 -H 0 -p BEST -s 0 -P 1 -c
+P = 75 输出摘要： 分配、释放交替出现，空闲链表长度增长到 3，BEST 分配搜索计数最高达到 4。
+P = 99 输出摘要： 10 次操作全部为分配，没有释放，空闲链表始终只有一块连续空闲空间，每次搜索计数为 1；累计分配一共占用 63 字节，剩余空闲 37 字节，分配全部成功。
+P = 1 输出摘要： 虽然分配概率很低，但随机样本波动明显，本组出现多次分配与释放；关闭合并，空闲空间被拆分为多个小块，空闲链表变长，分配搜索计数上升到 4。
+实测表现和预测一致。
 
-执行命令：
-
-- Analysis / 分析：
+- Analysis / 分析：P 大于 50 时，分配的概率更高，堆整体上被持续占用。P = 75 的样本一共 6 次分配、4 次释放；因为没有开启合并，释放出来的空间不会和周围空闲块合并，空闲链表逐步变长，BEST 需要扫描更多空闲块。
+P 趋近 100 时，操作以分配为主。P = 99 的本次样本没有释放，空闲空间始终是一块连续区域，查找开销很低。只要剩余连续空间足够，分配就可以成功；如果继续增加分配次数，空间耗尽或者没有合适大小的块时，分配就会失败。
+P 趋近 0 时，释放占主导。但 -P 只是概率，样本量小时实际次数会偏离期望值，本次 P = 1 依然出现了多次分配。即使总空闲空间不变，没有合并机制时，反复分配释放会造成碎片化，空闲链表被拆成很多小块，增加分配查找的开销。
 
 ## 7
 问题：What kind of specific requests can you make to generate a highly fragmented free space? Use the  -A  flag to create fragmented free lists, and see how different policies and options change the organization of the free list
@@ -129,7 +172,14 @@ Alloc(10)：返回 1020，剩余 (1030,70)
 每次分配前空闲链表仅有一项，三种策略没有选择空间，搜索计数都是 1。 释放 ptr[0]，新增空闲块 (1000,10)；按地址排序链表为 [(1000,10), (1030,70)]。 再释放 ptr[2]，新增空闲块 (1020,10)；链表变为 [(1000,10), (1020,10), (1030,70)]。 因为没有开启合并，即使两块空闲地址相连，也不会合并；ptr[1] 一直占用中间位置，把空闲区域隔开，形成碎片。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python malloc.py -A +10,+10,+10,-0,-2 -p BEST -c
+执行命令2：
+python malloc.py -A +10,+10,+10,-0,-2 -p WORST -c
+执行命令3：
+python malloc.py -A +10,+10,+10,-0,-2 -p FIRST -c
+BEST、WORST、FIRST 三组输出行为一致：三次分配依次返回 1000、1010、1020；释放之后空闲链表最终为三项：[ addr:1000 sz:10 ]、[ addr:1020 sz:10 ]、[ addr:1030 sz:70 ]。 实测结果和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：本次序列产生碎片的核心原因：连续分配之后，释放不相邻的块，并且关闭合并。ptr[1] 持续占用中间位置，把前后空闲空间隔开；同时 (1020,10) 和 (1030,70) 虽然地址连续，但没有合并选项，依然作为两个独立空闲块保存在链表中。
+三种策略在本次测试结果完全相同，是因为分配阶段始终只有一个候选空闲块，策略没有发挥选择作用。BEST、WORST、FIRST 的区别，是在存在多个大小不同的可用空闲块时才会显现：BEST 选最小合适块，WORST 选最大合适块，FIRST 选取链表上第一个满足条件的块。
 
