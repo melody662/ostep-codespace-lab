@@ -59,9 +59,12 @@ are right?
 全部合法地址集合：{0,1,2,3,11,12,13,14,15}。 剩余非法地址集合：{4,5,6,7,8,9,10}。 所以最低非法地址是 4，最高非法地址是 10。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：python segmentation.py -a 16 -p 32 --b0 24 --l0 4 --b1 18 --l1 5 -A 3,11,4,10 -c
+执行命令2:python vm-segmentation/segmentation.py -a 16 -p 32 --b0 24 --l0 4 --b1 18 --l1 5 -A 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 -c
+ 实测结果和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：段 0 的合法区间是 0～3，因此 3 是段 0 的上边界；VA=4 归属段 0，但超出 limit，触发段 0 越界。 段 1 为反向增长段，合法下界是 asize - limit1 = 11，不是 0 或者 limit 本身。VA=11 是段 1 第一个合法地址；VA=10 虽然属于段 1 分区，但位置在合法区间之前，触发段 1 越界。
+整个地址空间非法区间为 4～10：其中 4～7 属于段 0 越界，8～10 属于段 1 越界。 常见错误：直接把 limit0 = 4 当成段 0 最高合法地址；或是误以为段 1 从 0 开始合法。边界判断规则：正向段最高合法地址为 limit - 1，负向段最低合法地址为 asize - limit。
 
 ## 3
 问题：Let’s say we have a tiny 16-byte address space in a 128-byte physical memory. What base and bounds would you set up so as to get the simulator to generate the following translation results for the specified address stream: valid, valid, violation, ..., violation, valid, valid? Assume the following parameters: segmentation.py -a 16 -p 128 -A 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --b0 ? --l0 ? --b1 ? --l1 ?
@@ -76,9 +79,10 @@ VA15：PA = 6 + (15 - 16) = 5 段 1 内部物理下界为 b1 - l1 = 4，因此 V
 物理内存一共 128 字节，段 0 占用 PA0～1，段 1 占用 PA4～5，都在物理内存范围内，满足约束。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python segmentation.py -a 16 -p 128 -A 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 --b0 0 --l0 2 --b1 6 --l1 2 -c
+实测结果和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：运行结果完全符合题目要求：VA0、VA1 合法，VA2～VA13 全部越界，VA14、VA15 合法。分段分界点为地址空间中点 8，中间的违规地址分为两部分：VA2～7 属于段 0 越界，VA8～13 属于段 1 越界。
 
 ## 4
 问题：Assume we want to generate a problem where roughly 90% of the randomly-generated virtual addresses are valid (not segmentation violations). How should you configure the simulator to do so? Which parameters are important to getting this outcome?
@@ -90,9 +94,10 @@ VA15：PA = 6 + (15 - 16) = 5 段 1 内部物理下界为 b1 - l1 = 4，因此 V
 地址空间被最高位对半划分，段 0、段 1 的界限各自不能超过地址空间的一半，否则多出的部分不会生效。取 2^a = 128，计算得到目标合计约 115.2，因此选择 l_0=58,\ L=57。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python segmentation.py -a 128 -p 512 -b 0 -l 58 -B 512 -L 57 -s 0 -c
+本次运行样本一共 5 个地址，其中 4 个合法，样本有效率 80%，和理论值接近但不完全一致，符合小样本随机波动的预期。
 
-- Analysis / 分析：
+- Analysis / 分析：配置思路的核心就是让两段合法虚拟地址数量之和占总地址空间的 90%。本例参数对应的理论有效率约 89.8%，满足题目 “大约 90%” 的要求。
 
 ## 5
 问题：Can you run the simulator such that no virtual addresses are valid? How?
@@ -110,6 +115,7 @@ paddr = B_1 + (VA - A)
 因此参数  -l 0 -L 0  可以让两个段都没有可访问的虚拟地址。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python segmentation.py -a 128 -p 512 -b 0 -l 0 -B 512 -L 0 -s 0 -c
+实测结果和预测一致，本次采样的全部虚拟地址都发生段越界，没有合法地址。
 
-- Analysis / 分析：
+- Analysis / 分析：L0 = 0 时，即使是虚拟地址 0，也不满足 VA < L0，段 0 没有任何合法地址；L1 = 0 时，段 1 不会保留任何末尾合法地址，全部判定越界。

@@ -1,0 +1,30 @@
+ARG seed 0
+ARG address space size 16
+ARG phys mem size 32
+
+Segment register information:
+
+  Segment 0 base  (grows positive) : 0x00000018 (decimal 24)
+  Segment 0 limit                  : 4
+
+  Segment 1 base  (grows negative) : 0x00000012 (decimal 18)
+  Segment 1 limit                  : 5
+
+Virtual Address Trace
+  VA  0: 0x00000000 (decimal:    0) --> VALID in SEG0: 0x00000018 (decimal:   24)
+  VA  1: 0x00000001 (decimal:    1) --> VALID in SEG0: 0x00000019 (decimal:   25)
+  VA  2: 0x00000002 (decimal:    2) --> VALID in SEG0: 0x0000001a (decimal:   26)
+  VA  3: 0x00000003 (decimal:    3) --> VALID in SEG0: 0x0000001b (decimal:   27)
+  VA  4: 0x00000004 (decimal:    4) --> SEGMENTATION VIOLATION (SEG0)
+  VA  5: 0x00000005 (decimal:    5) --> SEGMENTATION VIOLATION (SEG0)
+  VA  6: 0x00000006 (decimal:    6) --> SEGMENTATION VIOLATION (SEG0)
+  VA  7: 0x00000007 (decimal:    7) --> SEGMENTATION VIOLATION (SEG0)
+  VA  8: 0x00000008 (decimal:    8) --> SEGMENTATION VIOLATION (SEG1)
+  VA  9: 0x00000009 (decimal:    9) --> SEGMENTATION VIOLATION (SEG1)
+  VA 10: 0x0000000a (decimal:   10) --> SEGMENTATION VIOLATION (SEG1)
+  VA 11: 0x0000000b (decimal:   11) --> VALID in SEG1: 0x0000000d (decimal:   13)
+  VA 12: 0x0000000c (decimal:   12) --> VALID in SEG1: 0x0000000e (decimal:   14)
+  VA 13: 0x0000000d (decimal:   13) --> VALID in SEG1: 0x0000000f (decimal:   15)
+  VA 14: 0x0000000e (decimal:   14) --> VALID in SEG1: 0x00000010 (decimal:   16)
+  VA 15: 0x0000000f (decimal:   15) --> VALID in SEG1: 0x00000011 (decimal:   17)
+
