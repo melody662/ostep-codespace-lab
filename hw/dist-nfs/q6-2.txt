@@ -1,0 +1,7 @@
+11 Attr READ
+11 Block READ
+11 Close READ
+11 Dir READ
+11 Dir RW
+11 Open READ
+11 Open RW

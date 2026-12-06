@@ -161,6 +161,13 @@ d_avg = (1/N) * Σ d_i d_max = max(d_i) d_min = min(d_i)
 如果缺少配对标识，强行依靠相邻行、同 FID 的时间差计算，会发生错配，得到虚假无效的延迟。
 
 - Verified result / 验证结果：
-执行命令：
+#检查是否存在 reply 相关标记
+awk 'BEGIN{n=0;r=0} NF{n++; if(tolower($0) ~ /reply|response|rsp/)r++} END{printf "records=%d reply_markers=%d\n", n, r}' sampleTrace.csv > ../../../hw/dist-nfs/q6-1.txt
 
-- Analysis / 分析：
+#查看不同记录的字段结构
+awk 'NF{print NF, $2, $3}' sampleTrace.csv | sort -u > ../../../hw/dist-nfs/q6-2.txt
+运行得到：trace 共有 1000 条有效记录，reply_markers=0，整条 trace 没有应答标记；记录类型包含 Attr、Block、Close、Dir、Open 等操作，没有独立的应答记录，也没有请求唯一 ID。运行结果和预测一致，无法完成请求与应答配对，不能计算延迟。
+
+- Analysis / 分析：延迟计算依赖请求和应答的配对，需要请求唯一标识区分每一组 RPC。本次 trace 全部记录都只是 NFS 操作事件，没有 reply 标记、没有独立应答行，缺少配对所必需的关键字段。
+FID、HOST、偏移量都不能作为可靠的配对键，强行依靠相邻行、同文件的时间差去计算延迟，会出现错配，得到虚假结果。
+因此无法求出平均、最大、最小延迟，也无法绘制延迟分布直方图。如果后续 trace 补充请求 ID，并且区分请求、应答记录，才可以用应答时间减去请求时间计算延迟，再做统计和绘图。
