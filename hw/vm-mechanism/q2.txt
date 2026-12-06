@@ -1,0 +1,26 @@
+
+ARG seed 0
+ARG address space size 1k
+ARG phys mem size 16k
+
+Base-and-Bounds register information:
+
+  Base   : 0x00003082 (decimal 12418)
+  Limit  : 472
+
+Virtual Address Trace
+  VA  0: 0x000001ae (decimal:  430) --> PA or segmentation violation?
+  VA  1: 0x00000109 (decimal:  265) --> PA or segmentation violation?
+  VA  2: 0x0000020b (decimal:  523) --> PA or segmentation violation?
+  VA  3: 0x0000019e (decimal:  414) --> PA or segmentation violation?
+  VA  4: 0x00000322 (decimal:  802) --> PA or segmentation violation?
+  VA  5: 0x00000136 (decimal:  310) --> PA or segmentation violation?
+  VA  6: 0x000001e8 (decimal:  488) --> PA or segmentation violation?
+  VA  7: 0x00000255 (decimal:  597) --> PA or segmentation violation?
+  VA  8: 0x000003a1 (decimal:  929) --> PA or segmentation violation?
+  VA  9: 0x00000204 (decimal:  516) --> PA or segmentation violation?
+
+For each virtual address, either write down the physical address it translates to
+OR write down that it is an out-of-bounds address (a segmentation violation). For
+this problem, you should assume a simple virtual address space of a given size.
+
