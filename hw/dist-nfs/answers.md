@@ -103,9 +103,28 @@ delta 很大、为负数、无固定规律：随机 / 乱序访问。
 统计时只使用 Block READ 和 Block WRITE。Attr 记录的 SIZE 是元数据，不能作为数据块；Open 里的 SIZE 代表文件总长度，不是单次块读取大小。如果一条轨迹没有该文件的 Block WRITE，只能说明在这条轨迹中没有观测到写操作，不能断定该文件永远不会被写。
 
 - Verified result / 验证结果：
-执行命令：
+#q4-1.txt：统计所有 Block READ / WRITE 的顺序、跳跃、回退统计
+awk '$2=="Block" && ($3=="READ" || $3=="WRITE") {fid=$5;op=$3;off=$7+0;sz=$9+0;key=op":"fid;if(key in last_end){d=off-last_end[key];transitions[key]++;if(d==0)seq[key]++;else{nons[key]++;if(d<0)back[key]++;}}blocks[key]++;last_end[key]=off+sz;}END{for(key in blocks){split(key,a,":");printf("op=%s fid=%s blocks=%d transitions=%d seq=%d nonseq=%d back=%d\n",a[1],a[2],blocks[key],transitions[key]+0,seq[key]+0,nons[key]+0,back[key]+0);}}' sampleTrace.csv > ../../../hw/dist-nfs/q4-1.txt
+
+#q4-2.txt：查看 FID=561e00000003601a 的块记录
+awk '$2=="Block" && $5=="561e00000003601a"{print $1,$3,$7,$9}' sampleTrace.csv > ../../../hw/dist-nfs/q4-2.txt
+
+#q4-3.txt：查看 FID=211e00000001681c 的块记录
+awk '$2=="Block" && $5=="211e00000001681c"{print $1,$3,$7,$9}' sampleTrace.csv > ../../../hw/dist-nfs/q4-3.txt
+
+#q4-4.txt：统计 Block WRITE 总条数
+awk '$2=="Block" && $3=="WRITE"{n++} END{print "Block_WRITE=" n+0}' sampleTrace.csv > ../../../hw/dist-nfs/q4-4.txt
+实际输出和预测基本吻合：561e00000003601a 以分段顺序读取为主，伴随跳转；211e00000001681c 存在跳跃与回退，属于随机读；同时 trace 中没有 Block WRITE 请求，和预测一致。其余文件也各自出现不同程度的顺序、随机、回退访问。
 
 - Analysis / 分析：
+1. 文件 561e00000003601a：
+该文件一共 232 次块读，231 次转移，其中 210 次顺序、21 次非顺序、11 次回退。每次读取大小固定 1024 字节，连续一段内块首尾衔接，但经常跳到其他偏移位置，之后再继续顺序读取。整体属于分段顺序读，夹杂随机跳转。轨迹没有写记录，写访问模式无法判定。
+2. 文件 211e00000001681c：
+一共 5 次块读，4 次转移，2 次顺序、2 次非顺序、1 次回退。块偏移序列：0、8192、110592、98304、106496，存在向前回退。虽然存在两段连续读取，但访问位置不单调，不是完整顺序扫描，判定为随机读。无 Block WRITE 记录，无法判断写模式。
+3. 其他文件：
+从汇总表可以看到，部分文件顺序占比很低，回退次数多，随机特征明显；少数文件全部转移都是顺序，属于严格顺序读。
+4. 写访问判断：
+q4-4.txt 结果为 0，本次轨迹中没有观察到任何 Block WRITE。不能判定这些文件是顺序写或者随机写，仅说明在该观测区间内没有写块操作。
 
 ## 5
 问题：
