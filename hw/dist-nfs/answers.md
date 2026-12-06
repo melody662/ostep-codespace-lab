@@ -93,12 +93,15 @@ Attr 中的 SIZE：全部 512 条 Attr 记录的 SIZE 都是 0。
 2. 客户端分布：总共有 52 个客户端发起请求，但流量不是均匀分散。前两个主机（4152、2012）请求数量遥遥领先，属于少数主机主导流量的模式。
 
 ## 4
-问题：
+问题：You can also look at requests to a given file and determine how files are being accessed. For example, is a given file being read or written sequentially? Or randomly? Look at the details of READ and WRITE requests/replies to compute the answer.
 
-- Prediction / 预测：
+- Prediction / 预测：预期按照 FID 和读写类型分组，比对相邻块的偏移：如果下一个块的起始偏移刚好等于上一个块的结束位置，则判定为顺序访问；如果出现大幅度跳转、回退或者步长没有规律，则属于随机访问。 根据给出的片段推测：561e00000003601a 整体以 1024 字节为单位分段顺序读取，中间存在一次较大跳跃；211e00000001681c 的读取偏移杂乱，包含回退，属于随机读。片段中没有出现 Block WRITE，无法判断写访问模式。
 
+- Reasoning / 理由：对同一个 FID、同一种操作（READ / WRITE）的 Block 记录按时间先后排序。设第 i 条请求起始偏移为 off_i，长度为 size_i，结束位置 end_i = off_i + size_i。 定义相邻偏移差：delta = off_{i+1} - end_i。
+delta = 0：严格连续顺序访问；
+delta 很大、为负数、无固定规律：随机 / 乱序访问。
+统计时只使用 Block READ 和 Block WRITE。Attr 记录的 SIZE 是元数据，不能作为数据块；Open 里的 SIZE 代表文件总长度，不是单次块读取大小。如果一条轨迹没有该文件的 Block WRITE，只能说明在这条轨迹中没有观测到写操作，不能断定该文件永远不会被写。
 
-- Reasoning / 理由：
 - Verified result / 验证结果：
 执行命令：
 
