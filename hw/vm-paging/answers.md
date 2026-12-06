@@ -16,9 +16,16 @@
 线性页表需要为每一个 VPN 维护一个 PTE。模拟器中每个页表项占 4 字节，总大小 = VPN 数量 × 4 B。 物理内存 512 MB 对应的物理帧数量是 512MB/1KB，它只决定 PFN 可以表示多大范围，不改变虚拟地址空间划分出来的 VPN 个数。 -u 50 是随机填充有效位的概率参数，有效项只是统计上约一半，不能保证精确值。-n 0 代表不生成待翻译虚拟地址，只是打印页表本身。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python paging-linear-translate.py -P 1k -a 1m -p 512m -v -n 0
+执行命令2：
+python paging-linear-translate.py -P 1k -a 2m -p 512m -v -n 0
+执行命令3：
+python paging-linear-translate.py -P 1k -a 4m -p 512m -v -n 0
+页表项数量和预测一致，对应的页表大小分别为 4 KB、8 KB、16 KB。实测结果和预测相符。
 
-- Analysis / 分析：
+- Analysis / 分析：固定页大小时，线性页表的大小随虚拟地址空间大小线性增长。地址空间翻倍，VPN 数量翻倍，页表总大小随之翻倍。物理内存大小只影响物理帧编号，不改变虚拟地址空间的页划分，因此不改变线性页表的开销。
+-n 0 只是不运行地址翻译，完整的线性页表依然会被建立并打印。-v 输出页表索引和对应的 PTE 值；有效页表项以高位标记（0x800...）区分，无效项一般为 0x00000000。本次输出是片段，无法统计准确的有效 PTE 数量，如果要统计需要保留完整输出。
 
 ## 2
 问题：Then, let’s understand how linear page table size changes as page size grows. Before running any of these, try to think about the expected trends. How should page-table size change as the address space grows? As the page size grows? Why not use big pages in general?
@@ -36,7 +43,13 @@ P = 4k：条目数 256，页表大小 1 KiB
 物理内存 512 MB 只决定物理帧编号 PFN 的范围，不影响 VPN 数量，因此不会改变线性页表的条目总数。 大页的权衡：大页减少页表项、提升 TLB 命中率；但会产生内部碎片，单个进程最后一页平均浪费约半个页大小，稀疏地址空间、小型进程会浪费大量内存。同时换页、内存清零、写时复制的粒度更大，开销更高，因此不会一概使用大页。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python  paging-linear-translate.py -P 1k -a 1m -p 512m -v -n 0
+执行命令2：
+python paging-linear-translate.py -P 2k -a 1m -p 512m -v -n 0
+执行命令3：
+python paging-linear-translate.py -P 4k -a 1m -p 512m -v -n 0
+
 
 - Analysis / 分析：
 
@@ -59,9 +72,19 @@ P = 4k：条目数 256，页表大小 1 KiB
 - Reasoning / 理由：页大小为 1 KB，偏移量占低 10 位；虚拟地址空间一共 16 KB，一共划分出 16 个 VPN，编号范围 0～15。物理内存 32 KB，一共 32 个物理帧，PFN 范围 0～31。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python paging-linear-translate.py -P 1k -a 16k -p 32k -v -u 0
+执行命令2：
+python paging-linear-translate.py -P 1k -a 16k -p 32k -v -u 25
+执行命令3：
+python paging-linear-translate.py -P 1k -a 16k -p 32k -v -u 50
+执行命令4：
+python paging-linear-translate.py -P 1k -a 16k -p 32k -v -u 75
+执行命令5：
+python paging-linear-translate.py -P 1k -a 16k -p 32k -v -u 100
+实测趋势和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：-u 0 时所有页表项无效，注意 0x00000000 代表无效映射，不等于映射到物理帧 0。-u 是概率参数，不是固定配额，所以 -u 50 不一定刚好得到 8 个有效页，本次实验出现 9 个有效页就是随机波动的体现
 
 ## 4
 问题：Now let’s try some different random seeds, and some different (and sometimes quite crazy) address-space parameters, for variety. Which of these parameter combinations are unrealistic? Why?
@@ -78,9 +101,18 @@ P = 4k：条目数 256，页表大小 1 KiB
 3. 第三组：页大小 1 MB，地址空间 256 MB，物理内存 512 MB。计算上全部合法；现代硬件支持大页，嵌入式系统也可能使用大粒度映射，因此该配置逻辑可行，只是不是默认小页方案。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python paging-linear-translate.py -P 8 -a 32 -p 1024 -v -s 1
+执行命令2：
+python paging-linear-translate.py -P 8k -a 32k -p 1m -v -s 2
+执行命令3：
+python paging-linear-translate.py -P 1m -a 256m -p 512m -v -s 3
+模拟器运行结果和预测的逻辑一致。
 
 - Analysis / 分析：
+第一组参数明显不现实：8 字节的页粒度太小，地址空间只有 32 字节，无法存放普通程序、栈、堆等基础结构，不符合 MMU 的常规设计目标。
+第二组参数中，8 KB 页大小本身合理，但整个进程地址空间仅有 4 个虚拟页。物理内存可以给多个进程共用，物理内存更大本身没有错误，但单进程地址空间规模过小，不符合普通应用程序的使用场景，属于很不现实的配置。
+第三组属于边缘可行配置：1 MB 大页是真实硬件支持的功能。该配置的页表规模、物理帧范围都合法，在嵌入式、特殊高性能场景下可以使用；只是如果全部使用大页，会带来较大内部碎片，因此通用操作系统不会默认全部采用这种方案。
 
 ## 5
 问题：Use the program to try out some other problems. Can you find the limits of where the program doesn’t work anymore? For example, what happens if the address-space size is bigger than physical memory?
@@ -104,6 +136,15 @@ PA = (PFN 大于等于 log_2(page size)) | offset
 一旦违反任意一条，程序直接报错，不会继续执行分页模拟。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令1：
+python paging-linear-translate.py -P 1k -a 1m -p 512k -v -n 5
+执行命令2：
+python paging-linear-translate.py -P 16 -a 64 -p 128 -v -n 5
+执行命令3：
+python paging-linear-translate.py -P 3k -a 16k -p 64k -v -n 5
+实测现象和预测一致。
 
-- Analysis / 分析：
+- Analysis / 分析：这个模拟器和真实操作系统不一样：真实系统支持地址空间远大于物理内存，依靠交换 / 换页；但这个教学模拟器不支持交换，它要求物理内存足够容纳整个地址空间，物理内存必须严格更大。
+第一组实验验证了这个限制：地址空间超过物理内存直接报错。
+第三组实验验证对齐约束：地址空间必须是页大小整数倍，同时页大小本身需要是 2 的幂，否则参数校验失败。
+第二组合法案例可以手工校验翻译：页表中有效项携带有效位 + PFN，翻译时拆分 VPN 和页内偏移，拼接得到物理地址；VPN 对应的页表项无效时，地址翻译失败。本次运行中部分虚拟地址命中有效页，成功映射，其余地址无效
