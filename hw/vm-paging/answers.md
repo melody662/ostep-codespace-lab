@@ -49,9 +49,11 @@ python  paging-linear-translate.py -P 1k -a 1m -p 512m -v -n 0
 python paging-linear-translate.py -P 2k -a 1m -p 512m -v -n 0
 执行命令3：
 python paging-linear-translate.py -P 4k -a 1m -p 512m -v -n 0
+页表项数量与预测一致，实测结果符合预期。
 
-
-- Analysis / 分析：
+- Analysis / 分析：1. 地址空间增大：页大小和 PTE 大小不变的前提下，VPN 数量随地址空间成正比增加，页表大小线性增长。
+2. 页大小增大：地址空间固定，一页能覆盖更多虚拟地址，所需 VPN 数量变少，页表大小随之减小。本次三组实验直观验证了该反比关系。
+3. 不普遍使用大页的原因：大页的收益是页表更小、TLB 效率更高；代价是内部碎片增加、内存分配粒度粗。对于小程序、稀疏使用的地址空间，大页会造成内存浪费；同时大页的换页、拷贝开销更高。操作系统一般按需配合大页，而不是全部使用大页。
 
 ## 3
 问题：Now let’s do some translations. Start with some small examples, and change the number of pages that are allocated to the address space with the -u flag. What happens as you increase the percentage of pages that are allocated in each address space?
