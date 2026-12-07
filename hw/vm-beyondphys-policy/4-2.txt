@@ -1,0 +1,36 @@
+ARG addresses 1,1,1,2,2,2,3,3,3,1,1,1,2,2,2,4,4,4,1,1,1
+ARG addressfile 
+ARG numaddrs 10
+ARG policy RAND
+ARG clockbits 2
+ARG cachesize 4
+ARG maxpage 10
+ARG seed 1
+ARG notrace False
+
+Solving...
+
+Access: 1  MISS Left  ->          [1] <- Right Replaced:- [Hits:0 Misses:1]
+Access: 1  HIT  Left  ->          [1] <- Right Replaced:- [Hits:1 Misses:1]
+Access: 1  HIT  Left  ->          [1] <- Right Replaced:- [Hits:2 Misses:1]
+Access: 2  MISS Left  ->       [1, 2] <- Right Replaced:- [Hits:2 Misses:2]
+Access: 2  HIT  Left  ->       [1, 2] <- Right Replaced:- [Hits:3 Misses:2]
+Access: 2  HIT  Left  ->       [1, 2] <- Right Replaced:- [Hits:4 Misses:2]
+Access: 3  MISS Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:4 Misses:3]
+Access: 3  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:5 Misses:3]
+Access: 3  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:6 Misses:3]
+Access: 1  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:7 Misses:3]
+Access: 1  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:8 Misses:3]
+Access: 1  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:9 Misses:3]
+Access: 2  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:10 Misses:3]
+Access: 2  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:11 Misses:3]
+Access: 2  HIT  Left  ->    [1, 2, 3] <- Right Replaced:- [Hits:12 Misses:3]
+Access: 4  MISS Left  -> [1, 2, 3, 4] <- Right Replaced:- [Hits:12 Misses:4]
+Access: 4  HIT  Left  -> [1, 2, 3, 4] <- Right Replaced:- [Hits:13 Misses:4]
+Access: 4  HIT  Left  -> [1, 2, 3, 4] <- Right Replaced:- [Hits:14 Misses:4]
+Access: 1  HIT  Left  -> [1, 2, 3, 4] <- Right Replaced:- [Hits:15 Misses:4]
+Access: 1  HIT  Left  -> [1, 2, 3, 4] <- Right Replaced:- [Hits:16 Misses:4]
+Access: 1  HIT  Left  -> [1, 2, 3, 4] <- Right Replaced:- [Hits:17 Misses:4]
+
+FINALSTATS hits 17   misses 4   hitrate 80.95
+
