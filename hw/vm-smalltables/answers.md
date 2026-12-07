@@ -13,10 +13,10 @@
 因此寄存器数量不会随页表层级增加而增加。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python3 paging-multilevel-translate.py -c
+运行 -c 输出的地址翻译流程和缺页情况与预测一致。成功翻译的地址一共发生 3 次内存引用；PDE 有效、PTE 无效时触发缺页，对应 2 次内存引用；本次输出里没有出现 PDE 无效的情况，该规则依旧符合理论预期。
 
-- Analysis / 分析：
-
+- Analysis / 分析：两级页表翻译时，先读取 PDE，再读取 PTE，最后读取目标数据。只要中间某一级表项标记为无效，就会停止后续访问并抛出缺页故障。随机种子只改变页表内容、虚拟地址和表项有效位，不会改变访问次数的判定规则。统计口径上，完整翻译并取出数据是 3 次内存访问；只统计页表查找则为 2 次，需要区分清楚。
 
 ## 2
 问题：Use the simulator to perform translations given random seeds 0, 1, and 2, and check your answers using the `-c` flag. How many memory references are needed to perform each lookup?
@@ -31,8 +31,16 @@
 
 - Verified result / 验证结果：
 执行命令：
+python paging-multilevel-translate.py -s 0 -c > ../../../hw/vm-smalltables/2-1.txt
+python paging-multilevel-translate.py -s 1 -c > ../../../hw/vm-smalltables/2-2.txt
+python paging-multilevel-translate.py -s 2 -c > ../../../hw/vm-smalltables/2-3.txt
+根据输出统计：
+成功完成地址翻译并读出数据：3 次内存引用
+PDE 有效、PTE 无效，发生缺页：2 次内存引用
+PDE 无效，发生缺页：1 次内存引用
+所有种子 0、1、2 的结果都符合上面的规律。
 
-- Analysis / 分析：
+- Analysis / 分析：-c 打印的执行流程对应内存访问顺序：成功翻译会依次读取 PDE、PTE、目标数据；PTE 无效时不会继续读取数据；PDE 无效时直接终止。随机种子只改变页表布局和虚拟地址，不改变两级页表的访问流程。 注意区分统计口径：如果只统计页表查找，是 2 次；本题模拟器同时完成翻译 + 读取数据，所以完整过程是 3 次。不能把 PTE 无效的情况算作 3 次访问，此时还没有读取最终数据。
 
 
 ## 3
@@ -44,8 +52,7 @@
 以顺序遍历地址空间为例：页目录页仅冷启动缺失一次，后续大多命中；各个二级页表页各自第一次访问发生缺失，之后重复访问命中。在缓存足够容纳这些页表页的理想条件下，页表访问命中率很高。如果缓存容量不够、冲突多或者访问随机，页表页会被替换出去，命中率随之下降。
 
 - Verified result / 验证结果：
-执行命令：
+执行命令：python3 paging-multilevel-translate.py -s 0 -n 10 -c
+本次 seed 0 的运行结果和预测一致。成功完成地址翻译并读取数据的访问一共需要 3 次内存引用；PDE 有效、PTE 无效时触发缺页故障，对应 2 次内存引用；本次输出中没有出现 PDE 无效的情况，该故障规则依旧符合理论预期。
 
-- Analysis / 分析：
-
-
+- Analysis / 分析：两级页表翻译流程依次读取 PDE、PTE，表项有效才继续下一步，一旦某一级表项标记为无效就停止访问并抛出缺页。随机种子只会改变生成的虚拟地址、页表内容和表项有效状态，不会改变内存访问次数判定规则。统计口径需要区分：完整翻译并取出数据是 3 次内存访问，只统计页表查找则是 2 次。
